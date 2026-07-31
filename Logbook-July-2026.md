@@ -219,9 +219,11 @@
   Lean 4 formalization of the M1 checkpoint lifecycle as a transition system,
   with all 17 ratified-invariant theorems proved, zero `sorry`, axioms clean
   (#124).
-- Opened [feat(onchain): add checkpoint close and safe consumer resolution #123][123]
-  — planning checkpoint (spec / plan / tasks + PR-life gate); implementation
-  blocked on owner Q-013 (closes #117).
+- Closed [feat(onchain): add checkpoint close and safe consumer resolution #123][123]
+  — planning checkpoint (spec / plan / tasks + PR-life gate); superseded by the
+  ratified V1 design: close landed via the close-small story #147 and consumer
+  resolution is covered by the checkpoint/observer architecture in #153
+  (closes #117).
 
 ## Wednesday 22nd
 
@@ -238,11 +240,103 @@
 - Merged [feat(onchain): make registration permissionless and bonded #131][131]
   — reopens #114 under the operator-ratified permissionless-registration
   design, authenticating inception events from the KEL (closes #114).
-- Opened [feat(onchain): make advance a permissionless projection #132][132] —
-  makes the mirror advance a public projection: anyone can submit the rotation
-  event, no operator key or extra signature, with the oversized validator
-  split into a checkpoint state machine plus two observers to fit
-  reference-script limits.
+- Closed [feat(onchain): make advance a permissionless projection #132][132] —
+  the pre-carve branch for a public advance projection; retitled and
+  superseded, landing piecewise instead as the vertical story PRs #146
+  (register), #147 (close), #148 (rotate), #150 (freeze), and #155 (convict),
+  with full history preserved on `backup/t115-rework-full-20260727`.
+
+> **Week of Jul 27th** — The superseded pre-carve branch (#132) finally lands
+> as five vertical small-identity stories — register, close, rotate, freeze,
+> convict — closing out the epic #24 ladder end to end on a stock protocol-11
+> devnet, with the freeze delay-bond and a full architecture-docs sweep
+> following close behind. Attention then turns to preprod: a public KERI
+> witness pool goes live, M1 V1 reference scripts deploy, and the `ckeri` CLI
+> gains register, advance, and close commands, each proven against real
+> preprod transactions, alongside a new on-chain endpoint board. The week
+> closes by building the indexer follower library — indexed checkpoint state
+> with exact rollback — clearing the way to run the indexer itself, and a
+> first release pipeline, against preprod.
+
+## Monday 27th
+
+### Small-identity stories: register, close, rotate, freeze (PV)
+
+- Merged [story: register a small identity end-to-end #146][146] — a 2-key
+  KERI identity registers through the production validators and settles on a
+  PV11 devnet; extracts the wire encoders and hardens the register path
+  (reference-script delivery, two-pass budget binding) (closes #136).
+- Merged [story: close a small identity end-to-end #147][147] — controllers
+  sign Close, the checkpoint token burns, and escrow refunds to the
+  controller; settled live on the PV11 devnet (closes #143).
+- Merged [story: rotate a small identity end-to-end (#142) #148][148] — a
+  genuine keripy-witnessed rotation settles the Advance transition through the
+  deployed observer reference script, both applied scripts under the
+  16,133-byte limit (closes #142).
+- Merged [story: freeze a small identity end-to-end (#137) #150][150] — a
+  hunter can freeze a small identity on a conflicting later rotation while the
+  honest side can answer and keep the bond; replayed old evidence cannot
+  reopen a resolved challenge (closes #137).
+
+## Tuesday 28th
+
+### Freeze bonds, convict, and the preprod push (PV)
+
+- Merged [feat(onchain): settle unanswered freeze bonds #154][154] —
+  completes the delay-bond half of the freeze lifecycle: `ClaimFreeze` pays
+  the recorded hunter after the deadline, and ordinary Advance thaws FROZEN
+  and re-posts the bond (closes #138).
+- Merged [docs: story ladder, two-bond model, and observer architecture #153][153]
+  — rewrites the architecture and design docs (story ladder, lifecycle and
+  bonds, observer architecture, identity ops, trust model) to match the
+  delivered validators.
+- Merged [story: convict a small identity (divergence bond) #155][155] —
+  opens the Convict mint/spend/observer path, atomically burning the
+  convicted AID with no successor and enforcing the ratified per-source
+  payout rows (closes #151).
+- Merged [feat(preprod): run a public KERI witness pool #167][167] — stands
+  up a public witness pool for preprod registrations (closes #157).
+- Merged [feat: deploy M1 V1 reference scripts to preprod #169][169] —
+  publishes the M1 V1 reference scripts to preprod (closes #158).
+
+## Wednesday 29th
+
+### The ckeri CLI and the on-chain endpoint board go live on preprod (PV)
+
+- Merged [feat(ckeri): register KLI identities on preprod #172][172] — the
+  `ckeri` CLI consumes genuine KLI inception exports and registers/inspects
+  V1 checkpoints on preprod; with no global AID unicity, repeat registration
+  is refused by default with an explicit override (closes #159).
+- Merged [feat(ckeri): advance a KLI rotation on preprod #173][173] — `ckeri`
+  parses witnessed KLI rotations and builds/signs the Advance transaction,
+  proven against a full preprod journey (closes #160).
+- Merged [feat(ckeri): close a checkpoint on preprod #174][174] — `ckeri
+  close` prepares and submits a controller-authorized Close package; `ckeri
+  status` proves and names the terminal close transaction (closes #161).
+- Merged [feat: add the on-chain endpoint board #182][182] — one
+  authenticated marker UTxO per witness with owner-authorized update/retire
+  and deterministic verified discovery, plus `ckeri board
+  deploy|post|list|update|retire` (closes #165).
+
+## Friday 31st
+
+### The indexer follower library, live on preprod, and the release pipeline (PV)
+
+- Merged [feat(indexer): the follower library — indexed checkpoint state with exact rollback #178][178]
+  — a library-only in-process follower over a Cardano node socket, built
+  across Wednesday to Friday: checkpoint codecs and read primitives,
+  deployment-identity configuration, exact rollback and Byron-epoch guards,
+  and resume-from-persisted-point guards; ships as a library only, the
+  runnable process is tracked separately in #188 (closes #175).
+- Opened [feat(indexer): run and query the follower on preprod #191][191] —
+  the standalone follower executable and interactive query shell against the
+  M1 preprod node, restoring the vertical slice left open by #178 (#171).
+- Opened [chore: add the day-0 release pipeline #197][197] — plans a
+  Cabal-owned release path so a person without a clone can download a tagged
+  Linux `ckeri` artifact (#196).
+- Opened [chore: gitignore root dist-newstyle/ created by dev-shell #187][187]
+  — the dev-shell's root `dist-newstyle/` was untracked and growing past
+  1.2G, risking an accidental `git add -A` stage (#179).
 
 [i15]: https://github.com/lambdasistemi/cardano-keri/issues/15
 [i53]: https://github.com/lambdasistemi/cardano-keri/issues/53
@@ -288,3 +382,20 @@
 [130]: https://github.com/lambdasistemi/cardano-keri/pull/130
 [131]: https://github.com/lambdasistemi/cardano-keri/pull/131
 [132]: https://github.com/lambdasistemi/cardano-keri/pull/132
+[146]: https://github.com/lambdasistemi/cardano-keri/pull/146
+[147]: https://github.com/lambdasistemi/cardano-keri/pull/147
+[148]: https://github.com/lambdasistemi/cardano-keri/pull/148
+[150]: https://github.com/lambdasistemi/cardano-keri/pull/150
+[153]: https://github.com/lambdasistemi/cardano-keri/pull/153
+[154]: https://github.com/lambdasistemi/cardano-keri/pull/154
+[155]: https://github.com/lambdasistemi/cardano-keri/pull/155
+[167]: https://github.com/lambdasistemi/cardano-keri/pull/167
+[169]: https://github.com/lambdasistemi/cardano-keri/pull/169
+[172]: https://github.com/lambdasistemi/cardano-keri/pull/172
+[173]: https://github.com/lambdasistemi/cardano-keri/pull/173
+[174]: https://github.com/lambdasistemi/cardano-keri/pull/174
+[178]: https://github.com/lambdasistemi/cardano-keri/pull/178
+[182]: https://github.com/lambdasistemi/cardano-keri/pull/182
+[187]: https://github.com/lambdasistemi/cardano-keri/pull/187
+[191]: https://github.com/lambdasistemi/cardano-keri/pull/191
+[197]: https://github.com/lambdasistemi/cardano-keri/pull/197
