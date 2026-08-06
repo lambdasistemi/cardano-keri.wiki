@@ -81,6 +81,7 @@ Both are consumer-side stories of epic #171; both **validator halves are unplace
 | formal-verification evidence bundle | ⛔ gates milestone close |
 | micro-slice #228 | ❓ unknown — state unmeasured since the desk succession |
 | M1 blog post (one, consolidated) | 🟡 next — operator deliverable for the 2026-08-14 deadline; four source drafts exist, see below |
+| **checkpoint CONSUMER example** | ⛔ **NEW M1-CLOSE REQUIREMENT (operator, 2026-08-06)** — no lane, no owner, no issue yet. Measured 2026-08-06: NOTHING on chain consumes a checkpoint. The only `reference_inputs` use in the non-test tree is `cage.ak` reading its own state UTxO under a plain `requestOwner` key hash; the cage has zero references to `checkpoint`, `cesr_aid` or `CheckpointDatumV1`. `docs/architecture/overview.md` states the five revalidation rules a consumer must apply and no code applies them. |
 
 ## The M1 blog post
 
@@ -98,6 +99,17 @@ evidence, ending on what a stranger can obtain and run — the milestone's own
 outcome test. Its closing section cannot be truthful until the #181 -> #240 ->
 #253/#254 -> cutover chain lands, so the post is deadline-coupled to the
 milestone rather than independently schedulable.
+
+## Why the consumer example is a close requirement, not a nice-to-have
+
+The offer M1 makes is: **you carry the cost of publishing the inception and
+rotation subsequence of your KEL onto Cardano, and in exchange you can spend
+that identity here** — signing with your own KERI keys whatever a downstream
+protocol requires. Without a transaction that consumes a checkpoint, the
+milestone proves only that an identity can be MAINTAINED on Cardano, never that
+it can be USED. That is the vacuous pass in its exact form: every ticket merged,
+every board green, and the capability the milestone exists for never exercised.
+It belongs in the M1 demo.
 
 ## Artifact
 
