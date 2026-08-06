@@ -1,12 +1,13 @@
 # Milestone 1 — Identity core, witnessed checkpoints on Cardano
 
-**Updated: 2026-08-06.** Rendered companion to the [milestone description](https://github.com/lambdasistemi/cardano-keri/milestone/1) — GitHub renders Mermaid on wiki pages but not in milestone descriptions, so the charts live here.
+Updated: 2026-08-06
+Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-**Outcome test:** a stranger installs packaged `ckeri` from a published release and completes the full witnessed preprod identity lifecycle — register (incl. 2-of-5 multisig), witnessed rotate, freeze/respond/claim/thaw, close + escrow reclaim — following published docs alone, every step with a reproducible transcript and settled txids. Issue #166 audits exactly that.
+The living state of [milestone 1](https://github.com/lambdasistemi/cardano-keri/milestone/1). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency* and is refreshed daily, on every material transition, and before any pause.
 
 ## Delivery week — dated, not estimated
 
-Every bar below has a real start and end taken from the record. Nothing here is an estimate.
+Every bar below has a real start and end taken from the record.
 
 ```mermaid
 gantt
@@ -30,11 +31,11 @@ gantt
     milestone due                               :milestone, c2, 2026-08-07 17:00, 0d
 ```
 
-The one bar above that is **not** measured is `slices 3 and 4` — it carries a nominal width so the chart stays readable, and it is the only thing on this chart you should not plan against.
+The one bar above that is **not** measured is `slices 3 and 4` — it carries a nominal width so the chart stays readable, and it is the only thing here you should not plan against.
 
 ## Remaining chain — order only
 
-Sequence is known; durations are not. Every node below is zero-duration on purpose: inventing bar widths would manufacture confidence this milestone does not have.
+Sequence is known; durations are not. Every node is zero-duration on purpose: inventing bar widths would manufacture confidence this milestone does not have.
 
 ```mermaid
 gantt
@@ -42,30 +43,44 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %m-%d
     section Critical path
-    181 tx path - in flight                :milestone, active, r1, 2026-08-06, 0d
-    240 Koios hot-path                     :milestone, r2, after r1, 0d
-    253 endpoint-board OOBI binds no nonce  :milestone, crit, r3, after r2, 0d
-    254 checkpoint-validator migration      :milestone, crit, r4, after r3, 0d
-    preprod CUTOVER - moves every identity  :milestone, crit, r5, after r4, 0d
-    162 relayer                             :milestone, r6, after r5, 0d
-    163 and 164 hunters                     :milestone, r7, after r6, 0d
-    166 stranger-run outcome audit          :milestone, r8, after r7, 0d
-    186 hardening - 184, remediation, 185   :milestone, r9, after r8, 0d
+    181 tx path - in flight                 :milestone, active, r1, 2026-08-06, 0d
+    240 Koios hot-path                      :milestone, r2, after r1, 0d
+    253 endpoint-board OOBI binds no nonce   :milestone, crit, r3, after r2, 0d
+    254 checkpoint-validator migration       :milestone, crit, r4, after r3, 0d
+    preprod CUTOVER - moves every identity   :milestone, crit, r5, after r4, 0d
+    162 relayer                              :milestone, r6, after r5, 0d
+    163 and 164 hunters                      :milestone, r7, after r6, 0d
+    166 stranger-run outcome audit           :milestone, r8, after r7, 0d
+    186 hardening - 184, remediation, 185    :milestone, r9, after r8, 0d
     section Close gate
-    formal verification evidence bundle     :milestone, crit, r10, after r8, 0d
+    formal verification evidence bundle      :milestone, crit, r10, after r8, 0d
 ```
+
+🟡 #181 → ⏳ #240 → ⛔ #253 → ⛔ #254 → ⏳ CUTOVER → ⏳ #162 → ⏳ #163/#164 → ⏳ #166 → ⏳ #186
 
 ## The two blockers filed 2026-08-05
 
 | | |
 |---|---|
-| **#253** | Endpoint-board OOBI registration binds no nonce. The signed preimage covers the endpoint record only — not the owner key hash, and no sequence or TxOutRef. Consequences: **custody squatting** (anyone replaying a valid signature can post an entry under their own owner key and seize lifecycle custody) and **stale-endpoint resurrection** (a superseded endpoint's signature stays valid forever, with no on-chain revocation). Bounded: the endpoint URL itself cannot be forged. |
-| **#254** | No checkpoint-validator version migration. The preprod cutover is the **first migration event**, so existing checkpoints and the live board must be carried across the new validator hashes rather than orphaned. The follower pins a single checkpoint address at startup with no version awareness, so a migration blinds it on one side whichever way it is pinned — and the failure is silent, because an empty interest match is indistinguishable from a quiet chain. |
+| ⛔ **#253** | Endpoint-board OOBI registration binds no nonce. The signed preimage covers the endpoint record only — not the owner key hash, and no sequence or TxOutRef. Consequences: **custody squatting** (anyone replaying a valid signature can post an entry under their own owner key and seize lifecycle custody) and **stale-endpoint resurrection** (a superseded endpoint's signature stays valid forever, with no on-chain revocation). Bounded: the endpoint URL itself cannot be forged. |
+| ⛔ **#254** | No checkpoint-validator version migration. The preprod cutover is the **first migration event**, so existing checkpoints and the live board must be carried across the new validator hashes rather than orphaned. The follower pins a single checkpoint address at startup with no version awareness, so a migration blinds it on one side whichever way it is pinned — and the failure is silent, because an empty interest match is indistinguishable from a quiet chain. |
 
-Both are consumer-side stories of epic #171; both **validator halves are unplaced** — no lane, no owner, no brief yet.
+Both are consumer-side stories of epic #171; both **validator halves are unplaced** — no lane, no owner, no brief yet. Unblocked by the desk placing them once #181 and #240 land.
+
+## State by unit
+
+| unit | state |
+|---|---|
+| validators #24, follower #175, runnable #188, query API #176, backends #177 | ✅ done |
+| permissionless advance #219 (PR #222) | ✅ merged 2026-08-04 |
+| in-process tx path #181 (PR #221) | 🟡 active — slices 1–2C accepted, deposit-oracle audited PASS, slices 3–4 remain |
+| Koios hot-path #240 | ⏳ queued behind #181 |
+| board hardening #253, validator migration #254 | ⛔ blocked — consumer halves placed, validator halves unplaced |
+| preprod cutover | ⏳ queued — desk-gated, executes through #254 |
+| relayer #162, hunters #163/#164, stranger audit #166, hardening #186 | ⏳ queued in that order |
+| formal-verification evidence bundle | ⛔ gates milestone close |
+| micro-slice #228 | ❓ unknown — state unmeasured since the desk succession |
 
 ## Artifact
 
-`ckeri` **v0.4.0** is live and is the first *tested* release (honest input-addressed end-to-end gate; three assets verified). It graduates into the product `ckeri` release line when the milestone closes. An erratum is published on v0.1.0–v0.3.0.
-
-Production rollout and operations are outside this milestone. Issue #220 is out of scope and is the first post-milestone item.
+`ckeri` **v0.4.0** is live and is the first *tested* release (honest input-addressed end-to-end gate; three assets verified). It graduates into the product `ckeri` release line at close. An erratum is published on v0.1.0–v0.3.0.
