@@ -28,7 +28,7 @@ gantt
     slices 3 and 4 then 221 merged              :crit, b5, 2026-08-06 07:30, 1d
     section Interruptions and gates
     capacity pause - operator ordered           :crit, c1, 2026-08-05 15:57, 2026-08-06 06:20
-    milestone due                               :milestone, c2, 2026-08-07 17:00, 0d
+    milestone due                               :milestone, c2, 2026-08-14 17:00, 0d
 ```
 
 The one bar above that is **not** measured is `slices 3 and 4` — it carries a nominal width so the chart stays readable, and it is the only thing here you should not plan against.
@@ -80,6 +80,24 @@ Both are consumer-side stories of epic #171; both **validator halves are unplace
 | relayer #162, hunters #163/#164, stranger audit #166, hardening #186 | ⏳ queued in that order |
 | formal-verification evidence bundle | ⛔ gates milestone close |
 | micro-slice #228 | ❓ unknown — state unmeasured since the desk succession |
+| M1 blog post (one, consolidated) | 🟡 next — operator deliverable for the 2026-08-14 deadline; four source drafts exist, see below |
+
+## The M1 blog post
+
+One post ships with the milestone. Four drafts exist today and none of them is it:
+
+| source | size | what it is |
+|---|---|---|
+| gist `4e071dca` `cf-blog-post-cardano-keri-v3.md` | ~4,650 words | the CHOICES piece — Blake3-vs-Blake2 reversal, the fork problem, accepted limits. Written 2026-07-17, before most of M1 shipped |
+| gist `aebc9b1a` `keri-key-events-on-cardano-preprod.md` | ~3,810 words | the EVIDENCE piece — one complete checkpoint lifecycle settled on preprod 2026-08-03, four transactions, verify-it-yourself commands |
+| repo `docs/blog/self-certifying-identities-on-cardano.md` | ~1,540 words | the MECHANICS piece — why registration is two transactions, why advance needs witnesses, freeze as a response window |
+| repo `docs/blog/series-notes-vlei.md` | ~230 words | reserved material for post #2 (M2), explicitly not for post #1 |
+
+The consolidation target is the choices spine carrying the settled-on-chain
+evidence, ending on what a stranger can obtain and run — the milestone's own
+outcome test. Its closing section cannot be truthful until the #181 -> #240 ->
+#253/#254 -> cutover chain lands, so the post is deadline-coupled to the
+milestone rather than independently schedulable.
 
 ## Artifact
 
