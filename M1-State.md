@@ -100,7 +100,36 @@ outcome test. Its closing section cannot be truthful until the #181 -> #240 ->
 #253/#254 -> cutover chain lands, so the post is deadline-coupled to the
 milestone rather than independently schedulable.
 
-## Why the consumer example is a close requirement, not a nice-to-have
+## The close requirement, and the smallest thing that satisfies it
+
+**Operator ruling 2026-08-06: time is not the constraint, demonstrable value is.**
+M1 releases when the work can be consumed, however long that takes. The 08-14
+date stays on the chart as a marker, not as a gate that could trade the
+requirement away.
+
+**The smallest sufficient example, as specified by the operator: sign an IPFS
+hash with a KERI identity.** A Cardano transaction in which an identity attests
+a content address — the validator resolves that identity's checkpoint as a
+reference input, revalidates it (policy, quantity-one asset, accepted script
+version, AID, well-formed datum, role address), verifies Ed25519 signatures over
+the CID bytes against the checkpoint's CURRENT keys, and accepts only if they
+meet the current weighted threshold. Nothing larger is required to close the
+milestone; anything larger is a different ticket.
+
+**It is buildable today, and needs no wallet bridge.** The signed payload is the
+CID, not the Cardano transaction body — so the signature can travel in the
+redeemer exactly as M1 already carries event signatures, and no KERI wallet has
+to learn to sign a Cardano tx. That is why this demo is reachable now while leg
+2 is not.
+
+**And it must say what it proves.** Signing a CID demonstrates ATTESTATION —
+this identity endorses this content — not AUTHORIZATION of a specific spend,
+because a signature over a CID alone does not bind the transaction carrying it
+and can be re-posted by anyone. Both are real capabilities; only the first is
+reachable without the signing bridge or a seal design. The demo and the post
+must name which one they are showing.
+
+## Why it is a close requirement, not a nice-to-have
 
 The offer M1 makes is: **you carry the cost of publishing the inception and
 rotation subsequence of your KEL onto Cardano, and in exchange you can spend
