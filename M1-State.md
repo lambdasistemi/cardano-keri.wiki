@@ -24,14 +24,17 @@ gantt
     slice 2B-v2 first full alternation          :done, b1, 2026-08-05 06:00, 2026-08-05 09:47
     slice 2C - two submissions, four findings   :done, b2, 2026-08-05 11:39, 2026-08-05 14:53
     deposit-oracle slice - audit PASS           :done, b3, 2026-08-05 15:43, 2026-08-06 06:35
-    stamp, push, CI at the new head             :active, b4, 2026-08-06 06:35, 45m
-    slices 3 and 4 then 221 merged              :crit, b5, 2026-08-06 07:30, 1d
+    stamp, push, CI at the new head             :done, b4, 2026-08-06 06:35, 45m
+    hlint fix slice - accepted                  :done, b5, 2026-08-06 07:08, 2026-08-06 08:37
+    slice 3 advance-close-board - accepted      :done, b6, 2026-08-06 08:36, 2026-08-06 10:34
+    slice 4 blocked on payer funding            :crit, b7, 2026-08-06 10:46, 2026-08-06 12:40
+    slice 4 live composition then 221 merge     :active, b8, 2026-08-06 12:40, 1d
     section Interruptions and gates
     capacity pause - operator ordered           :crit, c1, 2026-08-05 15:57, 2026-08-06 06:20
     milestone due                               :milestone, c2, 2026-08-14 17:00, 0d
 ```
 
-The one bar above that is **not** measured is `slices 3 and 4` — it carries a nominal width so the chart stays readable, and it is the only thing here you should not plan against.
+The one bar above that is **not** measured is `slice 4 live composition` — it carries a nominal width so the chart stays readable, and it is the only thing here you should not plan against.
 
 ## Remaining chain — order only
 
@@ -65,7 +68,7 @@ gantt
 | ⛔ **#253** | Endpoint-board OOBI registration binds no nonce. The signed preimage covers the endpoint record only — not the owner key hash, and no sequence or TxOutRef. Consequences: **custody squatting** (anyone replaying a valid signature can post an entry under their own owner key and seize lifecycle custody) and **stale-endpoint resurrection** (a superseded endpoint's signature stays valid forever, with no on-chain revocation). Bounded: the endpoint URL itself cannot be forged. |
 | ⛔ **#254** | No checkpoint-validator version migration. The preprod cutover is the **first migration event**, so existing checkpoints and the live board must be carried across the new validator hashes rather than orphaned. The follower pins a single checkpoint address at startup with no version awareness, so a migration blinds it on one side whichever way it is pinned — and the failure is silent, because an empty interest match is indistinguishable from a quiet chain. |
 
-Both are consumer-side stories of epic #171; both **validator halves are unplaced** — no lane, no owner, no brief yet. Unblocked by the desk placing them once #181 and #240 land.
+Both are consumer-side stories of epic #171. The validator halves now have a **ruled home** (operator, 2026-08-06): one new **onchain epic** bundling #253, #254 and the checkpoint-consumer example — all three touch the validator family and ride the cutover. It dispatches when the machine grants scope for the lane.
 
 ## State by unit
 
@@ -73,15 +76,15 @@ Both are consumer-side stories of epic #171; both **validator halves are unplace
 |---|---|
 | validators #24, follower #175, runnable #188, query API #176, backends #177 | ✅ done |
 | permissionless advance #219 (PR #222) | ✅ merged 2026-08-04 |
-| in-process tx path #181 (PR #221) | 🟡 active — slices 1–2C accepted, deposit-oracle audited PASS, slices 3–4 remain |
+| in-process tx path #181 (PR #221) | 🟡 active — slices 1–3 accepted and pushed (head `7523ecaf`, all checks green); slice 4 (live CLI composition, the last) was blocked 10:46–12:40Z on payer funding and released by operator ruling; #255 filed for the deposit value-coverage class |
 | Koios hot-path #240 | ⏳ queued behind #181 |
-| board hardening #253, validator migration #254 | ⛔ blocked — consumer halves placed, validator halves unplaced |
+| board hardening #253, validator migration #254 | ⛔ blocked — consumer halves in e171; validator halves placement ruled into the new onchain epic (awaiting scope) |
 | preprod cutover | ⏳ queued — desk-gated, executes through #254 |
 | relayer #162, hunters #163/#164, stranger audit #166, hardening #186 | ⏳ queued in that order |
 | formal-verification evidence bundle | ⛔ gates milestone close |
 | micro-slice #228 | ❓ unknown — state unmeasured since the desk succession |
 | M1 blog post (one, consolidated) | 🟡 next — operator deliverable for the 2026-08-14 deadline; four source drafts exist, see below |
-| **checkpoint CONSUMER example** | ⛔ **NEW M1-CLOSE REQUIREMENT (operator, 2026-08-06)** — no lane, no owner, no issue yet. Measured 2026-08-06: NOTHING on chain consumes a checkpoint. The only `reference_inputs` use in the non-test tree is `cage.ak` reading its own state UTxO under a plain `requestOwner` key hash; the cage has zero references to `checkpoint`, `cesr_aid` or `CheckpointDatumV1`. `docs/architecture/overview.md` states the five revalidation rules a consumer must apply and no code applies them. |
+| **checkpoint CONSUMER example** | ⛔ **NEW M1-CLOSE REQUIREMENT (operator, 2026-08-06)** — placement ruled the same day: it seats in the new onchain epic with #253/#254; a dispatch-ready ask exists; no lane yet. Measured 2026-08-06: NOTHING on chain consumes a checkpoint. The only `reference_inputs` use in the non-test tree is `cage.ak` reading its own state UTxO under a plain `requestOwner` key hash; the cage has zero references to `checkpoint`, `cesr_aid` or `CheckpointDatumV1`. `docs/architecture/overview.md` states the five revalidation rules a consumer must apply and no code applies them. |
 
 ## The M1 blog post
 
