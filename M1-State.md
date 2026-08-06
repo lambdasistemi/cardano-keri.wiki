@@ -107,8 +107,15 @@ M1 releases when the work can be consumed, however long that takes. The 08-14
 date stays on the chart as a marker, not as a gate that could trade the
 requirement away.
 
-**The smallest sufficient example, as specified by the operator: sign an IPFS
-hash with a KERI identity.** A Cardano transaction in which an identity attests
+**The smallest sufficient example, specified and then designed by the operator:
+"mint a CID signed by a KEL".** An identity subscribes to IPFS content by minting
+a quantity-one token whose asset NAME is its AID, carrying the CID as datum, at a
+home script the token can leave only by being burned — mint = subscribe, burn =
+unsubscribe, both gated by CURRENT key state, discovery by asset name with no
+index. The home is load-bearing, not decoration: a minting policy validates only
+its own transaction, so name-plus-datum alone would be true at birth and
+rewritable for the rest of the token's life by whoever holds the UTxO.
+The underlying rule remains: A Cardano transaction in which an identity attests
 a content address — the validator resolves that identity's checkpoint as a
 reference input, revalidates it (policy, quantity-one asset, accepted script
 version, AID, well-formed datum, role address), verifies Ed25519 signatures over
