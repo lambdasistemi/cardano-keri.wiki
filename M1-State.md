@@ -1,6 +1,6 @@
 # Milestone 1 — Identity core, witnessed checkpoints on Cardano
 
-Updated: 2026-08-06
+Updated: 2026-08-07
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 The living state of [milestone 1](https://github.com/lambdasistemi/cardano-keri/milestone/1). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency* and is refreshed daily, on every material transition, and before any pause.
@@ -28,7 +28,8 @@ gantt
     hlint fix slice - accepted                  :done, b5, 2026-08-06 07:08, 2026-08-06 08:37
     slice 3 advance-close-board - accepted      :done, b6, 2026-08-06 08:36, 2026-08-06 10:34
     slice 4 blocked on payer funding            :crit, b7, 2026-08-06 10:46, 2026-08-06 12:40
-    slice 4 live composition then 221 merge     :active, b8, 2026-08-06 12:40, 1d
+    slice 4 live composition + 3-finding repair :done, b8, 2026-08-06 12:40, 2026-08-07 04:05
+    221 MERGED - 181 closed                     :milestone, b9, 2026-08-07 04:05, 0d
     section Interruptions and gates
     capacity pause - operator ordered           :crit, c1, 2026-08-05 15:57, 2026-08-06 06:20
     milestone due                               :milestone, c2, 2026-08-14 17:00, 0d
@@ -46,8 +47,8 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %m-%d
     section Critical path
-    181 tx path - in flight                 :milestone, active, r1, 2026-08-06, 0d
-    240 Koios hot-path                      :milestone, r2, after r1, 0d
+    181 tx path - MERGED                     :milestone, done, r1, 2026-08-07, 0d
+    240 Koios-free write path - NEXT         :milestone, active, r2, after r1, 0d
     253 endpoint-board OOBI binds no nonce   :milestone, crit, r3, after r2, 0d
     254 checkpoint-validator migration       :milestone, crit, r4, after r3, 0d
     preprod CUTOVER - moves every identity   :milestone, crit, r5, after r4, 0d
@@ -59,7 +60,7 @@ gantt
     formal verification evidence bundle      :milestone, crit, r10, after r8, 0d
 ```
 
-🟡 #181 → ⏳ #240 → ⛔ #253 → ⛔ #254 → ⏳ CUTOVER → ⏳ #162 → ⏳ #163/#164 → ⏳ #166 → ⏳ #186
+✅ #181 → 🟡 #240 → ⛔ #253 → ⛔ #254 → ⏳ CUTOVER → ⏳ #162 → ⏳ #163/#164 → ⏳ #166 → ⏳ #186
 
 ## The two blockers filed 2026-08-05
 
@@ -76,8 +77,8 @@ Both are consumer-side stories of epic #171. The validator halves now have a **r
 |---|---|
 | validators #24, follower #175, runnable #188, query API #176, backends #177 | ✅ done |
 | permissionless advance #219 (PR #222) | ✅ merged 2026-08-04 |
-| in-process tx path #181 (PR #221) | 🟡 active — slices 1–3 accepted and pushed (head `7523ecaf`, all checks green); slice 4 (live CLI composition, the last) was blocked 10:46–12:40Z on payer funding and released by operator ruling; #255 filed for the deposit value-coverage class |
-| Koios hot-path #240 | ⏳ queued behind #181 |
+| in-process tx path #181 (PR #221) | ✅ MERGED 2026-08-07 at head `dd6b220f` — the full preprod write journey runs with NO cardano-cli installed, proven at package-closure level (reintroduction goes RED); #255 filed as follow-up |
+| Koios hot-path #240 | 🟡 next — write path moves to local tier only; machine scope requested 2026-08-07; seats a Codex ticket owner per standing rule |
 | board hardening #253, validator migration #254 | ⛔ blocked — consumer halves in e171; validator halves placement ruled into the new onchain epic (awaiting scope) |
 | preprod cutover | ⏳ queued — desk-gated, executes through #254 |
 | relayer #162, hunters #163/#164, stranger audit #166, hardening #186 | ⏳ queued in that order |
