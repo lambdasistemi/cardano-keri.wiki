@@ -3,6 +3,13 @@
 Updated: 2026-08-07
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
+> **⏸ PARKED — OMNIA PAUSA 2026-08-07T15:28Z** (machine owner, on the operator's
+> order; not budget — claude was at 11%). A pause, not a teardown: nothing
+> killed, every lane resumes where it stopped. In flight at the stop: #257
+> (query-algebra refactor) mid-slice in e156 — landing its current work then
+> parking; #259 and #240 queued behind it; e171 idle awaiting the #253/#254
+> era. **Released only by the machine owner**; silence is not permission.
+
 The living state of [milestone 1](https://github.com/lambdasistemi/cardano-keri/milestone/1). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency* and is refreshed daily, on every material transition, and before any pause.
 
 ## Delivery week — dated, not estimated
