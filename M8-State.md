@@ -4,12 +4,14 @@ Updated: 2026-08-08
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 > **⏸ PARKED 2026-08-05T15:57Z** — machine owner, under OMNIA PAUSA, on the
-> operator's order; re-declared 2026-08-07T15:28Z. The **2026-08-08T04:36Z
-> release covered the `keri` session only**; M8 (`keri-ms8-blaster`) was not
-> included and stays parked. Nothing killed, no worktree retired, no commit
-> dropped. **Release is the machine owner's alone; silence is not permission.**
+> operator's order. Re-declared 2026-08-07T15:28Z and again **2026-08-08T20:55Z**.
+> The **2026-08-08T04:36Z release covered the `keri` session only**; M8
+> (`keri-ms8-blaster`) was not included and has stayed parked throughout.
+> Nothing killed, no worktree retired, no commit dropped.
+> **Release is the machine owner's alone; silence is not permission.**
 > At the stop: `#246` sat at a clean replanning boundary with no live seats, and
-> the skill lane held a written-but-unaccepted page. Nothing was in flight.
+> the skill lane held a written-but-unaccepted page. Nothing was in flight, and
+> nothing has moved since — this desk has run no automation since 08-05.
 
 The living state of [milestone 8](https://github.com/lambdasistemi/cardano-keri/milestone/8). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency*.
 
@@ -63,7 +65,7 @@ flowchart LR
 | ⛔ | **`#246` Slice A** — commit-owner campaign closed on a second audit rejection | Rewriting the **mandate**, not re-dispatching it. The lane's own replan names the mandate as root cause: it required a resolver that approximates Lean name resolution *textually*. Re-issuing it reproduces the rejection |
 | ⛔ | **Lean-blaster PR #110** shows "changes requested" for a fix the rebase already landed | One operator word — it is a public action in an external repo. https://github.com/input-output-hk/Lean-blaster/pull/110 |
 | ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
-| ❓ | **Codex capacity reads `?`** — the machine probe is gone and the notifier reports `MEASUREMENT FAILED` | Probe repair. **A hole is not a low value**; no Codex-seated slice may be planned against it as headroom |
+| ❓ | **Codex headroom UNVERIFIED** — it now reads `0%` and the machine owner does not believe it: it read ~50% the previous day and its weekly does not reset until Aug 11 (machine owner's instrument). **A reading that improves without a mechanism is a suspect reading, not good news** | Re-probe at release. No Codex-seated slice may be planned against it as headroom — and alternation puts every commit owner on Codex, so this gates dispatch, not just planning |
 
 ## State by unit
 
