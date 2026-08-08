@@ -1,14 +1,14 @@
 # Milestone 1 — Identity core, witnessed checkpoints on Cardano
 
-Updated: 2026-08-07
+Updated: 2026-08-08
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **⏸ PARKED — OMNIA PAUSA 2026-08-07T15:28Z** (machine owner, on the operator's
-> order; not budget — claude was at 11%). A pause, not a teardown: nothing
-> killed, every lane resumes where it stopped. In flight at the stop: #257
-> (query-algebra refactor) mid-slice in e156 — landing its current work then
-> parking; #259 and #240 queued behind it; e171 idle awaiting the #253/#254
-> era. **Released only by the machine owner**; silence is not permission.
+> **▶ RELEASED 2026-08-08T04:36Z** — the keri session only (machine owner, on
+> the operator's order; everything else stays parked). Parked 15:28Z–04:36Z;
+> nothing was lost or spent (claude flat at 15% overnight, measured not
+> assumed). e156 resumes #257 at the submission-2 FINDINGS report first;
+> #257's three commits remain LOCAL-ONLY until then (PR #258 shows none of
+> the work). e156-t220 stays parked by desk ruling. e171 idle-correct.
 
 The living state of [milestone 1](https://github.com/lambdasistemi/cardano-keri/milestone/1). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency* and is refreshed daily, on every material transition, and before any pause.
 
