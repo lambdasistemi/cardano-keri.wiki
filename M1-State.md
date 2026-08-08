@@ -3,12 +3,13 @@
 Updated: 2026-08-08
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **▶ RELEASED 2026-08-08T04:36Z** — the keri session only (machine owner, on
-> the operator's order; everything else stays parked). Parked 15:28Z–04:36Z;
-> nothing was lost or spent (claude flat at 15% overnight, measured not
-> assumed). e156 resumes #257 at the submission-2 FINDINGS report first;
-> #257's three commits remain LOCAL-ONLY until then (PR #258 shows none of
-> the work). e156-t220 stays parked by desk ruling. e171 idle-correct.
+> **⏸ PARKED — OMNIA PAUSA 2026-08-08T20:55Z** (machine owner, operator order;
+> not budget — claude 20%). A pause, not a teardown. In flight at the stop:
+> #257 ROUND-6 repair (2 blocking findings left, 10/12 invariants PASS, all
+> gates green — converging toward acceptance); its in-flight work lands, then
+> the lane parks. #259 then #240 queued behind. #257's commits remain
+> LOCAL-ONLY (PR #258 shows none of the work). e171 idle-parked. **Released
+> only by the machine owner**; silence is not permission.
 
 The living state of [milestone 1](https://github.com/lambdasistemi/cardano-keri/milestone/1). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency* and is refreshed daily, on every material transition, and before any pause.
 
