@@ -91,7 +91,7 @@ Both are consumer-side stories of epic #171. The validator halves now have a **r
 | permissionless advance #219 (PR #222) | ✅ merged 2026-08-04 |
 | in-process tx path #181 (PR #221) | ✅ MERGED 2026-08-07 at head `dd6b220f` — full preprod write journey with NO cardano-cli, proven at package-closure level. Bonus outcome: its kernel dissolved #241 entirely (historical-read design risk CLOSED AS OVERTAKEN, verified by #257 slice 0) |
 | chain-query layer #257 (PR #258) | ✅ MERGED 2026-08-09 at head `669a79ed` — free query algebra, providers as interpreters, MPFS-pattern atomic snapshots; 8 audit rounds, 12/12 invariants, campaign closed by the matrix |
-| flake-lock enforcement #259 | 🟡 ACTIVE — SEATED 2026-08-09T13:37Z (Codex T.O. %6021, worktree /code/cardano-keri-259-lock, branch feat/259-flake-lock-guard off the #258 merge). FIRST campaign under the stopping rule: six invariant rows with spec-time severity declared before code, build budget 8 with itemized rationale, tail-stop = mis-cut signal |
+| flake-lock enforcement #259 | ✅ MERGED 2026-08-09 (PR #260 → `5bf84982`) — the gate no longer silently rewrites flake.lock; clean-tree claims are self-supporting again. Residual on record: 4 of 6 declared rows were certified by their repairer after an override ended the audit campaign |
 | Koios hot-path #240 | ⏳ queued after #259 — with #241 closed, #240 ALONE makes every write verb third-party-free; consumes #257's layer |
 | board hardening #253, validator migration #254 | ⛔ blocked — consumer halves in e171; validator halves placement ruled into the new onchain epic (awaiting scope) |
 | preprod cutover | ⏳ queued — desk-gated, executes through #254 |
