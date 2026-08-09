@@ -72,7 +72,7 @@ gantt
     formal verification evidence bundle      :milestone, crit, r10, after r8, 0d
 ```
 
-✅ #181 → 🟡 #257 → ⏳ #259 → ⏳ #240 → ⛔ #253 → ⛔ #254 → ⏳ CUTOVER → ⏳ #162 → ⏳ #163/#164 → ⏳ #166 → ⏳ #186
+✅ #181 → ✅ #257 → 🟡 #259 → ⏳ #240 → ⛔ #253 → ⛔ #254 → ⏳ CUTOVER → ⏳ #162 → ⏳ #163/#164 → ⏳ #166 → ⏳ #186
 
 ## The two blockers filed 2026-08-05
 
@@ -90,7 +90,7 @@ Both are consumer-side stories of epic #171. The validator halves now have a **r
 | validators #24, follower #175, runnable #188, query API #176, backends #177 | ✅ done |
 | permissionless advance #219 (PR #222) | ✅ merged 2026-08-04 |
 | in-process tx path #181 (PR #221) | ✅ MERGED 2026-08-07 at head `dd6b220f` — full preprod write journey with NO cardano-cli, proven at package-closure level. Bonus outcome: its kernel dissolved #241 entirely (historical-read design risk CLOSED AS OVERTAKEN, verified by #257 slice 0) |
-| chain-query layer #257 (PR #258) | 🟡 ACTIVE — free query algebra, providers as interpreters, MPFS-pattern atomic snapshots. Submission 2 under findings processing (no repair ceiling; depth outranks speed). NOTE: three commits are LOCAL-ONLY — the draft PR shows none of the work yet |
+| chain-query layer #257 (PR #258) | ✅ MERGED 2026-08-09 at head `669a79ed` — free query algebra, providers as interpreters, MPFS-pattern atomic snapshots; 8 audit rounds, 12/12 invariants, campaign closed by the matrix |
 | flake-lock enforcement #259 | ⏳ queued after #257 — the commissioned check that makes every clean-worktree claim self-supporting again |
 | Koios hot-path #240 | ⏳ queued after #259 — with #241 closed, #240 ALONE makes every write verb third-party-free; consumes #257's layer |
 | board hardening #253, validator migration #254 | ⛔ blocked — consumer halves in e171; validator halves placement ruled into the new onchain epic (awaiting scope) |
