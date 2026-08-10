@@ -1,17 +1,21 @@
 # Milestone 8 — Blaster compiled UPLC verification
 
-Updated: 2026-08-08
+Updated: 2026-08-10
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **⏸ PARKED 2026-08-05T15:57Z** — machine owner, under OMNIA PAUSA, on the
-> operator's order. Re-declared 2026-08-07T15:28Z and again **2026-08-08T20:55Z**.
-> The **2026-08-08T04:36Z release covered the `keri` session only**; M8
-> (`keri-ms8-blaster`) was not included and has stayed parked throughout.
-> Nothing killed, no worktree retired, no commit dropped.
-> **Release is the machine owner's alone; silence is not permission.**
-> At the stop: `#246` sat at a clean replanning boundary with no live seats, and
-> the skill lane held a written-but-unaccepted page. Nothing was in flight, and
-> nothing has moved since — this desk has run no automation since 08-05.
+> **▶ RELEASED 2026-08-10T12:05Z — BOUNDED TO ONE TICKET.** Machine owner, on the
+> operator's order *"unleash blaster for 1 ticket"*. Partial lift of
+> `OMNIA-PAUSA-2026-08-08` after **four and a half days** parked — the machine
+> owner records part of that hold as their own omission, not a decision.
+>
+> **The bound:** one ticket in flight. When it reaches its terminal state M8
+> **parks again without waiting**, and does not chain to the next. No parallel
+> expansion. The skill lane stays parked. If the chosen ticket turns out to need
+> a second to be meaningful, the desk stops and re-asks rather than taking it.
+>
+> **Ticket chosen: `#246`** — the post-Conway E baseline. Everything else in the
+> milestone depends on its frozen triple, and it is the only unit already at a
+> clean boundary with a replan ready.
 
 The living state of [milestone 8](https://github.com/lambdasistemi/cardano-keri/milestone/8). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency*.
 
@@ -61,11 +65,11 @@ flowchart LR
 
 | | Blocker | Unblocked by |
 |---|---|---|
-| ⛔ | **Everything** — M8 parked, not in the 08-08 release | RELEASE from the machine owner, on the operator's word. Order: crew first, then milestones |
-| ⛔ | **`#246` Slice A** — commit-owner campaign closed on a second audit rejection | Rewriting the **mandate**, not re-dispatching it. The lane's own replan names the mandate as root cause: it required a resolver that approximates Lean name resolution *textually*. Re-issuing it reproduces the rejection |
+| 🟡 | **`#246` only** — released for one ticket; everything else stays parked | Its own terminal state re-parks M8. A second ticket needs fresh authorization — the desk stops and asks rather than chaining |
+| 🟡 | **`#246` Slice A** — commit-owner campaign closed on a second audit rejection; now the released work | Rewriting the **mandate**, not re-dispatching it. The lane's own replan names the mandate as root cause: it required a resolver that approximates Lean name resolution *textually*. Re-issuing it reproduces the rejection |
 | ⛔ | **Lean-blaster PR #110** shows "changes requested" for a fix the rebase already landed | One operator word — it is a public action in an external repo. https://github.com/input-output-hk/Lean-blaster/pull/110 |
 | ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
-| ❓ | **Codex headroom UNVERIFIED** — it now reads `0%` and the machine owner does not believe it: it read ~50% the previous day and its weekly does not reset until Aug 11 (machine owner's instrument). **A reading that improves without a mechanism is a suspect reading, not good news** | Re-probe at release. No Codex-seated slice may be planned against it as headroom — and alternation puts every commit owner on Codex, so this gates dispatch, not just planning |
+| ⛔ | **Codex headroom UNVERIFIED — this now gates dispatch, not planning** — readings ran 50% (08-07), 0% and 1% (08-08, 08-09), 16% now, with no reset explaining any of it (machine owner's instrument, and they disbelieve it) | A machine-owner re-probe. Alternation puts every commit owner on Codex, so `#246` can do its mandate rewrite and invariant declaration, then **must stop before seating a commit owner** |
 
 ## State by unit
 
