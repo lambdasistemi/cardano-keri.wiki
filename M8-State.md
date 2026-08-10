@@ -69,7 +69,7 @@ flowchart LR
 | 🟡 | **`#246` Slice A** — commit-owner campaign closed on a second audit rejection; now the released work | Rewriting the **mandate**, not re-dispatching it. The lane's own replan names the mandate as root cause: it required a resolver that approximates Lean name resolution *textually*. Re-issuing it reproduces the rejection |
 | ⛔ | **Lean-blaster PR #110** shows "changes requested" for a fix the rebase already landed | One operator word — it is a public action in an external repo. https://github.com/input-output-hk/Lean-blaster/pull/110 |
 | ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
-| ⛔ | **Codex headroom UNVERIFIED — this now gates dispatch, not planning** — readings ran 50% (08-07), 0% and 1% (08-08, 08-09), 16% now, with no reset explaining any of it (machine owner's instrument, and they disbelieve it) | A machine-owner re-probe. Alternation puts every commit owner on Codex, so `#246` can do its mandate rewrite and invariant declaration, then **must stop before seating a commit owner** |
+| ✅ | **Codex VERIFIED 2026-08-10T12:35Z** — 84% left, resets 15 Aug, read twice identical (machine owner's instrument). The erratic week was a **moved reset date**, not a bad instrument: the bucket genuinely rolled on the 8th | Resolved. Alternation unblocked; `#246` seats its Codex commit owner. Doctrine it produced: **a measurement carries its window** — a percentage without its reset boundary cannot tell a reset from a misread |
 
 ## State by unit
 
