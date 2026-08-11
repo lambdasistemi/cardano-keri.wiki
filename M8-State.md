@@ -1,21 +1,19 @@
 # Milestone 8 — Blaster compiled UPLC verification
 
-Updated: 2026-08-10
+Updated: 2026-08-11
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **▶ RELEASED 2026-08-10T12:05Z — BOUNDED TO ONE TICKET.** Machine owner, on the
-> operator's order *"unleash blaster for 1 ticket"*. Partial lift of
-> `OMNIA-PAUSA-2026-08-08` after **four and a half days** parked — the machine
-> owner records part of that hold as their own omission, not a decision.
+> **⏸ PARKED AGAIN 2026-08-11T18:35Z** — OMNIA PAUSA, machine owner, on the
+> operator's order. `#246` had already parked at 18:32:10Z on a direct operator
+> directive, at its Slice-B **planning** boundary — before any fresh owner,
+> auditor, draft, build or push. Nothing was in flight.
 >
-> **The bound:** one ticket in flight. When it reaches its terminal state M8
-> **parks again without waiting**, and does not chain to the next. No parallel
-> expansion. The skill lane stays parked. If the chosen ticket turns out to need
-> a second to be meaningful, the desk stops and re-asks rather than taking it.
+> The 08-10T12:05Z release was **bounded to one ticket** and that bound held:
+> `#246` only, `#247`-`#250` never dispatched, skill lane never woken.
 >
-> **Ticket chosen: `#246`** — the post-Conway E baseline. Everything else in the
-> milestone depends on its frozen triple, and it is the only unit already at a
-> clean boundary with a replan ready.
+> **Slice A2 was ACCEPTED and pushed** at 08:50Z (`4a956102`) — the re-cut
+> worked. Slice B was authorized by the operator at 08:52Z and parked before it
+> started. **Release is the machine owner's alone.**
 
 The living state of [milestone 8](https://github.com/lambdasistemi/cardano-keri/milestone/8). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency*.
 
@@ -65,11 +63,13 @@ flowchart LR
 
 | | Blocker | Unblocked by |
 |---|---|---|
-| 🟡 | **`#246` only** — released for one ticket; everything else stays parked | Its own terminal state re-parks M8. A second ticket needs fresh authorization — the desk stops and asks rather than chaining |
-| 🟡 | **`#246` Slice A** — commit-owner campaign closed on a second audit rejection; now the released work | Rewriting the **mandate**, not re-dispatching it. The lane's own replan names the mandate as root cause: it required a resolver that approximates Lean name resolution *textually*. Re-issuing it reproduces the rejection |
+| ⏳ | **`#246` Slice B** — authorized by the operator 08:52Z, then parked at its planning boundary before any owner, auditor, draft, build or push | Machine-owner RELEASE. Fresh audit budget was stated `0/3` for Slice B — but see the open discrepancy below, which must be settled first |
+| ✅ | **`#246` Slice A + A2 — ACCEPTED** `4a956102`, pushed; audit report hash and remote SHA independently re-read, not relayed | Closed. The re-cut ruled on 08-10 worked: Slice A closed on a **bounded, true** claim with its coverage published, and A2 carried the closure property the auditor named |
 | ⛔ | **Lean-blaster PR #110** shows "changes requested" for a fix the rebase already landed | One operator word — it is a public action in an external repo. https://github.com/input-output-hk/Lean-blaster/pull/110 |
 | ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
 | ✅ | **Codex VERIFIED 2026-08-10T12:35Z** — 84% left, resets 15 Aug, read twice identical (machine owner's instrument). The erratic week was a **moved reset date**, not a bad instrument: the bucket genuinely rolled on the 8th | Resolved. Alternation unblocked; `#246` seats its Codex commit owner. Doctrine it produced: **a measurement carries its window** — a percentage without its reset boundary cannot tell a reset from a misread |
+
+| ⛔ | **Audit-budget discrepancy, unresolved** — Slice-B authorization states `builds_spent=0/3`; the lane measured `3/3` already spent on three cold ticket-gate runs, one per audit. The lane **adopted neither**, because writing `0/3` over a spent ladder would erase an open mutation campaign | A desk ruling before Slice B seats anything. Recording a budget as unspent when it is spent is a measurement that cannot distinguish two states of the world — the same defect this registry names three times over |
 
 ## State by unit
 
