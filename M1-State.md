@@ -3,15 +3,20 @@
 Updated: 2026-08-11
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **▶ RELEASED 2026-08-09T~05:30Z** — keri session only (machine owner, operator
-> order; everything else stays parked). Parked 20:55Z–release; nothing lost.
-> While parked, auditor-8 COMPLETED (AUDIT-FINDINGS on submission 6, candidate
-> 93bef733, machine-verified complete) — e156 processes it first. THE MUTATION
-> STOPPING RULE LANDED as doctrine while parked (llm-settings 59865be:
-> per-invariant row states, spec-time severity, build-denominated budget,
-> recorded tail-stop; per-touch legacy invariant acquisition): #257 finishes
-> under the contract it started; every NEW ticket gets the stopping rule.
-> #257 commits remain LOCAL-ONLY (PR #258 shows none of the work).
+> **⏸ PARKED — OMNIA PAUSA 2026-08-11T18:35Z** (machine owner, operator order;
+> not budget — Claude 51%, Codex 84% left, zero builds running). A pause, not
+> a teardown: nothing killed, every lane resumes where it stopped.
+>
+> **Landed today**: #272 the KERI projection constitution (PR #273) — the
+> chain projects the KEL and never originates identity state; #275 the PR
+> description standard, swept across 37 descriptions and installed as a
+> template (PR #276); #232 collateral bound; #240, #259, #262, #265 merged.
+> **New on-chain epic #274** owns #254 migration → #253 board nonce → #271
+> bounty authentication (filed today from a security assessment), plus the
+> checkpoint-consumer example. CI restored after a 14-hour GitHub-side runner
+> outage.
+>
+> **Released only by the machine owner**; silence is not permission.
 
 The living state of [milestone 1](https://github.com/lambdasistemi/cardano-keri/milestone/1). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency* and is refreshed daily, on every material transition, and before any pause.
 
@@ -72,7 +77,7 @@ gantt
     formal verification evidence bundle      :milestone, crit, r10, after r8, 0d
 ```
 
-✅ #181 → ✅ #257 → ✅ #259 → ✅ #240 → 🟡 #266 → ⛔ EPIC #274 (#272 → #254 → #253 → #271) → ⏳ CUTOVER → ⏳ #162 → ⏳ #163/#164 → ⏳ #166 → ⏳ #186
+✅ #181 → ✅ #257 → 🟡 #259 → ⏳ #240 → ⛔ #253 → ⛔ #254 → ⏳ CUTOVER → ⏳ #162 → ⏳ #163/#164 → ⏳ #166 → ⏳ #186
 
 ## The two blockers filed 2026-08-05
 
@@ -81,7 +86,7 @@ gantt
 | ⛔ **#253** | Endpoint-board OOBI registration binds no nonce. The signed preimage covers the endpoint record only — not the owner key hash, and no sequence or TxOutRef. Consequences: **custody squatting** (anyone replaying a valid signature can post an entry under their own owner key and seize lifecycle custody) and **stale-endpoint resurrection** (a superseded endpoint's signature stays valid forever, with no on-chain revocation). Bounded: the endpoint URL itself cannot be forged. |
 | ⛔ **#254** | No checkpoint-validator version migration. The preprod cutover is the **first migration event**, so existing checkpoints and the live board must be carried across the new validator hashes rather than orphaned. The follower pins a single checkpoint address at startup with no version awareness, so a migration blinds it on one side whichever way it is pinned — and the failure is silent, because an empty interest match is indistinguishable from a quiet chain. |
 
-Both are consumer-side stories of epic #171. The validator halves now have a **filed home: EPIC #274** (founded 2026-08-11, lane granted, builds gated on disk), which bundles #272, #254, #253, #271 and later the checkpoint-consumer example — all three touch the validator family and ride the cutover. It dispatches when the machine grants scope for the lane.
+Both are consumer-side stories of epic #171. The validator halves now have a **ruled home** (operator, 2026-08-06): one new **onchain epic** bundling #253, #254 and the checkpoint-consumer example — all three touch the validator family and ride the cutover. It dispatches when the machine grants scope for the lane.
 
 ## State by unit
 
@@ -93,7 +98,7 @@ Both are consumer-side stories of epic #171. The validator halves now have a **f
 | chain-query layer #257 (PR #258) | ✅ MERGED 2026-08-09 at head `669a79ed` — free query algebra, providers as interpreters, MPFS-pattern atomic snapshots; 8 audit rounds, 12/12 invariants, campaign closed by the matrix |
 | flake-lock enforcement #259 | ✅ MERGED 2026-08-09 (PR #260 → `5bf84982`) — the gate no longer silently rewrites flake.lock; clean-tree claims are self-supporting again. Residual on record: 4 of 6 declared rows were certified by their repairer after an override ended the audit campaign |
 | Koios hot-path #240 | 🟡 ACTIVE — SEATED 2026-08-09T17:25Z (Codex T.O. %6037 + Claude commit owner %6038, worktree /code/cardano-keri-240-localtier). SEVEN invariant rows at spec time (6 blocking, 1 advisory); the load-bearing one is INV-240-PARITY: each migrated verb must produce the SAME TRANSACTION as before migration on identical inputs — the row #257 never had. Consumes #257's algebra; #241 closed-as-overtaken, so this ticket alone makes every write verb third-party-free |
-| **EPIC #274 — the on-chain block**: #272 constitution+docs (GATING, seats live in e171) → #254 migration (enabler; adopts worktree + PR #270) → #253 board nonce → #271 bounty authentication (precedes #163/#164) | ⛔ **the onchain block — #272 first**: a 2026-08-11 audit produced a HIGH finding that was FICTION because `overview.md:86` presents an unopened target role as shipped state and nothing states the projection LAW (the chain projects the KEL; it never originates identity state). #272 fixes both before the next audit reads them. — #254 (migration) is the enabler since any validator change strands identities without it; #253 (board OOBI nonce) rides it; **#271 (NEW 2026-08-11: enforcement bounty payees unauthenticated — a mempool observer steals the hunter/convictor reward, inverting the incentive #163/#164 depend on)** must precede the hunter stories |
+| **#272 constitution+docs (GATING, e171)**, then the ONCHAIN EPIC (#254 → #253 → #271, lane requested 2026-08-11) | ⛔ **the onchain block — #272 first**: a 2026-08-11 audit produced a HIGH finding that was FICTION because `overview.md:86` presents an unopened target role as shipped state and nothing states the projection LAW (the chain projects the KEL; it never originates identity state). #272 fixes both before the next audit reads them. — #254 (migration) is the enabler since any validator change strands identities without it; #253 (board OOBI nonce) rides it; **#271 (NEW 2026-08-11: enforcement bounty payees unauthenticated — a mempool observer steals the hunter/convictor reward, inverting the incentive #163/#164 depend on)** must precede the hunter stories |
 | preprod cutover | ⏳ queued — desk-gated, executes through #254 |
 | relayer #162, hunters #163/#164, stranger audit #166, hardening #186 | ⏳ queued in that order |
 | formal-verification evidence bundle | ⛔ gates milestone close |
