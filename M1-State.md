@@ -1,11 +1,22 @@
 # Milestone 1 — Identity core, witnessed checkpoints on Cardano
 
-Updated: 2026-08-11
+Updated: 2026-08-12
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **⏸ PARKED — OMNIA PAUSA 2026-08-11T18:35Z** (machine owner, operator order;
-> not budget — Claude 51%, Codex 84% left, zero builds running). A pause, not
-> a teardown: nothing killed, every lane resumes where it stopped.
+> **▶ RELEASED 2026-08-12T05:42Z — on-chain epic #274 only, builds included.**
+> Everything else stays parked. The build gate set when the lane was granted
+> is LIFTED: `min-free` is 48 GiB again and main carries the auto-GC
+> thresholds and the runner fix together. Position: disk 58 GB, zero builds,
+> 10/10 CI runners live.
+>
+> **Work now**: #254 validator version migration (the enabler — every
+> validator change moves the script hash and would otherwise strand deployed
+> identities) → #253 endpoint-board nonce binding → #271 enforcement bounty
+> authentication. Then the checkpoint-consumer example, then the preprod
+> cutover.
+>
+> Everything landed 2026-08-11 stands: the KERI projection constitution, the
+> PR-description standard and its template, bounded collateral.
 >
 > **Landed today**: #272 the KERI projection constitution (PR #273) — the
 > chain projects the KEL and never originates identity state; #275 the PR
