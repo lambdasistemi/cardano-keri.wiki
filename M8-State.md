@@ -1,19 +1,19 @@
 # Milestone 8 — Blaster compiled UPLC verification
 
-Updated: 2026-08-11
+Updated: 2026-08-12
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **⏸ PARKED AGAIN 2026-08-11T18:35Z** — OMNIA PAUSA, machine owner, on the
-> operator's order. `#246` had already parked at 18:32:10Z on a direct operator
-> directive, at its Slice-B **planning** boundary — before any fresh owner,
-> auditor, draft, build or push. Nothing was in flight.
+> **▶ RELEASED 2026-08-12T05:50Z — EIGHT-BUILD CARRY GRANT.** Machine owner, on
+> the operator's order *"release the formal proof milestone and eight for carry"*.
+> **Not scope-bounded this time** — the milestone runs its own chain. The bound is
+> **capacity: eight builds, cumulative across the release**, recorded as a charged
+> grant beside a lifetime total of 7, never as a reset. At eight, M8 stops and
+> reports rather than re-baselining the counter.
 >
-> The 08-10T12:05Z release was **bounded to one ticket** and that bound held:
-> `#246` only, `#247`-`#250` never dispatched, skill lane never woken.
+> **First spend is ruled:** kill `INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT`,
+> the one `OPEN` `BLOCKING` row that put Slice B into `MUTATION-CAMPAIGN-OVERRUN`.
 >
-> **Slice A2 was ACCEPTED and pushed** at 08:50Z (`4a956102`) — the re-cut
-> worked. Slice B was authorized by the operator at 08:52Z and parked before it
-> started. **Release is the machine owner's alone.**
+> **Slice A2 remains ACCEPTED and pushed** (`4a956102`).
 
 The living state of [milestone 8](https://github.com/lambdasistemi/cardano-keri/milestone/8). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency*.
 
@@ -63,13 +63,13 @@ flowchart LR
 
 | | Blocker | Unblocked by |
 |---|---|---|
-| ⏳ | **`#246` Slice B** — authorized by the operator 08:52Z, then parked at its planning boundary before any owner, auditor, draft, build or push | Machine-owner RELEASE. Fresh audit budget was stated `0/3` for Slice B — but see the open discrepancy below, which must be settled first |
+| 🟡 | **`#246` Slice B** — `MUTATION-CAMPAIGN-OVERRUN`: 18 rows, `killed=13 residual=2 blocked=1 open=1`, builds `3/3` spent. The lane escalated rather than force-terminating, correctly | Released with capacity. The open `BLOCKING` row is killed first; the campaign then closes only on a real terminal condition |
 | ✅ | **`#246` Slice A + A2 — ACCEPTED** `4a956102`, pushed; audit report hash and remote SHA independently re-read, not relayed | Closed. The re-cut ruled on 08-10 worked: Slice A closed on a **bounded, true** claim with its coverage published, and A2 carried the closure property the auditor named |
 | ⛔ | **Lean-blaster PR #110** shows "changes requested" for a fix the rebase already landed | One operator word — it is a public action in an external repo. https://github.com/input-output-hk/Lean-blaster/pull/110 |
 | ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
 | ✅ | **Codex VERIFIED 2026-08-10T12:35Z** — 84% left, resets 15 Aug, read twice identical (machine owner's instrument). The erratic week was a **moved reset date**, not a bad instrument: the bucket genuinely rolled on the 8th | Resolved. Alternation unblocked; `#246` seats its Codex commit owner. Doctrine it produced: **a measurement carries its window** — a percentage without its reset boundary cannot tell a reset from a misread |
 
-| ⛔ | **Audit-budget discrepancy, unresolved** — Slice-B authorization states `builds_spent=0/3`; the lane measured `3/3` already spent on three cold ticket-gate runs, one per audit. The lane **adopted neither**, because writing `0/3` over a spent ladder would erase an open mutation campaign | A desk ruling before Slice B seats anything. Recording a budget as unspent when it is spent is a measurement that cannot distinguish two states of the world — the same defect this registry names three times over |
+| ⛔ | **`INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT` — `BLOCKING`, `OPEN`.** The frozen manifest's **top-level object** is neither enumerated nor key-set-pinned, so it can carry `variant: "defaultFunSemanticsVariantA"` — **pre-Conway V1/V2** — on the artifact whose purpose is to freeze a **post-Conway V3** identity, while the run publishes `unexpected=0 outcome=ESTABLISHED`. Ten mutants survive; independently a mandate failure (R-09, R-05a) | The first of the eight granted builds. Ruled **option A**: kill it. Accepting it open or re-scoping the container out were both **refused** — a `BLOCKING` row may not terminate `RESIDUAL` at any budget, and re-scoping would ship a baseline that can carry the wrong variant and call it established |
 
 ## State by unit
 
