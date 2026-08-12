@@ -3,19 +3,17 @@
 Updated: 2026-08-12
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **▶ RELEASED 2026-08-12T05:50Z — EIGHT-BUILD CARRY GRANT.** Machine owner, on
-> the operator's order *"release the formal proof milestone and eight for carry"*.
-> **Not scope-bounded this time** — the milestone runs its own chain. The bound is
-> **capacity: eight builds, cumulative across the release**, recorded as a charged
-> grant beside a lifetime total of 7, never as a reset. At eight, M8 stops and
-> reports rather than re-baselining the counter.
+> **⏸ PARKING 2026-08-12 — operator order.** M8 stops here. One `just ci` was in
+> flight at the order and is being **allowed to land** — a build killed mid-flight
+> destroys work — so this reads `PARKING` until it completes, then `PARKED`.
 >
-> **OPERATOR RULING 2026-08-12 — option C.** The manifest's top-level container is
-> placed **out of scope**. The desk had refused this and was overruled; the refusal
-> is withdrawn. The row terminates **`BLOCKED`** — not killed, not accepted — and
-> the milestone ships a **narrower claim with its boundary published**.
+> Released 2026-08-12T05:50Z with an **eight-build carry grant**; **five remain**.
+> The release was capacity-bounded, not scope-bounded, and the milestone spent it
+> on `#246` alone: `#247`-`#250` never dispatched, skill lane never woken.
 >
-> **Slice A2 remains ACCEPTED and pushed** (`4a956102`).
+> **Delivered in this window:** Slice A2 accepted and pushed (`4a956102`); the
+> operator's option-C re-scope executed in full; Slice C opened with 16 rows and
+> two gates frozen and falsified before any implementation.
 
 The living state of [milestone 8](https://github.com/lambdasistemi/cardano-keri/milestone/8). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency*.
 
@@ -65,7 +63,8 @@ flowchart LR
 
 | | Blocker | Unblocked by |
 |---|---|---|
-| 🟡 | **`#246` Slice B** — `MUTATION-CAMPAIGN-OVERRUN`: 18 rows, `killed=13 residual=2 blocked=1 open=1`, builds `3/3` spent. The lane escalated rather than force-terminating, correctly | Released with capacity. The open `BLOCKING` row is killed first; the campaign then closes only on a real terminal condition |
+| ✅ | **`#246` Slice B — CLOSED** via the operator's option-C ruling. Campaign `rows=18 killed=14 residual=2 blocked=2 open=0` | Closed. The `BLOCKING` row terminated **`BLOCKED`** — not killed, not accepted — with its exact fact recorded, the claim versioned v1/v2, and follow-up **`T246-F7`** filed and pushed |
+| 🟡 | **`#246` Slice C — OPEN** 16 rows declared (15 `BLOCKING`, 1 advisory), `INV-246-C1..C13`, severities fixed at spec time. Gates `C-v1` and `ticket-v5` frozen and **both falsified** (exit 1) before implementation | Parked at this boundary by operator order. Budget `lifetime=10, release grant 8, spent 3, remaining 5` |
 | ✅ | **`#246` Slice A + A2 — ACCEPTED** `4a956102`, pushed; audit report hash and remote SHA independently re-read, not relayed | Closed. The re-cut ruled on 08-10 worked: Slice A closed on a **bounded, true** claim with its coverage published, and A2 carried the closure property the auditor named |
 | ⛔ | **Lean-blaster PR #110** shows "changes requested" for a fix the rebase already landed | One operator word — it is a public action in an external repo. https://github.com/input-output-hk/Lean-blaster/pull/110 |
 | ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
