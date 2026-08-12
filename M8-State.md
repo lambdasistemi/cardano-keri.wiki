@@ -3,9 +3,11 @@
 Updated: 2026-08-12
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **⏸ PARKING 2026-08-12 — operator order.** M8 stops here. One `just ci` was in
-> flight at the order and is being **allowed to land** — a build killed mid-flight
-> destroys work — so this reads `PARKING` until it completes, then `PARKED`.
+> **⏸ PARKED 2026-08-12 — operator order.** M8 is stopped. The `just ci` that was
+> in flight at the order was **allowed to land** rather than killed — a build killed
+> mid-flight destroys work — and has completed. Both lanes report `PARKED` with
+> durable resume records; worktree clean at `48906fe`; nothing merged or pushed
+> during the pause.
 >
 > Released 2026-08-12T05:50Z with an **eight-build carry grant**; **five remain**.
 > The release was capacity-bounded, not scope-bounded, and the milestone spent it
