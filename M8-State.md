@@ -10,8 +10,10 @@ Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 > grant beside a lifetime total of 7, never as a reset. At eight, M8 stops and
 > reports rather than re-baselining the counter.
 >
-> **First spend is ruled:** kill `INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT`,
-> the one `OPEN` `BLOCKING` row that put Slice B into `MUTATION-CAMPAIGN-OVERRUN`.
+> **OPERATOR RULING 2026-08-12 — option C.** The manifest's top-level container is
+> placed **out of scope**. The desk had refused this and was overruled; the refusal
+> is withdrawn. The row terminates **`BLOCKED`** — not killed, not accepted — and
+> the milestone ships a **narrower claim with its boundary published**.
 >
 > **Slice A2 remains ACCEPTED and pushed** (`4a956102`).
 
@@ -69,7 +71,7 @@ flowchart LR
 | ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
 | ✅ | **Codex VERIFIED 2026-08-10T12:35Z** — 84% left, resets 15 Aug, read twice identical (machine owner's instrument). The erratic week was a **moved reset date**, not a bad instrument: the bucket genuinely rolled on the 8th | Resolved. Alternation unblocked; `#246` seats its Codex commit owner. Doctrine it produced: **a measurement carries its window** — a percentage without its reset boundary cannot tell a reset from a misread |
 
-| ⛔ | **`INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT` — `BLOCKING`, `OPEN`.** The frozen manifest's **top-level object** is neither enumerated nor key-set-pinned, so it can carry `variant: "defaultFunSemanticsVariantA"` — **pre-Conway V1/V2** — on the artifact whose purpose is to freeze a **post-Conway V3** identity, while the run publishes `unexpected=0 outcome=ESTABLISHED`. Ten mutants survive; independently a mandate failure (R-09, R-05a) | The first of the eight granted builds. Ruled **option A**: kill it. Accepting it open or re-scoping the container out were both **refused** — a `BLOCKING` row may not terminate `RESIDUAL` at any budget, and re-scoping would ship a baseline that can carry the wrong variant and call it established |
+| ⛔ | **`INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT` — `BLOCKING`, terminating `BLOCKED` by operator ruling.** The manifest's top-level object is neither enumerated nor key-set-pinned: a key added there is outside `fields`, `reconciled` and `unexpected`, and read by nothing. **The `variant` field sits at top level.** Desk-verified after the ruling: the #234 checker has no variant handling, the trust-base table has no variant row, and `S2Cek.lean` takes the variant as a runtime parameter — so **nothing in the checked surface pins the semantics variant of the frozen baseline** | A filed follow-up for container closure. Blocking fact recorded: *placed out of scope by operator decision 2026-08-12; settling it requires a scope change above the ticket.* The shipped record must carry this boundary wherever `outcome=ESTABLISHED` appears, and into the `ckeri` bundle — not the ledger alone |
 
 ## State by unit
 
