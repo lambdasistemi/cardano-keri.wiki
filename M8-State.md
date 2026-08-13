@@ -1,6 +1,6 @@
 # Milestone 8 — Blaster compiled UPLC verification
 
-Updated: 2026-08-12
+Updated: 2026-08-13
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 > **⏸ PARKED 2026-08-12 — operator order.** M8 is stopped. The `just ci` that was
@@ -73,6 +73,8 @@ flowchart LR
 | ✅ | **Codex VERIFIED 2026-08-10T12:35Z** — 84% left, resets 15 Aug, read twice identical (machine owner's instrument). The erratic week was a **moved reset date**, not a bad instrument: the bucket genuinely rolled on the 8th | Resolved. Alternation unblocked; `#246` seats its Codex commit owner. Doctrine it produced: **a measurement carries its window** — a percentage without its reset boundary cannot tell a reset from a misread |
 
 | ⛔ | **`INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT` — `BLOCKING`, terminating `BLOCKED` by operator ruling.** The manifest's top-level object is neither enumerated nor key-set-pinned: a key added there is outside `fields`, `reconciled` and `unexpected`, and read by nothing. **The `variant` field sits at top level.** Desk-verified after the ruling: the #234 checker has no variant handling, the trust-base table has no variant row, and `S2Cek.lean` takes the variant as a runtime parameter — so **nothing in the checked surface pins the semantics variant of the frozen baseline** | A filed follow-up for container closure. Blocking fact recorded: *placed out of scope by operator decision 2026-08-12; settling it requires a scope change above the ticket.* The shipped record must carry this boundary wherever `outcome=ESTABLISHED` appears, and into the `ckeri` bundle — not the ledger alone |
+
+| ✅ | **Topology ruled 2026-08-13** — `#246` reports **directly to the desk** while it is the sole active ticket; `e190` retains `#247`-`#250` and regains `#246` when the portfolio opens. Effective at release | Desk ruling, not escalated. Structural rather than performance: an epic owner with **one** child has nothing to coordinate and is a relay by construction. `e190` is invited to argue it down |
 
 ## State by unit
 
