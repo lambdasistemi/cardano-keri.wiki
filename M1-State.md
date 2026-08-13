@@ -1,6 +1,6 @@
 # Milestone 1 — Identity core, witnessed checkpoints on Cardano
 
-Updated: 2026-08-12
+Updated: 2026-08-13
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 > **▶ RELEASED 2026-08-12T05:42Z — on-chain epic #274 only, builds included.**
@@ -8,6 +8,10 @@ Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 > is LIFTED: `min-free` is 48 GiB again and main carries the auto-GC
 > thresholds and the runner fix together. Position: disk 58 GB, zero builds,
 > 10/10 CI runners live.
+>
+> **New M1 exit condition (2026-08-13)**: no finding from the money-path
+> census milestone is still open when preprod is announced. Public issues are
+> permanent and indexed, and the announcement follows M1.
 >
 > **Work now**: #254 validator version migration (the enabler — every
 > validator change moves the script hash and would otherwise strand deployed
