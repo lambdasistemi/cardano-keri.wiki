@@ -1,13 +1,22 @@
 # Milestone 1 — Identity core, witnessed checkpoints on Cardano
 
-Updated: 2026-08-13
+Updated: 2026-08-14
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **▶ RELEASED 2026-08-12T05:42Z — on-chain epic #274 only, builds included.**
-> Everything else stays parked. The build gate set when the lane was granted
-> is LIFTED: `min-free` is 48 GiB again and main carries the auto-GC
-> thresholds and the runner fix together. Position: disk 58 GB, zero builds,
-> 10/10 CI runners live.
+> **✅ ALL ON-CHAIN CHILDREN MERGED — 2026-08-14.** Epic #274 has shipped
+> every child: #272 the projection constitution (PR #273), #253 board OOBI
+> one-use owner authorization (`fb4e58a0`), #271 bounty commitment mechanism
+> (`7a6661b7`), #254 checkpoint validator version migration (`ae99e35e`).
+>
+> **This is not the cutover.** Merged source changes nothing deployed: preprod
+> identities remain on the v0 script hashes until the cutover runs, which is
+> why the ordering constraint is migration-before-DEPLOYMENT, not
+> migration-before-merge. Still open before any cutover: #279 (a live preprod
+> inventory — an ARMED or FROZEN v0 checkpoint has no authorized exit and
+> blocks the whole cutover), the consumer-side seam acceptance (T254-405,
+> awaiting a separately-seated owner), #280 (E2E freeze/convict wiring), and
+> the checkpoint-side wiring of #271's bounty commitment — until that wiring
+> lands, the bounty-theft path is unchanged on the deployed validators.
 >
 > **New M1 exit condition (2026-08-13)**: no finding from the money-path
 > census milestone is still open when preprod is announced. Public issues are
