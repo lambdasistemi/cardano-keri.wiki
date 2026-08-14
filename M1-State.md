@@ -3,10 +3,24 @@
 Updated: 2026-08-14
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **✅ ALL ON-CHAIN CHILDREN MERGED — 2026-08-14.** Epic #274 has shipped
-> every child: #272 the projection constitution (PR #273), #253 board OOBI
-> one-use owner authorization (`fb4e58a0`), #271 bounty commitment mechanism
-> (`7a6661b7`), #254 checkpoint validator version migration (`ae99e35e`).
+> **⏸ PARKED — OMNIA PAUSA 2026-08-14T14:59:45Z** (machine-wide, operator
+> order). A pause, not a teardown: nothing killed, every context survives,
+> every lane resumes where it stopped.
+>
+> **Shipped today**: epic #274 complete in source — #272 projection
+> constitution, #253 board OOBI binding, #271 bounty commitment, #254
+> checkpoint validator version migration. All four merged; none deployed.
+>
+> **In flight at the stop**: #280 (E2E freeze/convict wiring, e274) and #162
+> (relayer, e156). **Still open before any cutover**: #279 preprod inventory
+> (an ARMED or FROZEN v0 checkpoint has no authorized exit and blocks it
+> entirely), the consumer-side seam acceptance, and the checkpoint-side
+> wiring already merged but not deployed.
+>
+> **Closed in main, open on preprod** — merged validator source changes
+> nothing on chain until the cutover runs.
+>
+> Released only by the machine owner, scoped and in writing.
 >
 > **This is not the cutover.** Merged source changes nothing deployed: preprod
 > identities remain on the v0 script hashes until the cutover runs, which is
