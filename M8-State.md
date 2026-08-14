@@ -1,21 +1,19 @@
 # Milestone 8 — Blaster compiled UPLC verification
 
-Updated: 2026-08-13
+Updated: 2026-08-14
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **⏸ PARKED 2026-08-12 — operator order.** M8 is stopped. The `just ci` that was
-> in flight at the order was **allowed to land** rather than killed — a build killed
-> mid-flight destroys work — and has completed. Both lanes report `PARKED` with
-> durable resume records; worktree clean at `48906fe`; nothing merged or pushed
-> during the pause.
+> **⏸ PARKED — OMNIA PAUSA 2026-08-14T14:59Z**, machine owner, on the operator's
+> order. Machine-wide. `#246` had already parked itself at **12:15Z** at candidate
+> `590f492b`, **pending issue #289** — the blocking repair was **split out rather
+> than widening `#246`**, and `commit-owner-D2` was closed as not-at-fault.
 >
-> Released 2026-08-12T05:50Z with an **eight-build carry grant**; **five remain**.
-> The release was capacity-bounded, not scope-bounded, and the milestone spent it
-> on `#246` alone: `#247`-`#250` never dispatched, skill lane never woken.
->
-> **Delivered in this window:** Slice A2 accepted and pushed (`4a956102`); the
-> operator's option-C re-scope executed in full; Slice C opened with 16 rows and
-> two gates frozen and falsified before any implementation.
+> No M8 build was in flight at declaration. Store **59.1 GiB** avail, 11.1 above
+> `min-free`. Nothing killed, no worktree retired, no commit dropped.
+> **Release is the machine owner's alone, scoped and in writing — silence is not
+> release.**
+
+
 
 The living state of [milestone 8](https://github.com/lambdasistemi/cardano-keri/milestone/8). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency*.
 
