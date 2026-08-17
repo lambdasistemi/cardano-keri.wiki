@@ -2,12 +2,17 @@
 
 Updated: 2026-08-14
 
-> **Reshaped 2026-08-17** — M1 now targets a per-AID append-only multi-branch
-> observation record plus a validator-derived cursor; conviction and the
-> divergence bond exit the design (#164 closed), freeze survives only as the
-> optional maintained tier, #291 graduates to a gate. The milestone
-> description on GitHub is authoritative; diagrams and rows below predate the
-> reshape until refreshed.
+> **Reshaped 2026-08-17** (evening revision after adversarial design review) —
+> M1 now targets per-AID append-only multi-branch observation records (MPF
+> spine) plus validator-derived cursors; conviction and the divergence bond
+> exit the design (#164 closed), freeze is replaced by an optional
+> maintenance escrow (no forfeiture anywhere), close leaves a permanent
+> marker, lineages get juvenility + successor stamping, #291 widens to the
+> INV-BIND class gate (G0) and #171 gains archival lineage enumeration (G2).
+> M1 is an architectural experiment until gates G0–G3 pass; product
+> graduation additionally needs a named pilot and an independent watcher
+> pilot. The milestone description on GitHub is authoritative; diagrams and
+> rows below predate the reshape until refreshed.
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 > **⏸ PARKED — OMNIA PAUSA 2026-08-14T14:59:45Z** (machine-wide, operator
