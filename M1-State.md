@@ -12,7 +12,9 @@ Updated: 2026-08-14
 > M1 is an architectural experiment until gates G0–G3 pass; product
 > graduation additionally needs a named pilot and an independent watcher
 > pilot. The milestone description on GitHub is authoritative; diagrams and
-> rows below predate the reshape until refreshed.
+> rows below predate the reshape until refreshed. Full dossier (mandate v2
+> backup, position, nine defenses, review verdict):
+> [[M1-Reshape-2026-08-17]].
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 > **⏸ PARKED — OMNIA PAUSA 2026-08-14T14:59:45Z** (machine-wide, operator
