@@ -1,6 +1,13 @@
-# Milestone 1 — Identity core, witnessed checkpoints on Cardano
+# Milestone 1 — Identity core: multi-branch record + cursor on Cardano
 
 Updated: 2026-08-14
+
+> **Reshaped 2026-08-17** — M1 now targets a per-AID append-only multi-branch
+> observation record plus a validator-derived cursor; conviction and the
+> divergence bond exit the design (#164 closed), freeze survives only as the
+> optional maintained tier, #291 graduates to a gate. The milestone
+> description on GitHub is authoritative; diagrams and rows below predate the
+> reshape until refreshed.
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 > **⏸ PARKED — OMNIA PAUSA 2026-08-14T14:59:45Z** (machine-wide, operator
