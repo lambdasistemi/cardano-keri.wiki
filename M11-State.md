@@ -73,6 +73,32 @@ under 16,384 never prove a transaction fits, and these are skeletons.
 | **S0** size fail-fast | 🟡 VERDICT IN — 6 PASS, 1 REDESIGN; redesign under way | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
 | **S1** harness quality | 🟡 ACTIVE — dispatched, pane `%6697` | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
 
+## M1 backlog triage — complete, nothing applied
+
+Operator priority: the M1 product line resumes under M1.2. All **15 of 15** open milestone-1
+issues were triaged against the record+cursor family the same day the directive arrived.
+
+| disposition | count | issues |
+|---|---:|---|
+| ✅ ADOPT | 7 | #162 #166 #171 #226 #227 #275 #291 |
+| 🟡 REWRITE | 8 | #156 #163 #183 #184 #185 #186 #274 #279 |
+| ⏳ CLOSE | 0 | — |
+
+Two mandate clauses decided most rulings: **no on-chain flow whose profitability depends on
+another party's misbehavior**, and **grading is never gating and never economic**. Together they
+retire M1's hunter economy — bond, ARMED, claim, FROZEN, thaw — while the duplicity **detection**
+obligation survives into the cursor's `duplicity-detected` state and the mandated
+AUTHORIZING-before / REFUSED-after consumer demonstration. #274's projection law — *Cardano
+projects the KEL; the chain never originates identity state* — is preserved word for word as
+M1.2's foundation.
+
+⛔ **Nothing is applied.** No issue has been edited, re-homed, commented on, or closed. Two
+barriers stand: the machine's manifest-bound bookkeeping extension, and the project owner's
+acceptance of the exact 15-row manifest.
+
+❓ **One question escalated rather than guessed:** #279's destination — does the preprod cutover
+still target checkpoint-v1, retarget to the record+cursor family, or is it abandoned?
+
 ## Blockers, each with what would unblock it
 
 | # | blocker | what unblocks it |
