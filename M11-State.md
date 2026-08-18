@@ -1,0 +1,74 @@
+# M11 — M1.2, the decomposed record+cursor family
+
+Outcome: the decomposed record+cursor family, delivered as usable packaged executables
+on the provisional `ckeri` line.
+
+Updated: 2026-08-18
+
+Status: **architectural experiment** until its gates pass. The experiment claims policy is
+in force for every external word. Founded 2026-08-18 on M1's terminal evidence.
+
+Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
+
+## Where the milestone is
+
+Released scope is **S0 + S1 only**. S2 and S3 are withheld by the machine release, and S3
+additionally requires a second written release naming every write it performs. Order only —
+no dates are estimated, so nothing here is drawn with a width.
+
+```mermaid
+flowchart TD
+  M1["✅ M1 terminal — both verdicts in"] --> RULE["✅ ruling: monolithic checkpoint NO-GO<br/>25,934 B = 158.3% of tx limit"]
+  RULE --> F["✅ M11 founded 2026-08-18<br/>8/8 inheritances verified by the desk"]
+  F --> S0["🟡 S0 — per-script SIZE fail-fast<br/>skeletons measured vs 16,133 B ceiling<br/>any member >80% is redesigned"]
+  F --> S1["🟡 S1 — HARNESS QUALITY first<br/>semantic vector comparison, pinned tools<br/>every gate proven able to fail"]
+  S1 --> AUTH["S1 authorizes subject work"]
+  S0 --> S2["⏳ S2 — family behaviour<br/>INV-BIND five-gate pattern<br/>WITHHELD by release"]
+  AUTH --> S2
+  S2 --> S3["⛔ S3 — G2 preprod drill<br/>needs a SECOND written machine release"]
+  S3 --> AUDIT["⏳ outcome audit — obtain the artifact as a stranger would"]
+  ART["⛔ milestone artifact: ckeri line<br/>publication withheld by current release"] --> AUDIT
+```
+
+## The two live gates
+
+| gate | state | what it must produce |
+|---|---|---|
+| **S0** size fail-fast | 🟡 released, lane requested | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
+| **S1** harness quality | 🟡 released, lane requested | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
+
+## Blockers, each with what would unblock it
+
+| # | blocker | what unblocks it |
+|---|---|---|
+| 1 | ⛔ The outcome names "usable packaged executables", but the current release withholds release and every authenticated product mutation — so the milestone cannot yet satisfy its own outcome sentence. | a later machine release restoring publication for the `ckeri` line |
+| 2 | ⛔ S2 family behaviour is withheld. | S0's evidence, then a release covering deep work |
+| 3 | ⛔ S3 / G2 preprod is withheld. | a SECOND written machine release naming every write the drill performs |
+| 4 | ❓ Both lanes are requested but not yet dispatched — no child has posted its own `START`. | machine-owner mechanics, routed through the project owner |
+| 5 | ⛔ The installed milestone description carries no bare M11-State URL, which the publisher requires; the desk is not authorized to edit the description. | a project-owner ruling on who edits the description |
+
+## Why S1 comes before subject work
+
+M1 spent **four cold slots on four distinct harness failures and got no verdict about its
+subject from any of them.** Two of those four shared one root cause: the gate regenerates
+vectors and diffs them byte-for-byte against committed files, so any drift between the
+generating environment and the committed bytes fails on cosmetics. S1 is that lesson spent
+rather than merely recorded, and its governing rule is that **no scaffolding defect may
+consume a second slot for the same cause.**
+
+## Supervision
+
+The desk's lane-terminal beat is armed and was demonstrated able to fire before it was
+trusted: three legs (terminal event, wedge, failed dispatch), with a silent control proving
+it discriminates a wedged lane from a finished one rather than alarming on age alone.
+
+## Inherited, not re-derived
+
+✅ the proven decoder repair (16/16 adversarial RED→GREEN in both languages, against a gate
+frozen before any build and never re-versioned) · ✅ the G1 budget map with every caveat
+intact (memory binds before CPU; proof depth is not the cost driver; the witness frontier
+was never reached) · ✅ the frozen-gate methodology · ✅ the scaffolding lesson S1 exists to
+prevent recurring.
+
+M1 is custodial-terminal and is not reopened. Its evidence corpus is at wiki
+M1-Reshape-2026-08-17 and M1-Terminal-Evidence-2026-08-18.
