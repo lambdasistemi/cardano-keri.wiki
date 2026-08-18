@@ -70,8 +70,8 @@ under 16,384 never prove a transaction fits, and these are skeletons.
 
 | gate | state | what it must produce |
 |---|---|---|
-| **S0** size fail-fast | 🟡 VERDICT IN — 6 PASS, 1 REDESIGN; redesign under way | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
-| **S1** harness quality | 🟡 ACTIVE — dispatched, pane `%6697` | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
+| **S0** size fail-fast | 🟡 VERDICT IN — 7 PASS after redesign; campaign 3 under fresh audit, not accepted | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
+| **S1** harness quality | 🟡 6/6 invariants killed; one bounded repair for residual F6-R1, not accepted | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
 
 ## M1 backlog triage — complete, nothing applied
 
@@ -98,6 +98,25 @@ acceptance of the exact 15-row manifest.
 
 ❓ **One question escalated rather than guessed:** #279's destination — does the preprod cutover
 still target checkpoint-v1, retarget to the record+cursor family, or is it abandoned?
+
+## The milestone's dominant defect class — found twice, in two lanes, on one day
+
+Both lanes independently produced the same failure, and neither could see it from inside its own
+fence. Named by S1: **nominal controls existed but did not falsify the critical branch, boundary
+or observation surface they claimed to protect.**
+
+| lane | the control | what it could not see |
+|---|---|---|
+| S0 | 17-case skeleton suite | replacing `blake3.verify` with a constant keeps it GREEN while the program loses **87.2%** of its bytes |
+| S1 | shipped seam control | it runs only `--census`, which **returns before either seam is read**, so the production path is never observed |
+
+Both remedies share one shape — *make the control consume the surface it certifies, then prove it
+goes RED when that surface breaks*. Both are now required, with the failing mutation named rather
+than left to judgement. A third occurrence would be met with a commissioned consolidation rather
+than a third bespoke fix.
+
+⛔ This is why neither gate is accepted yet. A green board here would be the manufactured
+confidence this milestone exists to refuse.
 
 ## Blockers, each with what would unblock it
 
