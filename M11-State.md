@@ -30,28 +30,42 @@ flowchart TD
   ART["⛔ milestone artifact: ckeri line<br/>publication withheld by current release"] --> AUDIT
 ```
 
-## S0 verdict — in, and provisional
+## S0 verdict — the gate fired on its first use
 
-All seven family members measured from skeletons: append 5,037 B (31.22% of the 16,133 B
-reference ceiling) · cursor 5,028 B (31.16%) · lineage 1,715 B (10.63%) · maintenance escrow
-999 B (6.19%) · staging/proof-token 1,609 B (9.97%) · consumer predicates 1,037 B (6.42%) ·
-reference cursor consumer 1,517 B (9.40%). No member is near the 80% redesign threshold.
+Corrected set (submission 2, `02c486e`), with the real INV-BIND/SAID cost included. S0
+superseded its own earlier, cheaper numbers once its audit found that cost omitted.
 
-For scale: the M1 monolith that was ruled NO-GO measured 25,934 B — **160.8%** of that same
-ceiling. The decomposed family's largest member is 31.22%.
+| member | bytes | % of 16,133 B ceiling | row |
+|---|---:|---:|---|
+| append | 3,567 | 22.10% | ✅ PASS |
+| cursor | 3,475 | 21.53% | ✅ PASS |
+| lineage | 2,078 | 12.88% | ✅ PASS |
+| maintenance escrow | 831 | 5.15% | ✅ PASS |
+| **staging / proof-token** | **13,144** | **81.47%** | ⛔ **REDESIGN** |
+| consumer predicates | 699 | 4.33% | ✅ PASS |
+| reference cursor consumer | 1,389 | 8.60% | ✅ PASS |
 
-⛔ **It is not accepted.** The independent audit returned FINDINGS — 2 blocking, 9 tier-2,
-plus an owner-held blocker: the actual INV-BIND/SAID cost was omitted from the measurement.
-A skeleton that omits real work manufactures a small number, so these rows are **provisional
-and may move**, and `redesign=0` is a count under an incomplete cost model rather than a
-cleared field. Caveat standing on every row in both directions: *size-only; transaction-fit
-unproven* — script bytes under 16,384 never prove a transaction fits.
+Including the omitted cost moved staging/proof-token from 9.97% to **81.47%**, across the
+threshold, with `action=stop-before-deep-build`. That is the fail-fast gate doing exactly what
+it was built for — catching an over-budget member at skeleton stage, before deep work, which
+is the one thing M1 could not do.
+
+For scale: the monolith ruled NO-GO measured 25,934 B — **160.8%** of this ceiling. Six of the
+seven decomposed members now sit between 4% and 22%. The family is viable and it is **not
+uniformly cheap**; the expensive member is the one whose policy is itself a parser script.
+
+Redesign of that member is ruled **in scope for S0** and is under way, bounded to reshaping the
+skeleton and re-measuring — S2 deep behaviour stays withheld. Still open from the audit: 2
+blocking, 9 tier-2, and anti-stub reachability.
+
+⛔ Caveat on every row, in both directions: *size-only; transaction-fit unproven.* Script bytes
+under 16,384 never prove a transaction fits, and these are skeletons.
 
 ## The two live gates
 
 | gate | state | what it must produce |
 |---|---|---|
-| **S0** size fail-fast | 🟡 VERDICT IN, audit returned FINDINGS — not accepted | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
+| **S0** size fail-fast | 🟡 VERDICT IN — 6 PASS, 1 REDESIGN; redesign under way | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
 | **S1** harness quality | 🟡 ACTIVE — dispatched, pane `%6697` | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
 
 ## Blockers, each with what would unblock it
