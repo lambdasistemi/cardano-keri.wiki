@@ -61,6 +61,8 @@ solved this class one milestone earlier, and it inherited that path`s measured 1
 premint SAID bound deliberately. Still open from the audit: 2
 blocking, 9 tier-2, and anti-stub reachability.
 
+⛔ **Co-residency, carried not closed.** TxB structurally needs append + cursor + staging together = **25,617 B** (one pair-token burn authenticates both append and cursor). M1's fatal monolith was 25,934 B — but that was ONE script against a per-script limit, and this is a SUM of three each under it. S0 superseded its own CO-RESIDENCY-FAIL on desk challenge: the skeletons have no witness construction, so no governing limit is established. Read-only evidence shows the repository's established pattern is REFERENCE scripts, not inline, so the likely branch is **cost** (`maxRefScriptSizePerTx` + fee tiers), not a body-limit death. Scheduled as S2's first question.
+
 ⛔ Caveat on every row, in both directions: *size-only; transaction-fit unproven.* Script bytes
 under 16,384 never prove a transaction fits, and these are skeletons.
 
