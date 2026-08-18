@@ -70,8 +70,35 @@ under 16,384 never prove a transaction fits, and these are skeletons.
 
 | gate | state | what it must produce |
 |---|---|---|
-| **S0** size fail-fast | ✅ ACCEPTED — 7 PASS after redesign; final `137edef0`, three campaigns, AUDIT-PASS | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
-| **S1** harness quality | ✅ ACCEPTED with named residual A3-F1 — final `cde29251`, 6/6 invariants killed, F6 killed | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
+| **S0** size fail-fast | ✅ ACCEPTED and archived | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
+| **S1** harness quality | ✅ ACCEPTED with named residual A3-F1, archived | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
+
+## Activated — and what activation did not do
+
+`M12-S2-ACTIVATED` was recorded 2026-08-18. **Surface A** (S2 behaviour/budget work) and
+**Surface B** (landing the accepted decoder repair on `main`) are live; two lanes are dispatched.
+
+| lane | surface | state |
+|---|---|---|
+| `b-decoder` | B — decoder to `main` | 🟡 dispatched, mandate frozen on gate `7037228` |
+| `s2-witness` | A slice 1 — witness mode | 🟡 dispatched |
+
+⛔ **Activation discharged no residual.** All S0 figures remain size-only; the 25,617 B and
+26,448 B co-residency sums are **evidence, not a NO-GO**; the pair-token coupling is a **skeleton
+artifact, not a released invariant**; #291 is unmerged with prose as its only control; A3-F1 leaves
+the harness blind to the toolchain seam; mutation coverage is not general; and **no offchain TxB
+builder, manifest or transaction test exists yet** — building one is why the S2 slice exists.
+
+⛔ **Activation authorizes no build.** A host-wide interlock binds every realization: acquire the
+programme token, then the host token; release host, then programme. Another programme builds on
+this machine.
+
+⛔ **No S2 final candidate** may be declared until Surface B's SHA lands on `main`, is incorporated,
+and S2's gates are rerun on that ancestry. No pre-B number travels as current.
+
+❓ **Surface C** (issue mutations) stays prepared-inactive pending exact-payload acceptance, and
+**`Q-003`** — commissioning the control-observability consolidation, four instances of the class,
+one of them this desk's own instrument — remains unresolved.
 
 ## M1 backlog triage — complete, nothing applied
 
