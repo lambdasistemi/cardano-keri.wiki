@@ -70,8 +70,8 @@ under 16,384 never prove a transaction fits, and these are skeletons.
 
 | gate | state | what it must produce |
 |---|---|---|
-| **S0** size fail-fast | 🟡 VERDICT IN — 7 PASS after redesign; campaign 3 under fresh audit, not accepted | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
-| **S1** harness quality | 🟡 6/6 invariants killed; one bounded repair for residual F6-R1, not accepted | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
+| **S0** size fail-fast | ✅ ACCEPTED — 7 PASS after redesign; final `137edef0`, three campaigns, AUDIT-PASS | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
+| **S1** harness quality | ✅ ACCEPTED with named residual A3-F1 — final `cde29251`, 6/6 invariants killed, F6 killed | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
 
 ## M1 backlog triage — complete, nothing applied
 
@@ -98,6 +98,29 @@ acceptance of the exact 15-row manifest.
 
 ❓ **One question escalated rather than guessed:** #279's destination — does the preprod cutover
 still target checkpoint-v1, retarget to the record+cursor family, or is it abandoned?
+
+## Both released gates are accepted — and what that does not mean
+
+S0 and S1 are each **accepted at milestone level** after the desk independently verified their
+exact final trees rather than relaying the lanes' own reports. The activation package is submitted;
+**surfaces A (S2) and B (decoder to `main`) remain inactive** until the project owner verifies it
+and records `M12-S2-ACTIVATED`.
+
+Acceptance here means *accepted with residuals*, and the residuals are inherited by whatever comes
+next rather than discharged by the acceptance:
+
+- ⛔ **transaction fit is unproven.** Every size row carries *size-only*. TxB structurally needs
+  25,617 B (158.78%), or **26,448 B (163.93%)** once the escrow premium is claimed — and the
+  governing limit is still **undetermined** because no witness construction exists. S0 does record
+  the pair-token coupling as a **skeleton artifact, not a released invariant**, so those sums may
+  dissolve in S2 rather than being structural.
+- ⛔ **#291 is unmerged**, and prose is the only control on that dependency.
+- ⛔ **A3-F1**: the harness does not observe the `AIKEN_EXPECTED_VERSION` seam. S0's binary-content
+  pin protects the *measurements*; it does not establish that harness runs detect a drifted
+  toolchain.
+- ⛔ **no offchain TxB builder, manifest or transaction test exists at all.**
+- ❓ **The unfalsified-control class is unresolved** — four instances, one of them the desk's own
+  monitoring check. Commissioning is asked in `Q-003` and not yet ruled.
 
 ## The milestone's dominant defect class — found twice, in two lanes, on one day
 
