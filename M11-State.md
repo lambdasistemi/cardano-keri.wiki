@@ -73,6 +73,38 @@ under 16,384 never prove a transaction fits, and these are skeletons.
 | **S0** size fail-fast | ✅ ACCEPTED and archived | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
 | **S1** harness quality | ✅ ACCEPTED with named residual A3-F1, archived | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
 
+## PARKED FOR SUCCESSION — owner transfer, not a milestone pause
+
+**Parked:** 2026-08-18T18:42Z UTC. **Authority:** operator ruling
+`RULING-OPERATOR-m12-owner-succession-2026-08-18.md`, sha256 `08f50ecd…e72a5`, relayed as NOTE-018.
+
+The incumbent milestone owner (pane `%6695`) is parking so the appointed successor (pane `%6656`)
+can take the desk. **This is a transfer of supervision, not a stop of work.** No lane is halted, no
+process killed, no worktree torn down: `children-retained=true`.
+
+| lane | pane(s) | state | what unblocks it |
+|---|---|---|---|
+| **Surface B** `b-decoder` | `%6715` owner, `%6720` Grok repair owner | static-ready candidate `f31c467b` / tree `54f17e58`; **parked on Q-002 → project Q-007**; frozen gate `7037228…` unchanged; builds **0/1**; no auditor, nothing pushed | the **Q-007** ruling on extending the proof fence by exactly `registration_tests.ak` |
+| **S2** `s2-witness` | `%6716` owner, `%6718` commit owner | provisional `9049f379` / tree `879368df`; parked on the **mechanized** accepted-landed-Surface-B boundary (gate `s2w-v2`, contract RED `exit 42: surface-B-oracle-unavailable`); submission uncharged; builds **0/3** | Surface B landing, then incorporation and gate rerun on that ancestry |
+
+## Open decisions the successor inherits — no answers invented here
+
+- **`Q-007`** — extend the A-006 proof fence by one file so the single authorized build is not spent
+  on a known wrong-reason failure. **Blocking Surface B.**
+- **`Q-003`** — commission or decline the control-observability consolidation. Seven instances of
+  the class; four of them in the desk's own tooling.
+- **`Q-005`** — whether the enforcing sibling-preservation guard belongs in the shared sweep script.
+- **Surface C** — exact-payload acceptance for the 15-row backlog mutation manifest. Nothing applied.
+
+## Standing qualifications that travel with the milestone
+
+⛔ All S0 figures are **size-only; transaction-fit unproven.** ⛔ TxB co-residency is 25,617 B, or
+26,448 B with the escrow premium — **evidence, not a NO-GO**, with the governing limit undetermined.
+⛔ **`EVIDENCE-CORRECTION-001`**: two of M1's three headline G0 decoder claims are qualified for the
+malformed protected-array class; activation stands because S0/S1 rested on independent evidence and
+Surface B landed nothing. ⛔ A3-F1 leaves the harness blind to the toolchain seam. ⛔ No offchain
+TxB builder, manifest or transaction test exists yet.
+
 ## Activated — and what activation did not do
 
 `M12-S2-ACTIVATED` was recorded 2026-08-18. **Surface A** (S2 behaviour/budget work) and
