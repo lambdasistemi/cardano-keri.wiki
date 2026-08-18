@@ -45,7 +45,7 @@ flowchart TD
 | 2 | ⛔ S2 family behaviour is withheld. | S0's evidence, then a release covering deep work |
 | 3 | ⛔ S3 / G2 preprod is withheld. | a SECOND written machine release naming every write the drill performs |
 | 4 | ❓ Both lanes are requested but not yet dispatched — no child has posted its own `START`. | machine-owner mechanics, routed through the project owner |
-| 5 | ⛔ The installed milestone description carries no bare M11-State URL, which the publisher requires; the desk is not authorized to edit the description. | a project-owner ruling on who edits the description |
+| 5 | ✅ RESOLVED same day — the description now carries the bare M11-State URL, so the public face has a route to this page. | closed by AMENDMENT 02: the machine owner granted exactly one append, recorded the scoping gap as its own, and the publisher gate that RED'd now passes |
 
 ## Why S1 comes before subject work
 
