@@ -30,11 +30,28 @@ flowchart TD
   ART["⛔ milestone artifact: ckeri line<br/>publication withheld by current release"] --> AUDIT
 ```
 
+## S0 verdict — in, and provisional
+
+All seven family members measured from skeletons: append 5,037 B (31.22% of the 16,133 B
+reference ceiling) · cursor 5,028 B (31.16%) · lineage 1,715 B (10.63%) · maintenance escrow
+999 B (6.19%) · staging/proof-token 1,609 B (9.97%) · consumer predicates 1,037 B (6.42%) ·
+reference cursor consumer 1,517 B (9.40%). No member is near the 80% redesign threshold.
+
+For scale: the M1 monolith that was ruled NO-GO measured 25,934 B — **160.8%** of that same
+ceiling. The decomposed family's largest member is 31.22%.
+
+⛔ **It is not accepted.** The independent audit returned FINDINGS — 2 blocking, 9 tier-2,
+plus an owner-held blocker: the actual INV-BIND/SAID cost was omitted from the measurement.
+A skeleton that omits real work manufactures a small number, so these rows are **provisional
+and may move**, and `redesign=0` is a count under an incomplete cost model rather than a
+cleared field. Caveat standing on every row in both directions: *size-only; transaction-fit
+unproven* — script bytes under 16,384 never prove a transaction fits.
+
 ## The two live gates
 
 | gate | state | what it must produce |
 |---|---|---|
-| **S0** size fail-fast | 🟡 ACTIVE — dispatched, pane `%6696` | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
+| **S0** size fail-fast | 🟡 VERDICT IN, audit returned FINDINGS — not accepted | per-script compiled bytes, % and headroom for every family member — append, cursor, lineage, maintenance escrow, staging/proof-token, consumer predicate library, reference cursor consumer — measured SEPARATELY. Any member above 80% at skeleton stage is redesigned before deep work. Bare verdict reported the moment it exists. |
 | **S1** harness quality | 🟡 ACTIVE — dispatched, pane `%6697` | pinned formatter/tool versions, SEMANTIC comparison of generated vectors instead of byte-exact formatting, and a demonstrated can-fail control for every gate. Fixes the regenerate-and-diff class, does not blind-patch the known 84 blank lines. |
 
 ## Blockers, each with what would unblock it
