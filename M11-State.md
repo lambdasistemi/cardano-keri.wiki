@@ -55,7 +55,10 @@ seven decomposed members now sit between 4% and 22%. The family is viable and it
 uniformly cheap**; the expensive member is the one whose policy is itself a parser script.
 
 Redesign of that member is ruled **in scope for S0** and is under way, bounded to reshaping the
-skeleton and re-measuring — S2 deep behaviour stays withheld. Still open from the audit: 2
+skeleton and re-measuring — S2 deep behaviour stays withheld. S0 adopted the sibling shape
+rather than inventing one: two-transaction **premint + burn**, on the precedent that already
+solved this class one milestone earlier, and it inherited that path`s measured 1024-byte
+premint SAID bound deliberately. Still open from the audit: 2
 blocking, 9 tier-2, and anti-stub reachability.
 
 ⛔ Caveat on every row, in both directions: *size-only; transaction-fit unproven.* Script bytes
