@@ -3,7 +3,7 @@
 Outcome: the decomposed record+cursor family, delivered as usable packaged executables
 on the provisional `ckeri` line.
 
-Updated: 2026-08-18
+Updated: 2026-08-19
 
 Status: **architectural experiment** until its gates pass. The experiment claims policy is
 in force for every external word. Founded 2026-08-18 on M1's terminal evidence.
@@ -235,3 +235,24 @@ prevent recurring.
 
 M1 is custodial-terminal and is not reopened. Its evidence corpus is at wiki
 M1-Reshape-2026-08-17 and M1-Terminal-Evidence-2026-08-18.
+
+- 2026-08-18T18:52Z **owner succession executed** (operator ruling): desk now pane `%6656` (Claude Fable, operator-resident); lanes untouched; Surface B resumed under A-007 (fence extension applied, submission-2 audit 2/2 in flight)
+
+- 2026-08-18T20:30Z Surface B: candidate REJECTED on terminal audit findings (proof file unparseable; gate RED-control inert — caught before main). A-010 re-cut granted: 2 submissions / 5 clusters / parse-gate-first; fresh seat pending. S2 still parked on B. ⛔ blocker: none external — re-cut is the path.
+
+- 2026-08-18T21:52Z Surface B: A-010 re-cut ended pre-realization on a replacement-gate defect (environment-dependent manifest — caught before any cluster). A-011 two-phase successor live: Phase G gate qualification running (%6729); Phase P product campaign gated behind desk GATE-STANDARD-PASS. Zero realizations spent across three seat terminations. S2 unchanged (parked on B).
+
+- 2026-08-18T23:02Z Surface B: Phase G PASSED (three-environment gate verification, desk-reproduced negative); Phase P open — repair re-derivation running under the frozen hermetic gate. Counters 0/2 submissions, 0/5 clusters.
+
+- 2026-08-19T00:12Z Surface B: successor-2 live (gate v4 authoring under Phase G-prime; the paid qualify-path dry-run closes the verdict-vs-realizing seam). Candidate e8c06afd admitted, checked out only post-freeze. Lineage spend so far: 2 clusters across all campaigns, 0 submissions, main untouched.
+
+- 2026-08-19T01:40Z Surface B: gate v4 FROZEN after full three-environment qualification incl. the paid realizing dry-run (the v3 seam closed); Phase P live at admitted candidate e8c06afd. Counters 0/2 submissions, 1/6 clusters.
+
+- 2026-08-19T03:55Z Surface B: successor-2 TERMINAL — candidate parses (fence worked) but the F1 proof test crashes on a valid-icp case; classification (test defect vs TRUE production finding) escalated as Q-014. ⛔ blocker: project ruling. S2 unchanged. Main untouched; 0 submissions; 4/6 clusters spent.
+
+- 2026-08-19T05:35Z Surface B: F1 crash CLASSIFIED — real but narrow production defect (error-constructor parity masking; fail-closed intact). Successor-3 endgame live: one-file repair under v6 gate, clusters 5-8 mapped (dry-run → qualify → fresh Opus audit → post-audit receipt). Main untouched; 0 submissions ever.
+
+- 2026-08-19T06:35Z Surface B: the decoder repair is DEMONSTRABLY GREEN (F1 fixed, census accepted=0); successor-3 terminal on one ASCII-vs-hex gate assertion. Q-015 (narrow successor-4) with project. Distance to audited completion: fix one grep, requalify, audit, receipt.
+
+- 2026-08-19T06:10Z Surface B: the ONE authorized v8 full-ladder rehearsal (cluster 8/11) is TERMINAL-FAIL — 18/26 legs green, 8 FAIL (six on a v8 hermetic-env defect, live-rejection on a reference-program budget breach, release decision). Under A-017 Option 3 is automatic: successor-5 terminal, S2-without-B disposition requested from the project owner. The decoder repair stays proven-but-unlanded; candidate exact and preserved. Counters 0/2 submissions, 8/11 clusters.
+- 2026-08-19 Design: DESIGN-NOTE-001 (record/cursor model, projection fidelity, keripy parity+abstention oracle) accepted as evidence; three registry contracts added enforced=NONE (leaf sufficiency already violated by the S0 skeleton).
