@@ -18,7 +18,15 @@ leg measured at 948 KiB.
 `84e3b7159115e9169b57a85cbf9053b94aa889ba`, and the merge was confirmed by **two
 independent read-backs** — the lane's and the desk's — each verifying all 31 paths on the
 remote by blob *and* mode, plus the classification hunk. The first step of the
-watcher-first bar is complete; **R1 has not started.**
+watcher-first bar is complete.
+
+**PAUSED by operator order, 2026-08-22T13:0xZ.** R1 was dispatched on the merged base,
+authored and froze its gate, proved it RED before implementation, and **blocked on desk
+verification with zero product writes** — the correct place to stop. That verification was
+underway when the pause arrived and is **deliberately unfinished**: the question stays open
+rather than being half-answered under a pause. No token is held, nothing is realizing, both
+worktrees are clean. Resume is by operator word; the desk's first act on resume is to
+finish that verification.
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
