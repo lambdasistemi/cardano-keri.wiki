@@ -239,13 +239,33 @@ The desk's lane-terminal beat was armed on day one and demonstrated able to fire
 was trusted: three legs (terminal event, wedge, failed dispatch), with a silent control
 proving it discriminates a wedged lane from a finished one rather than alarming on age alone.
 
-⛔ **It is not running now, and this page claimed otherwise until 2026-08-22.** The beat was
-stopped at the operator pause, and every lane it watched has since been retired — the
-campaigns behind them are closed, so there is nothing left to watch. Recording an armed
+⛔ **It had stopped, and this page claimed otherwise until 2026-08-22.** Recording an armed
 instrument that is not armed is the milestone's own dominant defect class turned on its own
-state page, which is why it is called out here rather than quietly deleted. **The beat must be
-re-armed, and demonstrated able to fire again, before the first watcher-first lane is
-dispatched.**
+state page, which is why it is named here rather than quietly deleted.
+
+**Re-arming it found two more defects of the same family**, and neither was visible from the
+page's own claim:
+
+- **The certified bytes were not the bytes on disk.** The ledger recorded a hash for the beat
+  script that no longer matched it, so the can-fire demonstration on record had been performed
+  against a different program. The ledger also described three legs where the script has four —
+  it grew a leg that distinguishes *blocked on the desk* from a genuine wedge, and nobody wrote
+  that down.
+- **The "dispatch did not take" leg was inert for the exact failure it names.** It fired only on
+  an *empty* status file, but a dispatch that never takes writes no file at all. The current
+  lane's status file was created by the worker, not seeded at dispatch — so had that dispatch
+  failed, the leg built to catch it would have stayed silent.
+
+Both are fixed, and the instrument was **re-demonstrated able to fire on its actual bytes**:
+all four legs, including the newly-closed absent-file case, with the silent control holding —
+a lane carrying `COMPLETE` at an identical two-hour-old mtime raised no wedge alarm. It is
+armed against the live lane only; watching the whole runtime root would have replayed 291
+journal lines from thirteen closed campaigns into the desk on its first cycle.
+
+⛔ **Order deviation, recorded rather than smoothed:** this page said the beat must be re-armed
+*before* the first watcher-first lane was dispatched. Capacity arrived mid-turn and the lane was
+dispatched first, with the beat armed about ten minutes later. That was a deliberate call on a
+store window that oscillates, not compliance with the stated bar.
 
 The desk itself holds **no timer and no polling loop** by machine order of 2026-08-22: capacity
 arrives as an announcement, not as something the desk checks for.
