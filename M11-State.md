@@ -10,8 +10,15 @@ in force for every external word. Founded 2026-08-18 on M1's terminal evidence.
 
 **Position in one sentence:** the two entry gates are accepted and archived; the first
 behaviour slice was merged, audited, and **reverted by design**; witness mode has been
-deferred out of this milestone to M1.3; what remains here is watcher-first and fully
-staged, and **not one line of it can run until the host has build capacity.**
+deferred out of this milestone to M1.3; and the first step of the watcher-first bar — the
+S0 reland — is **committed and proven**, waiting only on host headroom for a verification
+leg measured at 948 KiB.
+
+**As of 2026-08-22T09:25Z:** candidate `26bea88` carries the reland at 31/31 exact
+equivalence, add-only, and its proof leg passed by re-deriving the blueprint from the
+relanded sources. It is unpushed and unmerged, its gate has been rebuilt four times and
+verified independently at the desk each time, and it sits **460 MiB short of a start bar
+sized for a build seventy thousand times larger than the one it needs to run.**
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
@@ -93,7 +100,7 @@ build.
 
 | step | what it must produce | state |
 |---|---|---|
-| **S0 reland** | the accepted size work restored to `main` with exact-equivalence evidence | ⛔ staged, host-blocked |
+| **S0 reland** | the accepted size work restored to `main` with exact-equivalence evidence | 🟡 **committed and proven** — 31/31 add-only, proof leg passed; unpushed, unmerged, auditor not yet placed; blocked 460 MiB under the start bar |
 | **R1** | event-derived MPF key, on a base read back from `main` after the reland | ⛔ staged (brief rewritten self-contained; all witness-era ancestry void) |
 | **R2 · R3 · R4** | the remaining three requirement slices, each inheriting the six-control gate hardening | ⛔ staged |
 | **devnet watcher demo** | events appended through the existing e2e path; record grows; cursor returns permanent `ever_duplicitous` plus current resolution, including valid coexistence after recovery; txids, SAIDs, roots and cursor outputs preserved as the receipt | ⛔ staged, acceptance spec written |
