@@ -20,19 +20,26 @@ independent read-backs** — the lane's and the desk's — each verifying all 31
 remote by blob *and* mode, plus the classification hunk. The first step of the
 watcher-first bar is complete.
 
-**As of 2026-08-23T08:15Z: R1 is live and Cardano-KERI is at operator priority.** The
-milestone paused overnight and was released for this project alone. R1 — the event-derived
-MPF key — is on its second submission after a fresh audit **failed** its first candidate on
-three blocking findings, one of them a hole in product authority: `s0_append` took its
-proof policy from the **caller**, so an attacker could choose the verifier that
-authenticates their own proof. That is now being corrected against a pattern the repository
-already deploys elsewhere.
+**As of 2026-08-23T11:14Z: R1's ticket has been re-cut and a fresh campaign is running.**
+Cardano-KERI is at operator priority.
 
-Its gate has been rebuilt to **five frozen layers**, each verified independently at this
-desk by re-introducing the defect it claims to catch. The store recovered to 30 GiB above
-the floor after a breach this desk did not cause, and every capacity ask was granted:
-host-token acquisition is now **mandatory** for every realizing agent lane, and resumption
-is a self-checked number rather than a permission.
+R1 found what the apparatus exists to find: `s0_append` took its proof policy from the
+**caller**, so an attacker could choose the verifier that authenticates their own proof —
+the chain originating identity state rather than projecting it. That is fixed, and the fix
+is proven byte-identical at the compiled level. A second, protocol-level defect surfaced
+below it: the SAID recomputation blanked the controller prefix unconditionally, which is
+correct only for self-addressing inception and **rejects every ordinary rotation**. Also
+fixed, and the full gate then went green end to end.
+
+**The ticket was re-cut anyway**, because two consecutive auditors died on their own
+instruments before judging the code, and this desk's own rule said a second such failure is
+a pattern rather than an accident. Before dying, the second raised an unjudged hypothesis
+that the key test may pass without its second event ever crossing the validator — so **the
+desk has withdrawn its earlier claim that this control was verified.**
+
+The work survived; the ticket did not. The new campaign continues forward from the proven
+code with its audit scope widened to the whole change, so nothing rides on anything a
+reviewer has not seen.
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
