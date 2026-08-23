@@ -20,13 +20,19 @@ independent read-backs** — the lane's and the desk's — each verifying all 31
 remote by blob *and* mode, plus the classification hunk. The first step of the
 watcher-first bar is complete.
 
-**PAUSED by operator order, 2026-08-22T13:0xZ.** R1 was dispatched on the merged base,
-authored and froze its gate, proved it RED before implementation, and **blocked on desk
-verification with zero product writes** — the correct place to stop. That verification was
-underway when the pause arrived and is **deliberately unfinished**: the question stays open
-rather than being half-answered under a pause. No token is held, nothing is realizing, both
-worktrees are clean. Resume is by operator word; the desk's first act on resume is to
-finish that verification.
+**As of 2026-08-23T08:15Z: R1 is live and Cardano-KERI is at operator priority.** The
+milestone paused overnight and was released for this project alone. R1 — the event-derived
+MPF key — is on its second submission after a fresh audit **failed** its first candidate on
+three blocking findings, one of them a hole in product authority: `s0_append` took its
+proof policy from the **caller**, so an attacker could choose the verifier that
+authenticates their own proof. That is now being corrected against a pattern the repository
+already deploys elsewhere.
+
+Its gate has been rebuilt to **five frozen layers**, each verified independently at this
+desk by re-introducing the defect it claims to catch. The store recovered to 30 GiB above
+the floor after a breach this desk did not cause, and every capacity ask was granted:
+host-token acquisition is now **mandatory** for every realizing agent lane, and resumption
+is a self-checked number rather than a permission.
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
