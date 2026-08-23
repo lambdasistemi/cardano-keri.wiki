@@ -1,44 +1,41 @@
 # Milestone 8 — Blaster compiled UPLC verification
 
-Updated: 2026-08-14
+Updated: 2026-08-23
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> **⏸ PARKED — OMNIA PAUSA 2026-08-14T14:59Z**, machine owner, on the operator's
-> order. Machine-wide. `#246` had already parked itself at **12:15Z** at candidate
-> `590f492b`, **pending issue #289** — the blocking repair was **split out rather
-> than widening `#246`**, and `commit-owner-D2` was closed as not-at-fault.
+> **▶ RESUMED — 2026-08-23T05:48Z**, machine owner `%7059`, on the operator's
+> instruction *"release the keri work"*. Cardano-KERI only; the rest of the host
+> stays parked. All five M8 seats are named in the release by pane ID.
 >
-> No M8 build was in flight at declaration. Store **59.1 GiB** avail, 11.1 above
-> `min-free`. Nothing killed, no worktree retired, no commit dropped.
-> **Release is the machine owner's alone, scoped and in writing — silence is not
-> release.**
-
-
+> **The nine-day gap in this page has an end as well as a beginning, and the
+> reason it lasted nine days is recorded rather than smoothed over** — see
+> *The pause record* below. `#289` is now the critical path and the only thing
+> `#246` waits on.
 
 The living state of [milestone 8](https://github.com/lambdasistemi/cardano-keri/milestone/8). The milestone description holds the *definition* — outcome, test, artifact, boundaries — and changes almost never; this page holds the *currency*.
 
 ## Delivery — dated, not estimated
 
-Only bars with real recorded start and end have widths.
+Only bars with real recorded start and end have widths. The pause bars are drawn
+because they have genuine recorded boundaries; nothing ahead of the release has a
+width, because nothing ahead of it has an estimate.
 
 ```mermaid
 gantt
-    title M8 — recorded work (real dates)
+    title M8 — recorded work and recorded stoppages
     dateFormat YYYY-MM-DD HH:mm
     axisFormat %m-%d
     section Landed
     192 tractability - terminal Blake2b_256 FAIL recorded :done, a1, 2026-08-03 13:48, 1h
-    234 Stage D verified green                           :done, a2, 2026-08-05 07:42, 30m
-    P0 ratified + post-Conway target ruled               :milestone, a3, 2026-08-05 08:02, 0d
     234 merged to main - PR 252, checker in CI           :done, a4, 2026-08-05 08:26, 2026-08-05 10:13
-    worktrees cleaned - 7.4G, 192 FAIL record tagged     :done, a5, 2026-08-05 10:13, 30m
-    section 246 post-Conway E baseline
-    lane open - rebased onto merged main                 :active, b1, 2026-08-05 08:26, 2026-08-05 13:33
-    Slice A campaign - CLOSED on 2nd audit rejection     :crit, b2, 2026-08-05 12:00, 2026-08-05 13:33
-    section Skill lane
-    grill operator - SKILL.md written, unaccepted        :active, c1, 2026-08-05 11:16, 2026-08-05 13:50
-    section Paused
-    OMNIA PAUSA - M8 not in the 08-08 release            :crit, d1, 2026-08-05 15:57, 2026-08-08 12:00
+    246 Slice B CLOSED - option-C ruling                 :done, a6, 2026-08-14 10:00, 2026-08-14 12:15
+    289 split out - submission 1 audited to verdict      :done, a7, 2026-08-14 12:15, 2026-08-14 15:15
+    section Stopped
+    OMNIA PAUSA 08-14 - never released for M8            :crit, d1, 2026-08-14 14:59, 2026-08-19 17:50
+    OMNIA PAUSA 08-19 - released 08-20, unread to 08-22  :crit, d2, 2026-08-19 17:50, 2026-08-22 14:42
+    OMNIA PAUSA 08-22 - released 08-23                   :crit, d3, 2026-08-22 14:42, 2026-08-23 05:48
+    section Now
+    RELEASE keri-only - M8 resumes                       :milestone, r1, 2026-08-23 05:48, 0d
 ```
 
 ## Remaining chain — order only
@@ -47,46 +44,72 @@ No estimates exist for this work, so it is drawn as sequence, not schedule.
 
 ```mermaid
 flowchart LR
-    R[RELEASE from machine owner] --> M["#246 rewrite the MANDATE"]
-    M --> A["#246 Slice A re-dispatch"]
-    A --> B["#247 checkpoint + observer"]
-    B --> C["#248 cage / board / hash"]
-    C --> D["#249 P0-14 controls"]
-    D --> E["#250 acceptance + ckeri evidence bundle"]
-    E --> O[outcome audit against the published artifact]
-    R --> S["skill: accept or continue"]
-    P["#193 → #194 → #195"] --> O
-    R --> P
+    R[RELEASE 2026-08-23 keri-only] --> N["#289 repair the BLOCKING row - depth>=3 proof control, zero builds expected"]
+    N --> V["#289 one fresh audit - alternate CLI family"]
+    V --> G["#246 final ticket gate - cold just ci, may need a CI runner"]
+    G --> P["#247 -> #248 -> #249 -> #250"]
+    P --> O[outcome audit against the published artifact]
+    R --> S["skill lane: accept or continue - zero-realization by its own declaration"]
+    Q["#193 -> #194 -> #195"] --> O
+    R --> Q
 ```
 
 ## Blockers — each with what would unblock it
 
 | | Blocker | Unblocked by |
 |---|---|---|
-| ✅ | **`#246` Slice B — CLOSED** via the operator's option-C ruling. Campaign `rows=18 killed=14 residual=2 blocked=2 open=0` | Closed. The `BLOCKING` row terminated **`BLOCKED`** — not killed, not accepted — with its exact fact recorded, the claim versioned v1/v2, and follow-up **`T246-F7`** filed and pushed |
-| 🟡 | **`#246` Slice C — OPEN** 16 rows declared (15 `BLOCKING`, 1 advisory), `INV-246-C1..C13`, severities fixed at spec time. Gates `C-v1` and `ticket-v5` frozen and **both falsified** (exit 1) before implementation | Parked at this boundary by operator order. Budget `lifetime=10, release grant 8, spent 3, remaining 5` |
-| ✅ | **`#246` Slice A + A2 — ACCEPTED** `4a956102`, pushed; audit report hash and remote SHA independently re-read, not relayed | Closed. The re-cut ruled on 08-10 worked: Slice A closed on a **bounded, true** claim with its coverage published, and A2 carried the closure property the auditor named |
+| 🟡 | **`#289` — one OPEN `BLOCKING` row, repair NOT STARTED.** Submission 1 was audited to a terminal verdict (`rows=6 killed=5 open=1`). The implementation is correct — faithful Kahn topological sort, whole-graph validation before any Lean invocation — but **every ordering fixture is transitive depth ≤ 2**, so a mutant ordering by declared-import count produced byte-identical harness output. The proof cannot fail | Shipping the property for the **class**, not the reported instance: a depth≥3 case the import-count mutant gets wrong, shown **RED before** it ships green. A `BLOCKING` row terminates only `KILLED` or `BLOCKED` — never `RESIDUAL`, at any budget. Expected cost: **zero builds** |
+| ⛔ | **`#246` — parked at `590f492b`, gated entirely on `#289`.** Nine days without a line of movement, and none of it technical | `#289` reaching terminal state, then the final ticket gate |
+| ⛔ | **Cold full-gate realization is NOT authorized.** Store 60.99 GB against a 66.57 GB one-lane bar — **5.20 GiB short** | Store recovery, or the per-leg-class route: declare expected delta, 256 MiB ceiling, proceed while available minus ceiling clears the 53.69 GB STOP floor. That predicate **passes today with 6.55 GiB clear** |
+| ⛔ | **All ten GitHub Actions runners are deliberately stopped** — the host's largest unattended store consumer, and what ate 16 GiB on 08-22. `#246`'s final gate is a cold `just ci`, and the PR #252 identity checker runs **in CI** | An ask to the machine owner for *the smallest number of runners that unblocks the gate* — to be filed with an exact number when `#289` terminates, not assumed now |
 | ⛔ | **Lean-blaster PR #110** shows "changes requested" for a fix the rebase already landed | One operator word — it is a public action in an external repo. https://github.com/input-output-hk/Lean-blaster/pull/110 |
-| ❓ | **Skill page** written and auto-discovered, but **nothing in it has been executed**, and it is untracked in `llm-settings` | Operator acceptance, and either running its commands or marking them unverified |
-| ✅ | **Codex VERIFIED 2026-08-10T12:35Z** — 84% left, resets 15 Aug, read twice identical (machine owner's instrument). The erratic week was a **moved reset date**, not a bad instrument: the bucket genuinely rolled on the 8th | Resolved. Alternation unblocked; `#246` seats its Codex commit owner. Doctrine it produced: **a measurement carries its window** — a percentage without its reset boundary cannot tell a reset from a misread |
+| ❓ | **Skill page** written, published, and auto-discovered, but **nothing in it has been executed** | Operator acceptance, plus either running its commands or shipping the *"verified against source, not live-executed"* caveat. The lane has declared it will not realize while `#289` repairs |
+| ⛔ | **`INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT` — `BLOCKING`, terminated `BLOCKED` by operator ruling.** The manifest's top-level object is neither enumerated nor key-set-pinned, and **the `variant` field sits at top level** — so nothing in the checked surface pins the semantics variant of the frozen baseline | A filed follow-up (`T246-F7`) for container closure. Placed out of scope by operator decision 2026-08-12; settling it needs a scope change above the ticket. The boundary must travel wherever `outcome=ESTABLISHED` appears, and into the `ckeri` bundle |
 
-| ⛔ | **`INV-246-IDENTITY-FIELD-EXPECTATION-DISJOINT` — `BLOCKING`, terminating `BLOCKED` by operator ruling.** The manifest's top-level object is neither enumerated nor key-set-pinned: a key added there is outside `fields`, `reconciled` and `unexpected`, and read by nothing. **The `variant` field sits at top level.** Desk-verified after the ruling: the #234 checker has no variant handling, the trust-base table has no variant row, and `S2Cek.lean` takes the variant as a runtime parameter — so **nothing in the checked surface pins the semantics variant of the frozen baseline** | A filed follow-up for container closure. Blocking fact recorded: *placed out of scope by operator decision 2026-08-12; settling it requires a scope change above the ticket.* The shipped record must carry this boundary wherever `outcome=ESTABLISHED` appears, and into the `ckeri` bundle — not the ledger alone |
+## The pause record — why this page stood still for nine days
 
-| ✅ | **Topology ruled 2026-08-13** — `#246` reports **directly to the desk** while it is the sole active ticket; `e190` retains `#247`-`#250` and regains `#246` when the portfolio opens. Effective at release | Desk ruling, not escalated. Structural rather than performance: an epic owner with **one** child has nothing to coordinate and is a relay by construction. `e190` is invited to argue it down |
+Three stop orders, only two of which were ever lifted for M8:
+
+| Order | Scope | Released |
+|---|---|---|
+| `OMNIA PAUSA 2026-08-14T14:59Z` | machine-wide | **never released for M8** — partially lifted 08-17 for one read-only research campaign |
+| `OMNIA PAUSA 2026-08-19T15` | machine-wide | 2026-08-20T07:00Z |
+| `OMNIA PAUSA 2026-08-22` | machine-wide | 2026-08-23T05:48Z, Cardano-KERI only |
+
+The `#246` scoped release was drafted on 08-14 with every desk condition
+pre-accepted, and **held** — explicitly *not* for capacity — pending an operator
+word, on the ruling *"a pause supersedes a standing goal."* That word arrived on
+08-23 as *"release the keri work"*.
+
+**One protocol defect is recorded here because it is structural, not careless.**
+The 08-20 release reached this desk **two days late**. The 08-19 order required
+every lane to quiesce every wake source before answering `PARKED`; the 08-20
+release then said *"I am not broadcasting to panes again."* The release was
+therefore addressed to a desk the previous order had required to make
+unreachable — **a correctly parked desk is, by construction, a desk that reads
+nothing.** It cost no work, because M8's own 08-14 pause was never lifted. It
+cost two days of a desk believing it was parked when it was merely unreachable,
+which is the more dangerous state because it is indistinguishable from the
+inside. The desk's proposed remedy — re-arm one wake source — has been
+**withdrawn**, overruled by the 08-23 release's no-polling rule (*"I push; you do
+not poll"*, after an hourly loop cost 1.4 billion tokens). The gap now closes on
+the push side.
 
 ## State by unit
 
 | | Unit | State |
 |---|---|---|
 | ✅ | `#192` tractability | Terminal Blake2b_256 FAIL retained as a valid measurement of the obsolete pin; preserved as tag `m8/192-terminal-fail-record`, pushed |
-| ✅ | `#234` dual-head bump + identity checker | **Merged** (PR #252, `9d4eb957`). The checker is on `main`, wired into `just ci-offchain` and `ci.yml` — runs on every change, no opt-in. Authenticates **lock-backed rows only** |
-| ✅ | P0 scope | 14 claims + 4 written exclusions ratified. Operator: *"this is not final, it's a start"* — a first set, not a ceiling |
-| ✅ | Proof target | **PlutusV3 post-Conway (`variantE`)**. All earlier variant-C evidence relabelled *pre-Conway*, not deleted; 12 of 23 rows re-baseline |
+| ✅ | `#234` dual-head bump + identity checker | **Merged** (PR #252, `9d4eb957`). On `main`, wired into `just ci-offchain` and `ci.yml` — runs on every change, no opt-in. Authenticates **lock-backed rows only** |
+| ✅ | P0 scope | 14 claims + 4 written exclusions ratified. Operator: *"this is not final, it's a start"* |
+| ✅ | Proof target | **PlutusV3 post-Conway (`variantE`)**. Earlier variant-C evidence relabelled *pre-Conway*, not deleted |
 | ✅ | Artifact decision | Ships on the `ckeri` release line as an attached, independently-runnable evidence bundle, hash-bound to commit + toolchain + variant. **M1's close gates on it** |
-| ⛔ | `#246` post-Conway E baseline | Rebased onto merged `main`; tree clean; **9 unpushed commits, single-copy on this host**. Slice A closed on second audit rejection; replan filed |
-| ⏳ | `#247` `#248` `#249` `#250` | Filed, undispatched. One ticket at a time; 2/3 overlap suspended |
-| ⏳ | `#193` `#194` `#195` | Unparked — their `#219` precondition merged 2026-08-04. Need the combined post-#219 **and** post-Conway rerun |
-| ⛔ | Blaster/Aiken skill | `SKILL.md` written and live; unaccepted and untracked |
+| ✅ | `#246` Slice B | **CLOSED** on the operator's option-C ruling. `rows=18 killed=14 residual=2 blocked=2 open=0`, follow-up `T246-F7` filed and pushed |
+| 🟡 | `#289` elaboration order | Candidate `c78df440`, **local only, never pushed**. Gate `S1-v2` authoritative; strengthened `S1-v3` complete and falsified at **zero builds across 44 legs** but **prepared, not installed** — must not be extended, repaired against, squashed, or amended. Repair grant `A-t289-005` remains **VOID** (issued after the 08-14 pause began) |
+| ⛔ | `#246` post-Conway E baseline | Parked at `590f492b`. Slice C open: 16 rows (15 `BLOCKING`, 1 advisory), severities fixed at spec time; gate `C-v4` frozen with 11 individually-falsified assertions. Two builds standing and unexpiring |
+| ⏳ | `#247` `#248` `#249` `#250` | Filed, undispatched. One ticket at a time |
+| ⏳ | `#193` `#194` `#195` | Unparked — their `#219` precondition merged 2026-08-04. Need the combined post-`#219` **and** post-Conway rerun |
+| ❓ | Blaster/Aiken skill | `SKILL.md` written, published, committed `b46a1c3`; unaccepted, and nothing in it executed |
 
 ## Artifact
 
@@ -94,4 +117,4 @@ The verification ships as an additive asset on the **`ckeri`** release line — 
 
 ## Discipline in force
 
-One ticket at a time · Claude T.O. → Codex commit owner → fresh Claude auditor · `agy`/`qwen` draft-only, secrets a hard bar · no claim accepted until its own falsifier is shown **RED before** its GREEN · untracked means uncovered · **could not evaluate must be RED** · every aggregate publishes its denominator.
+One ticket at a time · Claude T.O. → Codex commit owner → fresh Claude auditor · `agy` revoked, `qwen` draft-only, secrets a hard bar · Grok `4.6` per-seat only · no claim accepted until its own falsifier is shown **RED before** its GREEN · untracked means uncovered · **could not evaluate must be RED** · every aggregate publishes its denominator · every check names its subject · `df -B1 --output=avail /nix/store`, never from a worktree · a store-path or foreign-recipe failure is a **machine event**: stop and report, never retry · resolve the effective hooks path mechanically before every commit; `--no-verify` is never available · a grant is not a release.
