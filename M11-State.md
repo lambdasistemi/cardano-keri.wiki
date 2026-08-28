@@ -3,10 +3,11 @@
 Outcome: the decomposed record+cursor family, delivered as usable packaged executables
 on the provisional `ckeri` line.
 
-Updated: 2026-08-27
+Updated: 2026-08-28
 
-Status: **PAUSED** under `OMNIA PAUSA 2026-08-27T17:42Z` (second pause; the first was
-2026-08-24T14:20Z and was never fully released). Architectural experiment until its
+Status: **RELEASED** for this session by `RELEASE-2026-08-28T1104Z-keri-m12`; the omnia pausa
+remains in force for reactivegas, treasury-ms1, 0-projects and session 0, and the first pause
+(2026-08-24T14:20Z) still governs R1 and the withheld set. Architectural experiment until its
 gates pass; the experiment claims policy is in force for every external word.
 
 **Position in one sentence:** the two entry gates are accepted, the S0 reland is merged,
@@ -51,6 +52,7 @@ Order only — no task here carries a date estimate, so no bar carries a width.
 | R1 — event-derived key | ⛔ | PR #305 draft. Build ledger 5/5 with a granted, unspent sixth; frozen gate v4 unsatisfiable by any candidate; v8 draft unfrozen with an open composition question |
 | R2 / R3 / R4 | ⏳ | mandates staged on the `milestones` branch under A-019; **no lanes, no issues** |
 | S3 — preprod drill | ⛔ | WITHHELD; needs a second written release naming every write it performs |
+| DESIGN NOTE 002 | 🟡 | received 2026-08-28, sha256 `d52923f6ab3f343c7413c12768dd127d60fa2dc1bfe5d2357fc4a36c793d676a`; addressed to the desk to accept, amend or discard; unlanded because `RELEASE-015` holds issue mutations |
 | `ckeri` artifact | ❓ | v0.4.0 released 2026-08-04, **before** this milestone was founded on 2026-08-18. Nothing has shipped since |
 
 ## Blockers, and what would clear each
