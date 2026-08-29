@@ -254,9 +254,12 @@
 > witness pool goes live, M1 V1 reference scripts deploy, and the `ckeri` CLI
 > gains register, advance, and close commands, each proven against real
 > preprod transactions, alongside a new on-chain endpoint board. The week
-> closes by building the indexer follower library — indexed checkpoint state
-> with exact rollback — clearing the way to run the indexer itself, and a
-> first release pipeline, against preprod.
+> closes by building the indexer follower library and then running it live
+> against the preprod node, before hosting its checkpoint and board state
+> behind a public read-only HTTPS endpoint. A first release pipeline ships
+> and gets hammered straight through a real shepherded cut — package-version,
+> changelog, and CI-token defects surface and are fixed one by one until
+> v0.1.0 and v0.1.1 are genuinely installable from a clean environment.
 
 ## Monday 27th
 
@@ -320,7 +323,7 @@
 
 ## Friday 31st
 
-### The indexer follower library, live on preprod, and the release pipeline (PV)
+### The indexer follower library ships (PV)
 
 - Merged [feat(indexer): the follower library — indexed checkpoint state with exact rollback #178][178]
   — a library-only in-process follower over a Cardano node socket, built
@@ -328,15 +331,6 @@
   deployment-identity configuration, exact rollback and Byron-epoch guards,
   and resume-from-persisted-point guards; ships as a library only, the
   runnable process is tracked separately in #188 (closes #175).
-- Opened [feat(indexer): run and query the follower on preprod #191][191] —
-  the standalone follower executable and interactive query shell against the
-  M1 preprod node, restoring the vertical slice left open by #178 (#171).
-- Opened [chore: add the day-0 release pipeline #197][197] — plans a
-  Cabal-owned release path so a person without a clone can download a tagged
-  Linux `ckeri` artifact (#196).
-- Opened [chore: gitignore root dist-newstyle/ created by dev-shell #187][187]
-  — the dev-shell's root `dist-newstyle/` was untracked and growing past
-  1.2G, risking an accidental `git add -A` stage (#179).
 
 [i15]: https://github.com/lambdasistemi/cardano-keri/issues/15
 [i53]: https://github.com/lambdasistemi/cardano-keri/issues/53
@@ -396,6 +390,3 @@
 [174]: https://github.com/lambdasistemi/cardano-keri/pull/174
 [178]: https://github.com/lambdasistemi/cardano-keri/pull/178
 [182]: https://github.com/lambdasistemi/cardano-keri/pull/182
-[187]: https://github.com/lambdasistemi/cardano-keri/pull/187
-[191]: https://github.com/lambdasistemi/cardano-keri/pull/191
-[197]: https://github.com/lambdasistemi/cardano-keri/pull/197
