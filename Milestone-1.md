@@ -1,6 +1,6 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-09-07T08:05:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-09-07T08:25:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
 A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket.
 
@@ -41,6 +41,7 @@ gantt
     S-14 Verification cost is known before the economy is priced [planned] :S-14, 2025-01-03, 1d
     S-15 A contract gates an action on someone's identity [planned] :S-15, 2025-01-04, 1d
     S-16 What we accept is what KERI accepts [planned] :S-16, 2025-01-03, 1d
+    S-29 A delegated identity cannot be laundered into an independent one [blocked] :crit, S-29, 2025-01-03, 1d
     section Running it day to day
     S-17 Every role has a command [planned] :S-17, 2025-01-06, 1d
     S-18 A daemon does the hunter's watching [planned] :S-18, 2025-01-07, 1d
@@ -308,7 +309,8 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 |---|---|---|---|---|
 | [S-14 Verification cost is known before the economy is priced](#s-14) | enabler | Ticketed — [#321 epic K3](https://github.com/lambdasistemi/cardano-keri/issues/321), [#338 measure advance cost](https://github.com/lambdasistemi/cardano-keri/issues/338) | planned | M1 desk |
 | [S-15 A contract gates an action on someone's identity](#s-15) | outcome | Ticketed — [#343 consumer predicate in Aiken](https://github.com/lambdasistemi/cardano-keri/issues/343) | planned | M1 desk |
-| [S-16 What we accept is what KERI accepts](#s-16) | outcome | Ticketed — [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#291 event-type confusion](https://github.com/lambdasistemi/cardano-keri/issues/291), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220) | planned | M1 desk |
+| [S-16 What we accept is what KERI accepts](#s-16) | outcome | Ticketed — [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220) | planned | M1 desk |
+| [S-29 A delegated identity cannot be laundered into an independent one](#s-29) | outcome | Ticketed — [#291 the defect](https://github.com/lambdasistemi/cardano-keri/issues/291), [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320) | blocked | M1 desk |
 
 ### S-14
 
@@ -346,9 +348,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a KERI user outside Cardano, I want this system to accept exactly the events real KERI tooling produces, so that my existing identity works here without being wrapped or forked.**
 
-**Tracking:** Ticketed. Epic K2 with the parity oracle. #291 is a proved decoder repair whose branch has never been pushed. [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#291 event-type confusion](https://github.com/lambdasistemi/cardano-keri/issues/291), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220).
+**Tracking:** Ticketed. Epic K2's parity oracle. The delegation-boundary defect that shares this epic is tracked separately as S-29 because it is a security defect, not a parity gap. [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220).
 
-**Now — planned:** The parity oracle, with a mutant that flips the witness set, is designed and unbuilt. A related defect is already fixed and proved — the checkpoint currently lets the submitter choose which event type it is reading — but that repair exists only on one machine's local branch and has never reached the remote.
+**Now — planned:** The parity oracle, with a mutant that flips the witness set, is designed and unbuilt. It answers a different question from S-29: parity asks whether we accept what KERI accepts, and S-29 asks whether an attacker can make us misread an event we do accept.
 
 **Acceptance:** The oracle accepts exactly what real KERI tooling accepts, and the witness-set mutant is rejected.
 
@@ -357,6 +359,22 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 **Next:** Push the proved repair off one disk, then build the oracle after the slim.
 
 **Evidence:** No completion evidence claimed.
+
+### S-29
+
+**As an organisation that delegates identities to its members, I want our approval to be genuinely required before a delegated identity is registered or its keys are rotated on chain, so that stealing one of our members' identities still takes compromising us as well, which is the entire point of delegation.**
+
+**Tracking:** Ticketed. Filed as a defect and folded into epic K2 as INV-BIND on the slimmed tree. The repair exists and is proved; it is sequenced behind the slim, not stalled on its own merits. [#291 the defect](https://github.com/lambdasistemi/cardano-keri/issues/291), [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320).
+
+**Now — blocked:** The checkpoint decides what kind of KERI event it is reading from a byte position the submitter chooses, and nothing checks that those bytes are the event's real type field. KERI identifiers are base64url, so an attacker grinds keys until the letters they need appear inside their own data — measured at 1,216 tries and 9 milliseconds. A delegated inception then registers as an ordinary independent identity, and a delegated rotation advances with no parent approval anywhere in the picture. Two chained executable witnesses exist, built with pinned keripy and independently re-verified. The affected code is live as reference scripts on preprod. The repair is written and proved — bytes-only total-parse decoders on both the Haskell and Aiken sides that accept no caller offset — and is blocked only on the tree it must be rebased onto.
+
+**Acceptance:** The event type is read from a position the submitter cannot choose, the field set and order are bound to that event type, and both recorded witnesses are rejected.
+
+**Dependencies:** [S-04: The tree is slimmed and the size ceiling re-measured](#s-04)
+
+**Next:** Sequenced behind the slim (S-04) by plan v2, which reads 'INV-BIND on the slimmed tree'. The desk's open question is whether that sequencing still holds now that the repair is published and the defect is live on preprod.
+
+**Evidence:** [the proved repair branch](https://github.com/lambdasistemi/cardano-keri/tree/feat/291-inv-bind)
 
 ## Running it day to day
 
@@ -586,6 +604,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `e8dcadc420f098cd4e3da15b04bcde87512781761d19788d4ce5fae632687ab6`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4c1b44897acd3c490d7d8294ccc3d0b2af6fe9505aab65ff9fc34afb0bb49bd2`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
