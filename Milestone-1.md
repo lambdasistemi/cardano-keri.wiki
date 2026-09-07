@@ -1,6 +1,6 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-09-07T07:30:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-09-07T08:05:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
 A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket.
 
@@ -23,7 +23,7 @@ gantt
     section The design record and its proofs
     S-01 The settled design written down once [in-progress] :active, S-01, 2025-01-01, 1d
     S-02 The Lean model closed out and audited [in-progress] :active, S-02, 2025-01-02, 1d
-    S-03 The design is reviewed by playing it, not by reading proofs [review] :S-03, 2025-01-02, 1d
+    S-03 The design is reviewed by playing it, not by reading proofs [in-progress] :active, S-03, 2025-01-02, 1d
     S-04 The tree is slimmed and the size ceiling re-measured [planned] :S-04, 2025-01-02, 1d
     section Owning an identity on Cardano
     S-05 Register an identity once [planned] :S-05, 2025-01-03, 1d
@@ -67,7 +67,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 |---|---|---|---|---|
 | [S-01 The settled design written down once](#s-01) | outcome | Ticketed — [#318 epic K0](https://github.com/lambdasistemi/cardano-keri/issues/318), [#332 design note 003](https://github.com/lambdasistemi/cardano-keri/issues/332), [#333 clarity record into Lean](https://github.com/lambdasistemi/cardano-keri/issues/333) | in-progress | M1 desk |
 | [S-02 The Lean model closed out and audited](#s-02) | enabler | Ticketed — [#367 epic](https://github.com/lambdasistemi/cardano-keri/issues/367), [#364 registry inversions](https://github.com/lambdasistemi/cardano-keri/issues/364), [#365 semantic atoms and mutants](https://github.com/lambdasistemi/cardano-keri/issues/365), [#366 lifecycle disposition](https://github.com/lambdasistemi/cardano-keri/issues/366), [#368 hash-bound audit report](https://github.com/lambdasistemi/cardano-keri/issues/368) | in-progress | epic #367 owner |
-| [S-03 The design is reviewed by playing it, not by reading proofs](#s-03) | product | Ticketed — [#326 epic K8](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361) | review | epic #326 owner |
+| [S-03 The design is reviewed by playing it, not by reading proofs](#s-03) | product | Ticketed — [#326 epic K8](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361) | in-progress | epic #326 owner |
 | [S-04 The tree is slimmed and the size ceiling re-measured](#s-04) | enabler | Ticketed — [#319 epic K1](https://github.com/lambdasistemi/cardano-keri/issues/319), [#334 delete enforcement economy](https://github.com/lambdasistemi/cardano-keri/issues/334), [#335 delete M1.2 skeleton](https://github.com/lambdasistemi/cardano-keri/issues/335), [#336 size table](https://github.com/lambdasistemi/cardano-keri/issues/336) | planned | M1 desk |
 
 ### S-01
@@ -92,15 +92,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Epic #367 and its five children; this is the only fully seated lane in the milestone. [#367 epic](https://github.com/lambdasistemi/cardano-keri/issues/367), [#364 registry inversions](https://github.com/lambdasistemi/cardano-keri/issues/364), [#365 semantic atoms and mutants](https://github.com/lambdasistemi/cardano-keri/issues/365), [#366 lifecycle disposition](https://github.com/lambdasistemi/cardano-keri/issues/366), [#368 hash-bound audit report](https://github.com/lambdasistemi/cardano-keri/issues/368).
 
-**Now — in-progress:** Checkpoint inversions are accepted and merged. Registry inversions and the lifecycle disposition are accepted but not yet merged; the semantic-atom and mutant campaign is mid-run; the audit report is the serial tail behind all of them. One merge is blocked by a required status check scoped to machinery the same pull request retires — a repository-configuration decision held by the project desk.
+**Now — in-progress:** Checkpoint inversions and registry inversions are both merged. The lifecycle disposition is accepted but structurally unmergeable: branch protection requires a status check scoped to the very machinery that pull request retires, so the check cannot run on the tree that results — a repository-configuration decision, not an engineering one, and it sits with the project owner and the operator. The semantic-atom and mutant campaign and the hash-bound audit report are still drafts.
 
 **Acceptance:** One public inversion per constructor at 100% gate coverage, a semantic-atom ledger with non-vacuity witnesses, and a hash-bound audit report over the whole close-out.
 
 **Dependencies:** [S-01: The settled design written down once](#s-01)
 
-**Next:** Rebase the lane on the final merged base and take the four remaining children to their ends.
+**Next:** Two drafts get a last pass or are handed over as complete; the blocked one is not the epic's to solve.
 
-**Evidence:** [checkpoint inversions merged](https://github.com/lambdasistemi/cardano-keri/pull/370)
+**Evidence:** [checkpoint inversions](https://github.com/lambdasistemi/cardano-keri/pull/370), [registry inversions](https://github.com/lambdasistemi/cardano-keri/pull/369), [lifecycle retirement, blocked](https://github.com/lambdasistemi/cardano-keri/pull/372)
 
 ### S-03
 
@@ -108,15 +108,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Two published simulations exist. The DSL work makes them authorable; #377 promotes free-played stories into the suite. [#326 epic K8](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361).
 
-**Now — review:** Both simulations are live and follow the merged Lean. The DSL that lets a story author write scenarios in readable text rather than raw JSON has been built and has an open pull request, but epic acceptance was never completed before the pause — and the simulator contract has since gained a story-ending rule and a denominator rule that the candidate has not been judged against.
+**Now — in-progress:** Both simulations are live and follow the merged Lean, and the scenario DSL has landed on main: story authors can now write scenarios in readable text rather than raw JSON. What is not settled is whether what landed satisfies the simulator contract as it now stands — the story-ending rule and the denominator rule were added to that contract after this work was authored and audited. That is a follow-up against main, not a reason to revisit the merge.
 
-**Acceptance:** A story author writes a scenario in the DSL, plays it, exports free play back to DSL, and the round trip keeps the gates green for a reason that is not vacuous.
+**Acceptance:** A story author writes a scenario in the DSL, plays it, exports free play back to DSL, and the round trip keeps the gates green for a reason that is not vacuous — judged against the current contract, including the denominator rule.
 
 **Dependencies:** [S-01: The settled design written down once](#s-01)
 
-**Next:** Re-run epic acceptance of the DSL candidate against the reloaded simulator contract before merging it.
+**Next:** Report which of the two new rules the merged code already satisfies and which it does not; anything missing becomes a follow-up slice.
 
-**Evidence:** [checkpoint simulation](https://lambdasistemi.github.io/cardano-keri/simulator/), [registry simulation](https://lambdasistemi.github.io/cardano-keri/simulator/registry/), [DSL candidate](https://github.com/lambdasistemi/cardano-keri/pull/378)
+**Evidence:** [checkpoint simulation](https://lambdasistemi.github.io/cardano-keri/simulator/), [registry simulation](https://lambdasistemi.github.io/cardano-keri/simulator/registry/), [scenario DSL landed](https://github.com/lambdasistemi/cardano-keri/pull/378)
 
 ### S-04
 
@@ -451,7 +451,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Seat as a standalone lane; it is cheap and it raises the value of every other acceptance in the milestone.
+**Next:** Seat as a standalone lane. It now has a named consumer: the landed DSL is judged against the denominator rule, and that judgement is only as good as the gates themselves.
 
 **Evidence:** No completion evidence claimed.
 
@@ -540,13 +540,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Standing obligation. Continuing obligation from the 2026-09-06 contract change; enforced by a mechanically checkable journal line at every supervising seat.
 
-**Now — standing:** Every supervising seat under this milestone journals a checkable reload line and holds to one long wait per turn. Polling supervisors were measured at 38% of the entire factory's spend, so this is a cost control, not a style preference.
+**Now — standing:** Every supervising seat under this milestone journals a checkable reload line and holds to one long wait per turn. Nine seats were verified by the desk reading each journal rather than accepting a claim; both epics filed rosters, and one honestly recorded a pane whose role it could not yet attest. Polling supervisors were measured at 38% of the entire factory's spend, so this is a cost control, not a style preference.
 
 **Acceptance:** Every supervising seat's journal carries the exact reload line, verified by the desk rather than asserted by the seat.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Collect the roster with its evidence from both epic owners.
+**Next:** Close the one unattested pane role at the #365 lane's resume.
 
 **Evidence:** No completion evidence claimed.
 
@@ -586,6 +586,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8cc3e81fcd8b7ee54862d30b70be8ea68497b34746a2ee446fb8f51e01e2c8da`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `e8dcadc420f098cd4e3da15b04bcde87512781761d19788d4ce5fae632687ab6`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
