@@ -1,0 +1,591 @@
+# M1 — Identity core: witnessed checkpoints on Cardano
+
+Last reconciled: **2026-09-07T07:30:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+
+A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket.
+
+> Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
+
+## Delivery map
+
+**Dependency-stage Gantt — not a calendar forecast.** Each equal-width bar occupies one dependency stage; positions are calculated from the prerequisites below. Synthetic dates are rendering coordinates only. Widths are not effort, duration or completion percentages. Standing obligations are checkpoints. Same-stage rows may be independent, but this chart grants no dispatch authority.
+
+Labels report delivery state; only in-progress rows use active colouring.
+
+```mermaid
+%%{init: {"gantt": {"leftPadding": 380, "sectionFontSize": 12, "fontSize": 12}}}%%
+gantt
+    title M1 — Identity core witnessed checkpoints on Cardano - dependency stages
+    dateFormat YYYY-MM-DD
+    axisFormat Stage %j
+    tickInterval 1day
+    todayMarker off
+    section The design record and its proofs
+    S-01 The settled design written down once [in-progress] :active, S-01, 2025-01-01, 1d
+    S-02 The Lean model closed out and audited [in-progress] :active, S-02, 2025-01-02, 1d
+    S-03 The design is reviewed by playing it, not by reading proofs [review] :S-03, 2025-01-02, 1d
+    S-04 The tree is slimmed and the size ceiling re-measured [planned] :S-04, 2025-01-02, 1d
+    section Owning an identity on Cardano
+    S-05 Register an identity once [planned] :S-05, 2025-01-03, 1d
+    S-06 Rotate keys and choose what happens to the bond [planned] :S-06, 2025-01-04, 1d
+    S-07 Declare an epoch untrustworthy [planned] :S-07, 2025-01-05, 1d
+    S-08 Close an identity, and reopen it later [planned] :S-08, 2025-01-05, 1d
+    section Keeping identities current without the owner
+    S-09 Rotations land without the owner relaying them [planned] :S-09, 2025-01-04, 1d
+    S-10 A short pool does not strand an identity [planned] :S-10, 2025-01-05, 1d
+    S-11 Proved duplicity ends an identity permanently [planned] :S-11, 2025-01-05, 1d
+    section One incarnation per identity
+    S-12 One incarnation per identity [planned] :S-12, 2025-01-04, 1d
+    S-13 The upstream registry primitives exist [blocked] :crit, S-13, 2025-01-01, 1d
+    section Relying on someone else's identity
+    S-14 Verification cost is known before the economy is priced [planned] :S-14, 2025-01-03, 1d
+    S-15 A contract gates an action on someone's identity [planned] :S-15, 2025-01-04, 1d
+    S-16 What we accept is what KERI accepts [planned] :S-16, 2025-01-03, 1d
+    section Running it day to day
+    S-17 Every role has a command [planned] :S-17, 2025-01-06, 1d
+    S-18 A daemon does the hunter's watching [planned] :S-18, 2025-01-07, 1d
+    S-19 Identity state can be queried [planned] :S-19, 2025-01-07, 1d
+    S-20 Failures tell the user what to do [planned] :S-20, 2025-01-07, 1d
+    section Delivery assurance
+    S-21 A gate that counts problems must fail on an empty run [planned] :S-21, 2025-01-01, 1d
+    S-22 The stories are the acceptance suite [blocked] :crit, S-22, 2025-01-07, 1d
+    S-23 Release quality is proved from outside [planned] :S-23, 2025-01-08, 1d
+    section Reaching a stranger
+    S-24 A stranger can complete the whole lifecycle from the docs [in-progress] :active, S-24, 2025-01-03, 1d
+    S-25 Deployed to preprod and released as 0.5.0 [planned] :S-25, 2025-01-04, 1d
+    section Team operations
+    S-26 Supervision is event-driven and bounded [standing] :milestone, S-26, 2025-01-01, 0d
+    S-27 Cross-boundary contracts have named enforcement or none [standing] :milestone, S-27, 2025-01-01, 0d
+    S-28 Internal process does not leak into public artifacts [planned] :S-28, 2025-01-01, 1d
+```
+
+State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
+
+## The design record and its proofs
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-01 The settled design written down once](#s-01) | outcome | Ticketed — [#318 epic K0](https://github.com/lambdasistemi/cardano-keri/issues/318), [#332 design note 003](https://github.com/lambdasistemi/cardano-keri/issues/332), [#333 clarity record into Lean](https://github.com/lambdasistemi/cardano-keri/issues/333) | in-progress | M1 desk |
+| [S-02 The Lean model closed out and audited](#s-02) | enabler | Ticketed — [#367 epic](https://github.com/lambdasistemi/cardano-keri/issues/367), [#364 registry inversions](https://github.com/lambdasistemi/cardano-keri/issues/364), [#365 semantic atoms and mutants](https://github.com/lambdasistemi/cardano-keri/issues/365), [#366 lifecycle disposition](https://github.com/lambdasistemi/cardano-keri/issues/366), [#368 hash-bound audit report](https://github.com/lambdasistemi/cardano-keri/issues/368) | in-progress | epic #367 owner |
+| [S-03 The design is reviewed by playing it, not by reading proofs](#s-03) | product | Ticketed — [#326 epic K8](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361) | review | epic #326 owner |
+| [S-04 The tree is slimmed and the size ceiling re-measured](#s-04) | enabler | Ticketed — [#319 epic K1](https://github.com/lambdasistemi/cardano-keri/issues/319), [#334 delete enforcement economy](https://github.com/lambdasistemi/cardano-keri/issues/334), [#335 delete M1.2 skeleton](https://github.com/lambdasistemi/cardano-keri/issues/335), [#336 size table](https://github.com/lambdasistemi/cardano-keri/issues/336) | planned | M1 desk |
+
+### S-01
+
+**As an engineer joining this milestone, I want one written record of what the checkpoint is, what poison and bonds do, and how the registry works, so that I can build against the design instead of reverse-engineering it from validators.**
+
+**Tracking:** Ticketed. Epic K0 with its two children. The Lean model itself has landed; the prose note has not. [#318 epic K0](https://github.com/lambdasistemi/cardano-keri/issues/318), [#332 design note 003](https://github.com/lambdasistemi/cardano-keri/issues/332), [#333 clarity record into Lean](https://github.com/lambdasistemi/cardano-keri/issues/333).
+
+**Now — in-progress:** The checkpoint machine and the registry machine are merged and proved in Lean, and the accepted design decisions D-036 to D-041 are reflected in them: three registry states with one UTxO, no withdraw, leaving is the reap by the next keys. The human-readable design note that these proofs are supposed to accompany is still unwritten.
+
+**Acceptance:** A reader who has not seen the Lean can state what a checkpoint is, what poison does and does not do, who may close and reopen, and what conviction costs — from the note alone.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Commission K0 once the Lean close-out lands, so the note is written against a final model rather than a moving one.
+
+**Evidence:** [checkpoint machine and third slice on main](https://github.com/lambdasistemi/cardano-keri/pull/360), [registry model](https://github.com/lambdasistemi/cardano-keri/pull/317)
+
+### S-02
+
+**As a validator author, I want every transition of the model inverted, its atoms enumerated and its mutants killed, so that the Aiken I write can be checked against a model that is known to be complete rather than merely green.**
+
+**Tracking:** Ticketed. Epic #367 and its five children; this is the only fully seated lane in the milestone. [#367 epic](https://github.com/lambdasistemi/cardano-keri/issues/367), [#364 registry inversions](https://github.com/lambdasistemi/cardano-keri/issues/364), [#365 semantic atoms and mutants](https://github.com/lambdasistemi/cardano-keri/issues/365), [#366 lifecycle disposition](https://github.com/lambdasistemi/cardano-keri/issues/366), [#368 hash-bound audit report](https://github.com/lambdasistemi/cardano-keri/issues/368).
+
+**Now — in-progress:** Checkpoint inversions are accepted and merged. Registry inversions and the lifecycle disposition are accepted but not yet merged; the semantic-atom and mutant campaign is mid-run; the audit report is the serial tail behind all of them. One merge is blocked by a required status check scoped to machinery the same pull request retires — a repository-configuration decision held by the project desk.
+
+**Acceptance:** One public inversion per constructor at 100% gate coverage, a semantic-atom ledger with non-vacuity witnesses, and a hash-bound audit report over the whole close-out.
+
+**Dependencies:** [S-01: The settled design written down once](#s-01)
+
+**Next:** Rebase the lane on the final merged base and take the four remaining children to their ends.
+
+**Evidence:** [checkpoint inversions merged](https://github.com/lambdasistemi/cardano-keri/pull/370)
+
+### S-03
+
+**As the product owner, I want to click through the lifecycle and see refusals as they would really happen, so that I can judge the design without reading Lean.**
+
+**Tracking:** Ticketed. Two published simulations exist. The DSL work makes them authorable; #377 promotes free-played stories into the suite. [#326 epic K8](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361).
+
+**Now — review:** Both simulations are live and follow the merged Lean. The DSL that lets a story author write scenarios in readable text rather than raw JSON has been built and has an open pull request, but epic acceptance was never completed before the pause — and the simulator contract has since gained a story-ending rule and a denominator rule that the candidate has not been judged against.
+
+**Acceptance:** A story author writes a scenario in the DSL, plays it, exports free play back to DSL, and the round trip keeps the gates green for a reason that is not vacuous.
+
+**Dependencies:** [S-01: The settled design written down once](#s-01)
+
+**Next:** Re-run epic acceptance of the DSL candidate against the reloaded simulator contract before merging it.
+
+**Evidence:** [checkpoint simulation](https://lambdasistemi.github.io/cardano-keri/simulator/), [registry simulation](https://lambdasistemi.github.io/cardano-keri/simulator/registry/), [DSL candidate](https://github.com/lambdasistemi/cardano-keri/pull/378)
+
+### S-04
+
+**As a validator author, I want the abandoned enforcement economy and the M1.2 skeleton deleted and the surviving scripts measured, so that I find out whether the design now fits a Cardano transaction before building on it.**
+
+**Tracking:** Ticketed. Epic K1. #336 is the single ticket that discharges the measurement behind the August NO-GO. [#319 epic K1](https://github.com/lambdasistemi/cardano-keri/issues/319), [#334 delete enforcement economy](https://github.com/lambdasistemi/cardano-keri/issues/334), [#335 delete M1.2 skeleton](https://github.com/lambdasistemi/cardano-keri/issues/335), [#336 size table](https://github.com/lambdasistemi/cardano-keri/issues/336).
+
+**Now — planned:** The previous design of this milestone was ruled not shippable because its central validator compiled to 25,934 bytes — 158% of the 16,384-byte transaction limit — with three more validators at 80 to 92 percent before parameters were even applied. Nothing since has re-measured that. Until the size table exists, every downstream on-chain story rests on an unproven assumption that the slimmed design fits.
+
+**Acceptance:** A size table for every surviving script after deletion, reported after parameter application, with the explicit caveat that script bytes under the limit still do not prove a transaction fits.
+
+**Dependencies:** [S-01: The settled design written down once](#s-01)
+
+**Next:** Raised above its position inside K1: this is the first on-chain lane to seat once the Lean close-out frees capacity.
+
+**Evidence:** No completion evidence claimed.
+
+## Owning an identity on Cardano
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-05 Register an identity once](#s-05) | outcome | Ticketed — [#322 epic K4](https://github.com/lambdasistemi/cardano-keri/issues/322), [#339 datum V2 and registration](https://github.com/lambdasistemi/cardano-keri/issues/339), [#348 registration as registry request](https://github.com/lambdasistemi/cardano-keri/issues/348), [#226 first-run wall](https://github.com/lambdasistemi/cardano-keri/issues/226) | planned | M1 desk |
+| [S-06 Rotate keys and choose what happens to the bond](#s-06) | outcome | Ticketed — [#340 rotate with bond options](https://github.com/lambdasistemi/cardano-keri/issues/340) | planned | M1 desk |
+| [S-07 Declare an epoch untrustworthy](#s-07) | outcome | Ticketed — [#341 poison](https://github.com/lambdasistemi/cardano-keri/issues/341) | planned | M1 desk |
+| [S-08 Close an identity, and reopen it later](#s-08) | outcome | Ticketed — [#342 close as a rotation](https://github.com/lambdasistemi/cardano-keri/issues/342), [#349 reopen a closed identity](https://github.com/lambdasistemi/cardano-keri/issues/349), [#227 release-only user cannot close](https://github.com/lambdasistemi/cardano-keri/issues/227), [#229 close routes the remainder](https://github.com/lambdasistemi/cardano-keri/issues/229) | planned | M1 desk |
+
+### S-05
+
+**As an identity holder, I want to register my KERI identity on Cardano and put up its bond, so that others can find and rely on a single authoritative checkpoint for me.**
+
+**Tracking:** Ticketed. Epic K4 leads; registration is also a registry request, so it is delivered jointly with S-11. #226 is a known first-run defect in the shipped CLI. [#322 epic K4](https://github.com/lambdasistemi/cardano-keri/issues/322), [#339 datum V2 and registration](https://github.com/lambdasistemi/cardano-keri/issues/339), [#348 registration as registry request](https://github.com/lambdasistemi/cardano-keri/issues/348), [#226 first-run wall](https://github.com/lambdasistemi/cardano-keri/issues/226).
+
+**Now — planned:** Designed and proved in Lean, unbuilt on chain. The datum gains three value components and registration becomes a registry request minted at application. Separately, the currently shipped register command silently requires two plain UTxOs and says so nowhere, which is the first thing a new user hits.
+
+**Acceptance:** A holder registers on preprod with a bond and gets exactly one live checkpoint; a second attempt for the same identity is refused.
+
+**Dependencies:** [S-04: The tree is slimmed and the size ceiling re-measured](#s-04)
+
+**Next:** Waits on the size table (S-04); do not build datum V2 before knowing what fits.
+
+**Evidence:** No completion evidence claimed.
+
+### S-06
+
+**As an identity holder, I want to rotate my keys and say, in a signed intent, what should happen to my bond, so that routine key hygiene does not cost me control of my money.**
+
+**Tracking:** Ticketed. Every non-keep bond option is signed by the new keys (decision D-038). [#340 rotate with bond options](https://github.com/lambdasistemi/cardano-keri/issues/340).
+
+**Now — planned:** Proved in Lean and playable in the simulation; unbuilt on chain. The signed intent names the payee and the refund address, and the new keys must sign anything that is not a plain keep.
+
+**Acceptance:** A rotation lands with each bond option, and an option signed only by the old keys is refused.
+
+**Dependencies:** [S-05: Register an identity once](#s-05)
+
+**Next:** Follows registration in K4.
+
+**Evidence:** No completion evidence claimed.
+
+### S-07
+
+**As an identity holder who suspects key compromise, I want to poison the current epoch immediately, so that relying parties stop trusting my current keys before an attacker can use them, and a clean rotation clears it.**
+
+**Tracking:** Ticketed. Poison is epoch-local and cleared by rotation; it is never terminal. Only conviction is terminal. [#341 poison](https://github.com/lambdasistemi/cardano-keri/issues/341).
+
+**Now — planned:** Proved in Lean, unbuilt. The current quorum declares its own epoch untrustworthy; the declaration clears on rotation. A poisoned checkpoint cannot be paused.
+
+**Acceptance:** Poison is visible to a consumer within one block, and a subsequent witnessed rotation clears it.
+
+**Dependencies:** [S-06: Rotate keys and choose what happens to the bond](#s-06)
+
+**Next:** Follows rotation in K4.
+
+**Evidence:** No completion evidence claimed.
+
+### S-08
+
+**As an identity holder, I want to close my Cardano presence and recover my bond, and to reopen with a later witnessed rotation, so that leaving is not a trap and a mistake is not permanent.**
+
+**Tracking:** Ticketed. Close answers to the NEXT keys (decision D-036), which is what stops a current-key thief from burning the identity. #227 and #229 are defects in the shipped close path. [#342 close as a rotation](https://github.com/lambdasistemi/cardano-keri/issues/342), [#349 reopen a closed identity](https://github.com/lambdasistemi/cardano-keri/issues/349), [#227 release-only user cannot close](https://github.com/lambdasistemi/cardano-keri/issues/227), [#229 close routes the remainder](https://github.com/lambdasistemi/cardano-keri/issues/229).
+
+**Now — planned:** Proved in Lean, unbuilt on chain. Two defects in the currently shipped close are open and independent of the redesign: the signing helper ships only in the source tree so a release-only user cannot close at all, and close routes the entire fee-UTxO remainder to the change address.
+
+**Acceptance:** Close by the next keys pays the committed refund address and records the tombstone; a later witnessed rotation reopens the identity; a close signed by current keys alone is refused.
+
+**Dependencies:** [S-06: Rotate keys and choose what happens to the bond](#s-06)
+
+**Next:** Follows rotation in K4. The two shipped defects can be fixed independently if the operator wants them before the redesign.
+
+**Evidence:** No completion evidence claimed.
+
+## Keeping identities current without the owner
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-09 Rotations land without the owner relaying them](#s-09) | outcome | Ticketed — [#323 epic K5](https://github.com/lambdasistemi/cardano-keri/issues/323), [#344 paid advance](https://github.com/lambdasistemi/cardano-keri/issues/344), [#162 relayer story](https://github.com/lambdasistemi/cardano-keri/issues/162) | planned | M1 desk |
+| [S-10 A short pool does not strand an identity](#s-10) | product | Ticketed — [#345 freeze when the pool is short](https://github.com/lambdasistemi/cardano-keri/issues/345), [#346 top-up](https://github.com/lambdasistemi/cardano-keri/issues/346) | planned | M1 desk |
+| [S-11 Proved duplicity ends an identity permanently](#s-11) | outcome | Ticketed — [#347 convict on a duplicity proof](https://github.com/lambdasistemi/cardano-keri/issues/347) | planned | M1 desk |
+
+### S-09
+
+**As an identity holder, I want my rotations to reach the chain without me running infrastructure, so that my on-chain checkpoint stays current even when I am not watching.**
+
+**Tracking:** Ticketed. Epic K5 leads the hunter economy. #162 is the original user story this economy exists to answer. [#323 epic K5](https://github.com/lambdasistemi/cardano-keri/issues/323), [#344 paid advance](https://github.com/lambdasistemi/cardano-keri/issues/344), [#162 relayer story](https://github.com/lambdasistemi/cardano-keri/issues/162).
+
+**Now — planned:** Anyone may advance a checkpoint and be paid from its pool; when the pool is short the advance is unpaid. This is the mechanism that replaces the owner running a relayer. Nothing is built.
+
+**Acceptance:** A third party advances a stranger's checkpoint, is paid from the pool, and the same advance succeeds unpaid when the pool is empty.
+
+**Dependencies:** [S-14: Verification cost is known before the economy is priced](#s-14)
+
+**Next:** Blocked on the verification-cost measurement (S-14): a hunter economy priced above what verification actually costs does not work.
+
+**Evidence:** No completion evidence claimed.
+
+### S-10
+
+**As a hunter, I want to freeze a checkpoint and take the freeze bond when its pool cannot pay, so that identities cannot quietly go stale by running out of money.**
+
+**Tracking:** Ticketed. Freeze survived the design churn in this narrow form; the general freeze was removed by decision D-031. [#345 freeze when the pool is short](https://github.com/lambdasistemi/cardano-keri/issues/345), [#346 top-up](https://github.com/lambdasistemi/cardano-keri/issues/346).
+
+**Now — planned:** Unbuilt. Anyone may top the pool up, and a hunter may freeze and take the freeze bond only when the pool is short.
+
+**Acceptance:** A freeze is refused while the pool can pay and accepted when it cannot; a top-up from any party restores normal advancing.
+
+**Dependencies:** [S-09: Rotations land without the owner relaying them](#s-09)
+
+**Next:** Follows paid advance in K5.
+
+**Evidence:** No completion evidence claimed.
+
+### S-11
+
+**As a relying party, I want an identity that has demonstrably signed two conflicting histories to be ended and its bond seized, so that the bond is a real deterrent rather than a deposit.**
+
+**Tracking:** Ticketed. Conviction is FINAL — no KERI event clears proved establishment-level duplicity. This is the only terminal state. [#347 convict on a duplicity proof](https://github.com/lambdasistemi/cardano-keri/issues/347).
+
+**Now — planned:** Proved in Lean and playable, unbuilt. A duplicity proof seizes the bond in full and ends the identity; unlike poison, nothing clears it.
+
+**Acceptance:** A valid duplicity proof convicts and seizes; an invalid one is refused; a convicted identity can never be reopened.
+
+**Dependencies:** [S-09: Rotations land without the owner relaying them](#s-09)
+
+**Next:** Follows paid advance in K5.
+
+**Evidence:** No completion evidence claimed.
+
+## One incarnation per identity
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-12 One incarnation per identity](#s-12) | outcome | Ticketed — [#324 epic K6](https://github.com/lambdasistemi/cardano-keri/issues/324), [#350 close and convict leaf updates](https://github.com/lambdasistemi/cardano-keri/issues/350), [#358 the reap's authorization](https://github.com/lambdasistemi/cardano-keri/issues/358) | planned | M1 desk |
+| [S-13 The upstream registry primitives exist](#s-13) | enabler | Ticketed — [#329 U1 permissionless batching](https://github.com/lambdasistemi/cardano-keri/issues/329), [#330 U2 gating plugin](https://github.com/lambdasistemi/cardano-keri/issues/330) | blocked | operator (upstream lane) |
+
+### S-12
+
+**As a relying party, I want certainty that an identity has exactly one live checkpoint, so that I cannot be shown a second, more convenient version of the same identity.**
+
+**Tracking:** Ticketed. Epic K6 plus the reap authorization. The registry is MPFS made permissionless; the machine models the leaf map only. [#324 epic K6](https://github.com/lambdasistemi/cardano-keri/issues/324), [#350 close and convict leaf updates](https://github.com/lambdasistemi/cardano-keri/issues/350), [#358 the reap's authorization](https://github.com/lambdasistemi/cardano-keri/issues/358).
+
+**Now — planned:** The registry model and its simulation are merged; the integration is not built. Registration mints at application, and close and conviction write the leaf.
+
+**Acceptance:** A second registration of a live identity is refused on chain, and the leaf reflects close and conviction.
+
+**Dependencies:** [S-05: Register an identity once](#s-05); [S-13: The upstream registry primitives exist](#s-13)
+
+**Next:** Blocked on the upstream MPFS work (S-13) and on registration (S-05).
+
+**Evidence:** [registry model and simulator](https://github.com/lambdasistemi/cardano-keri/pull/317)
+
+### S-13
+
+**As this milestone, I want MPFS to support permissionless batching and a gating plugin, so that the registry can be built on an upstream primitive instead of a private fork.**
+
+**Tracking:** Ticketed. Tracking epics only. The real work is in cardano-foundation repositories, outside this milestone's authority and in the operator's lane. [#329 U1 permissionless batching](https://github.com/lambdasistemi/cardano-keri/issues/329), [#330 U2 gating plugin](https://github.com/lambdasistemi/cardano-keri/issues/330).
+
+**Now — blocked:** Blocked on a decision that has not been taken: whether the modification lives as a keri-specific cage in this repository or as a permissionless mode upstream. Both sides are cross-organisation, so drift here cannot be arbitrated inside this milestone — which makes it the least controllable dependency in the plan.
+
+**Acceptance:** The upstream primitives are merged and this milestone builds against what shipped, not against the design of it.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Operator decides where the modification lives; until then S-12 cannot start.
+
+**Evidence:** No completion evidence claimed.
+
+## Relying on someone else's identity
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-14 Verification cost is known before the economy is priced](#s-14) | enabler | Ticketed — [#321 epic K3](https://github.com/lambdasistemi/cardano-keri/issues/321), [#338 measure advance cost](https://github.com/lambdasistemi/cardano-keri/issues/338) | planned | M1 desk |
+| [S-15 A contract gates an action on someone's identity](#s-15) | outcome | Ticketed — [#343 consumer predicate in Aiken](https://github.com/lambdasistemi/cardano-keri/issues/343) | planned | M1 desk |
+| [S-16 What we accept is what KERI accepts](#s-16) | outcome | Ticketed — [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#291 event-type confusion](https://github.com/lambdasistemi/cardano-keri/issues/291), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220) | planned | M1 desk |
+
+### S-14
+
+**As the milestone, I want advance verification cost measured by witness count and signer count, so that the hunter economy is priced against measured reality rather than hope.**
+
+**Tracking:** Ticketed. Epic K3. Earlier measurements exist but were taken on the pre-slim tree and carry explicit caveats. [#321 epic K3](https://github.com/lambdasistemi/cardano-keri/issues/321), [#338 measure advance cost](https://github.com/lambdasistemi/cardano-keri/issues/338).
+
+**Now — planned:** The prior spike found that memory binds before CPU, that registration breaches memory at 24 keys with a practical ceiling near seven, and that proof depth is not the cost driver. Those numbers guide but do not settle: the witness frontier was never reached, and depth beyond five was extrapolated rather than generated. A realistic large-scale advance remains a known cost problem.
+
+**Acceptance:** Cost measured across witness and signer counts on the slimmed tree, with the frontier actually reached rather than bounded from below.
+
+**Dependencies:** [S-04: The tree is slimmed and the size ceiling re-measured](#s-04)
+
+**Next:** Seat after the size table; both are measurements of the same slimmed tree.
+
+**Evidence:** No completion evidence claimed.
+
+### S-15
+
+**As a Cardano contract author, I want to read a checkpoint as a reference input and enforce my own rule against its current key state, so that I can use a KERI identity to authorise something in my own transaction.**
+
+**Tracking:** Ticketed. This is the half of the outcome test that a burn-down hides: maintaining an identity is not using one. The milestone does not close without it. [#343 consumer predicate in Aiken](https://github.com/lambdasistemi/cardano-keri/issues/343).
+
+**Now — planned:** Unbuilt. The predicate resolves the checkpoint as a reference input, revalidates policy, asset, script version, identity, datum and role address, and fails closed. It is checked against the Lean's decidable mirror — which currently has a known gap: the consumable-state predicate is a proposition with no decidable or boolean mirror, so its executable twins are unproved against it.
+
+**Acceptance:** A downstream transaction on preprod is gated by a real checkpoint and refuses when the identity is poisoned, closed or convicted.
+
+**Dependencies:** [S-05: Register an identity once](#s-05)
+
+**Next:** Close the decidable-mirror gap in the Lean close-out, then build.
+
+**Evidence:** No completion evidence claimed.
+
+### S-16
+
+**As a KERI user outside Cardano, I want this system to accept exactly the events real KERI tooling produces, so that my existing identity works here without being wrapped or forked.**
+
+**Tracking:** Ticketed. Epic K2 with the parity oracle. #291 is a proved decoder repair whose branch has never been pushed. [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#291 event-type confusion](https://github.com/lambdasistemi/cardano-keri/issues/291), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220).
+
+**Now — planned:** The parity oracle, with a mutant that flips the witness set, is designed and unbuilt. A related defect is already fixed and proved — the checkpoint currently lets the submitter choose which event type it is reading — but that repair exists only on one machine's local branch and has never reached the remote.
+
+**Acceptance:** The oracle accepts exactly what real KERI tooling accepts, and the witness-set mutant is rejected.
+
+**Dependencies:** [S-04: The tree is slimmed and the size ceiling re-measured](#s-04)
+
+**Next:** Push the proved repair off one disk, then build the oracle after the slim.
+
+**Evidence:** No completion evidence claimed.
+
+## Running it day to day
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-17 Every role has a command](#s-17) | outcome | Ticketed — [#325 epic K7](https://github.com/lambdasistemi/cardano-keri/issues/325), [#351 owner commands](https://github.com/lambdasistemi/cardano-keri/issues/351), [#183 tx-build abstraction](https://github.com/lambdasistemi/cardano-keri/issues/183) | planned | M1 desk |
+| [S-18 A daemon does the hunter's watching](#s-18) | product | Ticketed — [#352 hunter daemon](https://github.com/lambdasistemi/cardano-keri/issues/352) | planned | M1 desk |
+| [S-19 Identity state can be queried](#s-19) | product | Ticketed — [#353 follower, indexer, query](https://github.com/lambdasistemi/cardano-keri/issues/353) | planned | M1 desk |
+| [S-20 Failures tell the user what to do](#s-20) | product | Ticketed — [#231 raw exception traces](https://github.com/lambdasistemi/cardano-keri/issues/231), [#237 list aborts on duplicates](https://github.com/lambdasistemi/cardano-keri/issues/237), [#238 payer omits UTxO values](https://github.com/lambdasistemi/cardano-keri/issues/238), [#239 checkpoint errors on a closed identity](https://github.com/lambdasistemi/cardano-keri/issues/239) | planned | M1 desk |
+
+### S-17
+
+**As an identity holder or hunter, I want one CLI that does registration, advancing, poisoning, closing, reopening and topping up, so that I do not have to build transactions by hand to use the system.**
+
+**Tracking:** Ticketed. Epic K7 leads the off-chain work and is the unseated dependency behind the devnet half of the acceptance suite. [#325 epic K7](https://github.com/lambdasistemi/cardano-keri/issues/325), [#351 owner commands](https://github.com/lambdasistemi/cardano-keri/issues/351), [#183 tx-build abstraction](https://github.com/lambdasistemi/cardano-keri/issues/183).
+
+**Now — planned:** Unbuilt against the new design. K7 is not seated, and its absence already constrains another epic: the devnet replay cannot be green before the commands it replays exist.
+
+**Acceptance:** Each role completes its whole job through the CLI on preprod, with reproducible transcripts.
+
+**Dependencies:** [S-08: Close an identity, and reopen it later](#s-08); [S-12: One incarnation per identity](#s-12)
+
+**Next:** Seat K7 after the owner's on-chain edges exist.
+
+**Evidence:** No completion evidence claimed.
+
+### S-18
+
+**As a hunter, I want a daemon that watches the KEL and advances, freezes or convicts on its own, so that participating in the economy does not require me to sit and poll.**
+
+**Tracking:** Ticketed. The hunter economy has no participants without this. [#352 hunter daemon](https://github.com/lambdasistemi/cardano-keri/issues/352).
+
+**Now — planned:** Unbuilt. Watches the KEL and acts: advance when paid, freeze when the pool is short, convict on proof.
+
+**Acceptance:** A daemon run against preprod advances real identities and convicts on a planted duplicity proof.
+
+**Dependencies:** [S-11: Proved duplicity ends an identity permanently](#s-11); [S-17: Every role has a command](#s-17)
+
+**Next:** Follows the owner commands and conviction.
+
+**Evidence:** No completion evidence claimed.
+
+### S-19
+
+**As a relying application, I want a follower, indexer and query endpoint over the new datum and registry leaf, so that I can ask about an identity without scanning the chain myself.**
+
+**Tracking:** Ticketed. Ticketed under K7. [#353 follower, indexer, query](https://github.com/lambdasistemi/cardano-keri/issues/353).
+
+**Now — planned:** Unbuilt against datum V2 and the registry leaf.
+
+**Acceptance:** A query returns the current state of an identity including poison, closure and conviction.
+
+**Dependencies:** [S-17: Every role has a command](#s-17)
+
+**Next:** Follows the CLI.
+
+**Evidence:** No completion evidence claimed.
+
+### S-20
+
+**As a first-time user, I want errors that name the actionable problem, so that I am not stuck reading a runtime stack trace to find out I need a second UTxO.**
+
+**Tracking:** Ticketed. Four independent defects in the shipped CLI, all reproducible today and none dependent on the redesign. [#231 raw exception traces](https://github.com/lambdasistemi/cardano-keri/issues/231), [#237 list aborts on duplicates](https://github.com/lambdasistemi/cardano-keri/issues/237), [#238 payer omits UTxO values](https://github.com/lambdasistemi/cardano-keri/issues/238), [#239 checkpoint errors on a closed identity](https://github.com/lambdasistemi/cardano-keri/issues/239).
+
+**Now — planned:** Errors surface as raw exception traces with the actionable line buried; listing aborts entirely when one identity has duplicate live checkpoints; the payer command omits UTxO values and its slot answers the wrong question; and the checkpoint command errors on a closed identity where status answers gracefully.
+
+**Acceptance:** Each of the four reproduces before the fix and is answered with an actionable message after it.
+
+**Dependencies:** [S-17: Every role has a command](#s-17)
+
+**Next:** Candidates for a standalone lane whenever capacity allows; none of them needs the redesign.
+
+**Evidence:** No completion evidence claimed.
+
+## Delivery assurance
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-21 A gate that counts problems must fail on an empty run](#s-21) | operation | Ticketed — [#362 assert the denominator](https://github.com/lambdasistemi/cardano-keri/issues/362) | planned | M1 desk |
+| [S-22 The stories are the acceptance suite](#s-22) | outcome | Ticketed — [#354 replay story trees on a devnet](https://github.com/lambdasistemi/cardano-keri/issues/354), [#376 devnet runner reads the DSL](https://github.com/lambdasistemi/cardano-keri/issues/376), [#135 one devnet boot](https://github.com/lambdasistemi/cardano-keri/issues/135) | blocked | epic #326 owner |
+| [S-23 Release quality is proved from outside](#s-23) | operation | Ticketed — [#184 remediation map](https://github.com/lambdasistemi/cardano-keri/issues/184), [#185 prove release quality from a fresh checkout](https://github.com/lambdasistemi/cardano-keri/issues/185) | planned | M1 desk |
+
+### S-21
+
+**As anyone accepting work in this milestone, I want gates that go red when they test nothing, so that a green result means something was actually checked.**
+
+**Tracking:** Ticketed. Found by audit across all five gates and folded into the shared simulation skill as the denominator rule. [#362 assert the denominator](https://github.com/lambdasistemi/cardano-keri/issues/362).
+
+**Now — planned:** The mutation runner prints a total of zero out of zero and exits successfully, and the scenario gate's vacuity pass reports zero rows and exits successfully. Until this lands, every other lane's green is worth less than it appears, which is why it is registered as a cross-cutting contract rather than a defect.
+
+**Acceptance:** Each of the five gates goes red on an empty extent, and each guard is itself falsified.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Seat as a standalone lane; it is cheap and it raises the value of every other acceptance in the milestone.
+
+**Evidence:** No completion evidence claimed.
+
+### S-22
+
+**As the product owner, I want the same story trees that describe the design replayed as real transactions, so that acceptance tests what a user does, not what a developer remembered to assert.**
+
+**Tracking:** Ticketed. Epic K8's devnet half. #376 depends on the DSL grammar; #135 is the single devnet boot they all share. [#354 replay story trees on a devnet](https://github.com/lambdasistemi/cardano-keri/issues/354), [#376 devnet runner reads the DSL](https://github.com/lambdasistemi/cardano-keri/issues/376), [#135 one devnet boot](https://github.com/lambdasistemi/cardano-keri/issues/135).
+
+**Now — blocked:** Blocked on the off-chain commands it would replay: there is no devnet green to be had before K7 exists. One grammar must serve both the simulator and the devnet runner — a change to it has to break the runner's build rather than diverge silently, and today nothing enforces that.
+
+**Acceptance:** Every trunk and fork of the fifteen stories replays green on one devnet boot, and every refusal name is reached by a refused transaction.
+
+**Dependencies:** [S-03: The design is reviewed by playing it, not by reading proofs](#s-03); [S-17: Every role has a command](#s-17)
+
+**Next:** Hold until K7 is seated; the DSL half proceeds independently under S-03.
+
+**Evidence:** No completion evidence claimed.
+
+### S-23
+
+**As the operator, I want release quality established from a fresh checkout rather than from a developer's machine, so that what ships is what was tested.**
+
+**Tracking:** Ticketed. Both were written against the previous design and need re-cutting against plan v2 before they are dispatched. [#184 remediation map](https://github.com/lambdasistemi/cardano-keri/issues/184), [#185 prove release quality from a fresh checkout](https://github.com/lambdasistemi/cardano-keri/issues/185).
+
+**Now — planned:** Not started, and the tickets predate the redesign. Their intent survives; their content does not.
+
+**Acceptance:** A fresh clone reproduces the release evidence with no developer-machine state.
+
+**Dependencies:** [S-22: The stories are the acceptance suite](#s-22)
+
+**Next:** Re-cut against plan v2 before dispatch.
+
+**Evidence:** No completion evidence claimed.
+
+## Reaching a stranger
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-24 A stranger can complete the whole lifecycle from the docs](#s-24) | outcome | Ticketed — [#327 epic K9](https://github.com/lambdasistemi/cardano-keri/issues/327), [#355 user guide from the stories](https://github.com/lambdasistemi/cardano-keri/issues/355), [#166 the stranger run](https://github.com/lambdasistemi/cardano-keri/issues/166) | in-progress | M1 desk |
+| [S-25 Deployed to preprod and released as 0.5.0](#s-25) | outcome | Ticketed — [#328 epic K10](https://github.com/lambdasistemi/cardano-keri/issues/328), [#356 deploy and migrate](https://github.com/lambdasistemi/cardano-keri/issues/356), [#357 release 0.5.0](https://github.com/lambdasistemi/cardano-keri/issues/357), [#279 inventory preprod v0](https://github.com/lambdasistemi/cardano-keri/issues/279) | planned | M1 desk |
+
+### S-24
+
+**As someone who has cloned nothing, I want to install the released tool and run the full identity lifecycle using the published docs alone, so that the system is usable by people who did not build it.**
+
+**Tracking:** Ticketed. Epic K9 plus the original stranger-run story. The docs are written from the stories, with the simulations on the pages. [#327 epic K9](https://github.com/lambdasistemi/cardano-keri/issues/327), [#355 user guide from the stories](https://github.com/lambdasistemi/cardano-keri/issues/355), [#166 the stranger run](https://github.com/lambdasistemi/cardano-keri/issues/166).
+
+**Now — in-progress:** A partial rewrite of the user guide exists on a branch and has been sitting unowned since before the pause; its seat was never dispatched. The docs site already carries both simulations and four pages distinguishing what ships from the accepted design.
+
+**Acceptance:** A stranger completes register, rotate, poison, close and reopen on preprod from the published docs, with reproducible transcripts.
+
+**Dependencies:** [S-03: The design is reviewed by playing it, not by reading proofs](#s-03)
+
+**Next:** Dispatch the docs seat; the partial rewrite is rotting on its branch and is the second priority behind the Lean close-out.
+
+**Evidence:** [docs site](https://lambdasistemi.github.io/cardano-keri/)
+
+### S-25
+
+**As an identity holder, I want an installable release running against a deployed preprod family and registry, so that I can actually use this rather than read about it.**
+
+**Tracking:** Ticketed. Epic K10. #279 must be answered first — an ARMED or FROZEN v0 checkpoint blocks the cutover entirely. [#328 epic K10](https://github.com/lambdasistemi/cardano-keri/issues/328), [#356 deploy and migrate](https://github.com/lambdasistemi/cardano-keri/issues/356), [#357 release 0.5.0](https://github.com/lambdasistemi/cardano-keri/issues/357), [#279 inventory preprod v0](https://github.com/lambdasistemi/cardano-keri/issues/279).
+
+**Now — planned:** Not started. Publication is explicitly inside this milestone, not excluded from it: the outcome test cannot be satisfied without a published release.
+
+**Acceptance:** Release 0.5.0 installs and completes the lifecycle against deployed preprod scripts, with the manifests reissued.
+
+**Dependencies:** [S-24: A stranger can complete the whole lifecycle from the docs](#s-24)
+
+**Next:** Last in the dependency order; the preprod v0 inventory can be answered at any time.
+
+**Evidence:** No completion evidence claimed.
+
+## Team operations
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [S-26 Supervision is event-driven and bounded](#s-26) | operation | Standing obligation | standing | M1 desk |
+| [S-27 Cross-boundary contracts have named enforcement or none](#s-27) | operation | Standing obligation | standing | M1 desk |
+| [S-28 Internal process does not leak into public artifacts](#s-28) | operation | Ticketed — [#275 scrub process leaks](https://github.com/lambdasistemi/cardano-keri/issues/275) | planned | M1 desk |
+
+### S-26
+
+**As the operator, I want supervisors that wait on events rather than poll, so that the factory's cost goes into work rather than into watching.**
+
+**Tracking:** Standing obligation. Continuing obligation from the 2026-09-06 contract change; enforced by a mechanically checkable journal line at every supervising seat.
+
+**Now — standing:** Every supervising seat under this milestone journals a checkable reload line and holds to one long wait per turn. Polling supervisors were measured at 38% of the entire factory's spend, so this is a cost control, not a style preference.
+
+**Acceptance:** Every supervising seat's journal carries the exact reload line, verified by the desk rather than asserted by the seat.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Collect the roster with its evidence from both epic owners.
+
+**Evidence:** No completion evidence claimed.
+
+### S-27
+
+**As the operator, I want every interface between components recorded with the check that enforces it, so that a seam cannot drift while both sides stay green.**
+
+**Tracking:** Standing obligation. Ten contracts registered; six are enforced by nothing today. Four have commissioned tickets; two have no owner inside this milestone.
+
+**Now — standing:** The script size ceiling, the gate denominators, the keripy parity oracle and the verification-cost bound each have a commissioned ticket. The MPFS registry interface and the preprod deployment manifest have no owner inside this milestone — the first because it is cross-organisation, the second because its epic is unopened.
+
+**Acceptance:** No entry sits at enforced-none without either a commissioned check or a recorded waiver.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Chase the two unowned entries when their epics are seated.
+
+**Evidence:** No completion evidence claimed.
+
+### S-28
+
+**As anyone reading this repository, I want pull requests and issues free of internal orchestration vocabulary, so that the public record describes the software, not the machinery that produced it.**
+
+**Tracking:** Ticketed. Open and unowned; this wiki page is written under the same constraint. [#275 scrub process leaks](https://github.com/lambdasistemi/cardano-keri/issues/275).
+
+**Now — planned:** A sweep of pull request descriptions across the repository for internal-process vocabulary has been open for some time and has never been dispatched.
+
+**Acceptance:** No public artifact carries internal role, pane or runtime vocabulary.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Batch with another documentation lane rather than seating it alone.
+
+**Evidence:** No completion evidence claimed.
+
+## Maintenance
+
+This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
+
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8cc3e81fcd8b7ee54862d30b70be8ea68497b34746a2ee446fb8f51e01e2c8da`.
+
+<!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
