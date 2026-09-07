@@ -3,7 +3,7 @@
   "title": "M1 — Identity core: witnessed checkpoints on Cardano",
   "milestoneUrl": "https://github.com/lambdasistemi/cardano-keri/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/cardano-keri/wiki/Milestone-1",
-  "updatedAt": "2026-09-07T08:25:00Z",
+  "updatedAt": "2026-09-07T08:30:00Z",
   "operationalState": "running",
   "summary": "A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket.",
   "groups": [
@@ -276,9 +276,10 @@
       "state": "planned",
       "summary": "Designed and proved in Lean, unbuilt on chain. The datum gains three value components and registration becomes a registry request minted at application. Separately, the currently shipped register command silently requires two plain UTxOs and says so nowhere, which is the first thing a new user hits.",
       "acceptance": "A holder registers on preprod with a bond and gets exactly one live checkpoint; a second attempt for the same identity is refused.",
-      "next": "Waits on the size table (S-04); do not build datum V2 before knowing what fits.",
+      "next": "Waits on the size table (S-04) and on the delegation-boundary repair (S-29), so that datum V2 is written against an event decoder an attacker cannot steer.",
       "dependencies": [
-        "S-04"
+        "S-04",
+        "S-29"
       ],
       "evidence": []
     },
@@ -1043,10 +1044,10 @@
         ]
       },
       "owner": "M1 desk",
-      "state": "blocked",
-      "summary": "The checkpoint decides what kind of KERI event it is reading from a byte position the submitter chooses, and nothing checks that those bytes are the event's real type field. KERI identifiers are base64url, so an attacker grinds keys until the letters they need appear inside their own data — measured at 1,216 tries and 9 milliseconds. A delegated inception then registers as an ordinary independent identity, and a delegated rotation advances with no parent approval anywhere in the picture. Two chained executable witnesses exist, built with pinned keripy and independently re-verified. The affected code is live as reference scripts on preprod. The repair is written and proved — bytes-only total-parse decoders on both the Haskell and Aiken sides that accept no caller offset — and is blocked only on the tree it must be rebased onto.",
+      "state": "planned",
+      "summary": "The checkpoint decides what kind of KERI event it is reading from a byte position the submitter chooses, and nothing checks that those bytes are the event's real type field. KERI identifiers are base64url, so an attacker grinds keys until the letters they need appear inside their own data — measured at 1,216 tries and 9 milliseconds. A delegated inception then registers as an ordinary independent identity, and a delegated rotation advances with no parent approval anywhere in the picture. Two chained executable witnesses exist, built with pinned keripy and independently re-verified. The affected code is live as reference scripts on preprod. The repair is written and proved — bytes-only total-parse decoders on both the Haskell and Aiken sides that accept no caller offset — and is blocked only on the tree it must be rebased onto. The repair is published as a branch so it can no longer be lost. Waiting is affordable because the valuable part — 1,364 lines across five new files, with no deletions — cannot conflict as the tree moves; all of the conflict surface sits in the integration files that datum V2 rewrites anyway. The exposure is bounded to preprod, a test network, so no funds are at risk; it must nonetheless be closed before the preprod cutover and before any mainnet exposure.",
       "acceptance": "The event type is read from a position the submitter cannot choose, the field set and order are bound to that event type, and both recorded witnesses are rejected.",
-      "next": "Sequenced behind the slim (S-04) by plan v2, which reads 'INV-BIND on the slimmed tree'. The desk's open question is whether that sequencing still holds now that the repair is published and the defect is live on preprod.",
+      "next": "Scheduled by the desk immediately after the slim (S-04) and strictly before datum V2 (S-05). The window is measured, not preferred: 6 files of the repair touch enforcement-economy code the slim deletes outright, so waiting for the slim makes the rebase smaller; and 16 files of it are integration surface that datum V2 rewrites, so landing afterwards would mean building datum V2 on a known-vulnerable decoder and retrofitting it. Integrating once is only possible between the two.",
       "dependencies": [
         "S-04"
       ],

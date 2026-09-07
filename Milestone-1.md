@@ -1,6 +1,6 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-09-07T08:25:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-09-07T08:30:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
 A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket.
 
@@ -26,31 +26,31 @@ gantt
     S-03 The design is reviewed by playing it, not by reading proofs [in-progress] :active, S-03, 2025-01-02, 1d
     S-04 The tree is slimmed and the size ceiling re-measured [planned] :S-04, 2025-01-02, 1d
     section Owning an identity on Cardano
-    S-05 Register an identity once [planned] :S-05, 2025-01-03, 1d
-    S-06 Rotate keys and choose what happens to the bond [planned] :S-06, 2025-01-04, 1d
-    S-07 Declare an epoch untrustworthy [planned] :S-07, 2025-01-05, 1d
-    S-08 Close an identity, and reopen it later [planned] :S-08, 2025-01-05, 1d
+    S-05 Register an identity once [planned] :S-05, 2025-01-04, 1d
+    S-06 Rotate keys and choose what happens to the bond [planned] :S-06, 2025-01-05, 1d
+    S-07 Declare an epoch untrustworthy [planned] :S-07, 2025-01-06, 1d
+    S-08 Close an identity, and reopen it later [planned] :S-08, 2025-01-06, 1d
     section Keeping identities current without the owner
     S-09 Rotations land without the owner relaying them [planned] :S-09, 2025-01-04, 1d
     S-10 A short pool does not strand an identity [planned] :S-10, 2025-01-05, 1d
     S-11 Proved duplicity ends an identity permanently [planned] :S-11, 2025-01-05, 1d
     section One incarnation per identity
-    S-12 One incarnation per identity [planned] :S-12, 2025-01-04, 1d
+    S-12 One incarnation per identity [planned] :S-12, 2025-01-05, 1d
     S-13 The upstream registry primitives exist [blocked] :crit, S-13, 2025-01-01, 1d
     section Relying on someone else's identity
     S-14 Verification cost is known before the economy is priced [planned] :S-14, 2025-01-03, 1d
-    S-15 A contract gates an action on someone's identity [planned] :S-15, 2025-01-04, 1d
+    S-15 A contract gates an action on someone's identity [planned] :S-15, 2025-01-05, 1d
     S-16 What we accept is what KERI accepts [planned] :S-16, 2025-01-03, 1d
-    S-29 A delegated identity cannot be laundered into an independent one [blocked] :crit, S-29, 2025-01-03, 1d
+    S-29 A delegated identity cannot be laundered into an independent one [planned] :S-29, 2025-01-03, 1d
     section Running it day to day
-    S-17 Every role has a command [planned] :S-17, 2025-01-06, 1d
-    S-18 A daemon does the hunter's watching [planned] :S-18, 2025-01-07, 1d
-    S-19 Identity state can be queried [planned] :S-19, 2025-01-07, 1d
-    S-20 Failures tell the user what to do [planned] :S-20, 2025-01-07, 1d
+    S-17 Every role has a command [planned] :S-17, 2025-01-07, 1d
+    S-18 A daemon does the hunter's watching [planned] :S-18, 2025-01-08, 1d
+    S-19 Identity state can be queried [planned] :S-19, 2025-01-08, 1d
+    S-20 Failures tell the user what to do [planned] :S-20, 2025-01-08, 1d
     section Delivery assurance
     S-21 A gate that counts problems must fail on an empty run [planned] :S-21, 2025-01-01, 1d
-    S-22 The stories are the acceptance suite [blocked] :crit, S-22, 2025-01-07, 1d
-    S-23 Release quality is proved from outside [planned] :S-23, 2025-01-08, 1d
+    S-22 The stories are the acceptance suite [blocked] :crit, S-22, 2025-01-08, 1d
+    S-23 Release quality is proved from outside [planned] :S-23, 2025-01-09, 1d
     section Reaching a stranger
     S-24 A stranger can complete the whole lifecycle from the docs [in-progress] :active, S-24, 2025-01-03, 1d
     S-25 Deployed to preprod and released as 0.5.0 [planned] :S-25, 2025-01-04, 1d
@@ -154,9 +154,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Acceptance:** A holder registers on preprod with a bond and gets exactly one live checkpoint; a second attempt for the same identity is refused.
 
-**Dependencies:** [S-04: The tree is slimmed and the size ceiling re-measured](#s-04)
+**Dependencies:** [S-04: The tree is slimmed and the size ceiling re-measured](#s-04); [S-29: A delegated identity cannot be laundered into an independent one](#s-29)
 
-**Next:** Waits on the size table (S-04); do not build datum V2 before knowing what fits.
+**Next:** Waits on the size table (S-04) and on the delegation-boundary repair (S-29), so that datum V2 is written against an event decoder an attacker cannot steer.
 
 **Evidence:** No completion evidence claimed.
 
@@ -310,7 +310,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [S-14 Verification cost is known before the economy is priced](#s-14) | enabler | Ticketed — [#321 epic K3](https://github.com/lambdasistemi/cardano-keri/issues/321), [#338 measure advance cost](https://github.com/lambdasistemi/cardano-keri/issues/338) | planned | M1 desk |
 | [S-15 A contract gates an action on someone's identity](#s-15) | outcome | Ticketed — [#343 consumer predicate in Aiken](https://github.com/lambdasistemi/cardano-keri/issues/343) | planned | M1 desk |
 | [S-16 What we accept is what KERI accepts](#s-16) | outcome | Ticketed — [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220) | planned | M1 desk |
-| [S-29 A delegated identity cannot be laundered into an independent one](#s-29) | outcome | Ticketed — [#291 the defect](https://github.com/lambdasistemi/cardano-keri/issues/291), [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320) | blocked | M1 desk |
+| [S-29 A delegated identity cannot be laundered into an independent one](#s-29) | outcome | Ticketed — [#291 the defect](https://github.com/lambdasistemi/cardano-keri/issues/291), [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320) | planned | M1 desk |
 
 ### S-14
 
@@ -366,13 +366,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Filed as a defect and folded into epic K2 as INV-BIND on the slimmed tree. The repair exists and is proved; it is sequenced behind the slim, not stalled on its own merits. [#291 the defect](https://github.com/lambdasistemi/cardano-keri/issues/291), [#320 epic K2](https://github.com/lambdasistemi/cardano-keri/issues/320).
 
-**Now — blocked:** The checkpoint decides what kind of KERI event it is reading from a byte position the submitter chooses, and nothing checks that those bytes are the event's real type field. KERI identifiers are base64url, so an attacker grinds keys until the letters they need appear inside their own data — measured at 1,216 tries and 9 milliseconds. A delegated inception then registers as an ordinary independent identity, and a delegated rotation advances with no parent approval anywhere in the picture. Two chained executable witnesses exist, built with pinned keripy and independently re-verified. The affected code is live as reference scripts on preprod. The repair is written and proved — bytes-only total-parse decoders on both the Haskell and Aiken sides that accept no caller offset — and is blocked only on the tree it must be rebased onto.
+**Now — planned:** The checkpoint decides what kind of KERI event it is reading from a byte position the submitter chooses, and nothing checks that those bytes are the event's real type field. KERI identifiers are base64url, so an attacker grinds keys until the letters they need appear inside their own data — measured at 1,216 tries and 9 milliseconds. A delegated inception then registers as an ordinary independent identity, and a delegated rotation advances with no parent approval anywhere in the picture. Two chained executable witnesses exist, built with pinned keripy and independently re-verified. The affected code is live as reference scripts on preprod. The repair is written and proved — bytes-only total-parse decoders on both the Haskell and Aiken sides that accept no caller offset — and is blocked only on the tree it must be rebased onto. The repair is published as a branch so it can no longer be lost. Waiting is affordable because the valuable part — 1,364 lines across five new files, with no deletions — cannot conflict as the tree moves; all of the conflict surface sits in the integration files that datum V2 rewrites anyway. The exposure is bounded to preprod, a test network, so no funds are at risk; it must nonetheless be closed before the preprod cutover and before any mainnet exposure.
 
 **Acceptance:** The event type is read from a position the submitter cannot choose, the field set and order are bound to that event type, and both recorded witnesses are rejected.
 
 **Dependencies:** [S-04: The tree is slimmed and the size ceiling re-measured](#s-04)
 
-**Next:** Sequenced behind the slim (S-04) by plan v2, which reads 'INV-BIND on the slimmed tree'. The desk's open question is whether that sequencing still holds now that the repair is published and the defect is live on preprod.
+**Next:** Scheduled by the desk immediately after the slim (S-04) and strictly before datum V2 (S-05). The window is measured, not preferred: 6 files of the repair touch enforcement-economy code the slim deletes outright, so waiting for the slim makes the rebase smaller; and 16 files of it are integration surface that datum V2 rewrites, so landing afterwards would mean building datum V2 on a known-vulnerable decoder and retrofitting it. Integrating once is only possible between the two.
 
 **Evidence:** [the proved repair branch](https://github.com/lambdasistemi/cardano-keri/tree/feat/291-inv-bind)
 
@@ -604,6 +604,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4c1b44897acd3c490d7d8294ccc3d0b2af6fe9505aab65ff9fc34afb0bb49bd2`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8bc6f081a69b4e01bea90b1c877def1e655061beb6c86029a5bbce6bfd7432bf`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
