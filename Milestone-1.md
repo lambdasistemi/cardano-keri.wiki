@@ -1,6 +1,6 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-09-07T08:45:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-09-07T11:05:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
 A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket.
 
@@ -36,7 +36,7 @@ gantt
     S-11 Proved duplicity ends an identity permanently [planned] :S-11, 2025-01-05, 1d
     section One incarnation per identity
     S-12 One incarnation per identity [planned] :S-12, 2025-01-05, 1d
-    S-13 The upstream registry primitives exist [blocked] :crit, S-13, 2025-01-01, 1d
+    S-13 The upstream registry primitives exist [planned] :S-13, 2025-01-01, 1d
     section Relying on someone else's identity
     S-14 Verification cost is known before the economy is priced [planned] :S-14, 2025-01-03, 1d
     S-15 A contract gates an action on someone's identity [planned] :S-15, 2025-01-05, 1d
@@ -269,7 +269,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [S-12 One incarnation per identity](#s-12) | outcome | Ticketed — [#324 registry integration](https://github.com/lambdasistemi/cardano-keri/issues/324), [#350 close and convict leaf updates](https://github.com/lambdasistemi/cardano-keri/issues/350), [#358 the reap's authorization](https://github.com/lambdasistemi/cardano-keri/issues/358) | planned | M1 desk |
-| [S-13 The upstream registry primitives exist](#s-13) | enabler | Ticketed — [#329 upstream: permissionless batching](https://github.com/lambdasistemi/cardano-keri/issues/329), [#330 upstream: gating plugin](https://github.com/lambdasistemi/cardano-keri/issues/330) | blocked | operator (upstream lane) |
+| [S-13 The upstream registry primitives exist](#s-13) | enabler | Ticketed — [#329 upstream: permissionless batching](https://github.com/lambdasistemi/cardano-keri/issues/329), [#330 upstream: gating plugin](https://github.com/lambdasistemi/cardano-keri/issues/330) | planned | operator (upstream lane) |
 
 ### S-12
 
@@ -291,15 +291,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As this milestone, I want MPFS to support permissionless batching and a gating plugin, so that the registry can be built on an upstream primitive instead of a private fork.**
 
-**Tracking:** Ticketed. Tracking epics only. The real work is in cardano-foundation repositories, outside this milestone's authority and in the operator's lane. [#329 upstream: permissionless batching](https://github.com/lambdasistemi/cardano-keri/issues/329), [#330 upstream: gating plugin](https://github.com/lambdasistemi/cardano-keri/issues/330).
+**Tracking:** Ticketed. Tracking epics here; the work itself is upstream in cardano-foundation/cardano-mpfs-onchain, which this project has already contributed to. Fully specified there, not started. [#329 upstream: permissionless batching](https://github.com/lambdasistemi/cardano-keri/issues/329), [#330 upstream: gating plugin](https://github.com/lambdasistemi/cardano-keri/issues/330).
 
-**Now — blocked:** Blocked on a decision that has not been taken: whether the modification lives as a keri-specific cage in this repository or as a permissionless mode upstream. Both sides are cross-organisation, so drift here cannot be arbitrated inside this milestone — which makes it the least controllable dependency in the plan.
+**Now — planned:** This is no longer blocked on a design question. The choice between a keri-specific cage and a general permissionless mode upstream was settled by filing the work upstream: two epics with detailed problem statements citing exact validator lines, plus five child tickets. The authorization gap is precise — ownership validation requires the owner signature in both branches, and for a registry the stake-script withdrawal must replace that signature rather than sit beside it, because an owner bypass voids every invariant the plugin enforces, mint-once included. The second epic covers a liveness hole: requests that pass their window can be cleaned up only by an owner-signed action, so an absent oracle strands them with no economic pressure against it. Specified, unstarted, no lane, untouched since 2026-09-04.
 
 **Acceptance:** The upstream primitives are merged and this milestone builds against what shipped, not against the design of it.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Operator decides where the modification lives; until then S-12 cannot start.
+**Next:** This is the only dependency in the milestone whose clock this project does not control: it needs cross-organisation review after it is written. It also does not compete for the lanes everything else is queued behind, since those wait on the plan sign-off and this does not. That makes it the strongest candidate to start in parallel rather than in sequence.
 
 **Evidence:** No completion evidence claimed.
 
@@ -604,6 +604,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0748db335ab6a6318d400c962905fc26287c4e33b81981a02a8de670256a3202`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `519a3824c3c6235217c9408ab7090b4c7244690a5e38d58ca18b11a85428baa4`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
