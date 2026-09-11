@@ -1,6 +1,6 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-09-11T15:02:51Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-09-11T15:19:24Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
 A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket. The pause was lifted on 11 September. Seven lanes now run: the design record, the tree slim, the acceptance harness, the devnet boot repair, the qualified-name gate repair, and the newly filed Lean invariants epic. Merge decisions for this milestone moved to the milestone desk the same day, after a candidate accepted on 7 September had sat four days waiting on nobody. Four separate instances of one defect surfaced this week — a check returning a verdict without discriminating — which is why the empty-denominator story below now carries the milestone’s highest assurance priority.
 
@@ -111,17 +111,17 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As the product owner, I want to click through the lifecycle and see refusals as they would really happen, so that I can judge the design without reading Lean.**
 
-**Tracking:** Ticketed. Two published simulations exist. The DSL work makes them authorable; #377 promotes free-played stories into the suite. [#326 stories as acceptance](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361).
+**Tracking:** Ticketed. Two published simulations exist. The DSL work makes them authorable and the headless backends make them drivable without a browser; #377 promotes free-played stories into the suite. The headless-backend child landed on 11 September after four days waiting on a merge decision that had no owner. [#326 stories as acceptance](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361).
 
-**Now — in-progress:** Both simulations are live and follow the merged Lean, and the scenario DSL has landed on main: story authors can now write scenarios in readable text rather than raw JSON. What is not settled is whether what landed satisfies the simulator contract as it now stands — the story-ending rule and the denominator rule were added to that contract after this work was authored and audited. That is a follow-up against main, not a reason to revisit the merge.
+**Now — in-progress:** Both simulations are live and follow the merged Lean, the scenario DSL has landed so story authors write readable text rather than raw JSON, and on 11 September the session tree was factored into headless backends — the simulations can now be driven without a browser, which is what lets the stories become an automated suite later. What is not settled is whether what landed satisfies the simulator contract as it now stands: the story-ending rule and the denominator rule were added to that contract after this work was authored and audited. That is a follow-up against main, not a reason to revisit the merge.
 
 **Acceptance:** A story author writes a scenario in the DSL, plays it, exports free play back to DSL, and the round trip keeps the gates green for a reason that is not vacuous — judged against the current contract, including the denominator rule.
 
 **Dependencies:** [S-01: The settled design written down once](#s-01)
 
-**Next:** Report which of the two new rules the merged code already satisfies and which it does not; anything missing becomes a follow-up slice.
+**Next:** This epic is last in the milestone order and depends on commands nobody has written yet, so its owner has been asked to propose which remaining child is genuinely unblocked — or to say plainly that none is, which is an acceptable answer.
 
-**Evidence:** [checkpoint simulation](https://lambdasistemi.github.io/cardano-keri/simulator/), [registry simulation](https://lambdasistemi.github.io/cardano-keri/simulator/registry/), [scenario DSL landed](https://github.com/lambdasistemi/cardano-keri/pull/378)
+**Evidence:** [checkpoint simulation](https://lambdasistemi.github.io/cardano-keri/simulator/), [registry simulation](https://lambdasistemi.github.io/cardano-keri/simulator/registry/), [scenario DSL landed](https://github.com/lambdasistemi/cardano-keri/pull/378), [headless backends merged](https://github.com/lambdasistemi/cardano-keri/pull/379)
 
 ### S-04
 
@@ -523,7 +523,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** This is the milestone’s signature defect and its contract is still unenforced. It cannot start until the qualified-name gate repair lands, because both touch the same files.
+**Next:** This is the milestone’s signature defect and its contract is still unenforced. It cannot start until the qualified-name gate repair lands, because both touch the same files. The merge of the headless backends also moved the ground under the gate repair still in review: that gate drives the simulator build and page the refactor rewrote, so its green must be retaken on the new base before it can land.
 
 **Evidence:** No completion evidence claimed.
 
@@ -658,6 +658,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `21c8d4e418230e652a54a4ba33149a1576a2425358d307e59fe4e6556904b591`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5dc1db8c789184cb21886e5237fb1b5424cb998e29245d3920af446d51515d3e`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
