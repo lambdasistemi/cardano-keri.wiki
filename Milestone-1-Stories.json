@@ -3,9 +3,9 @@
   "title": "M1 — Identity core: witnessed checkpoints on Cardano",
   "milestoneUrl": "https://github.com/lambdasistemi/cardano-keri/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/cardano-keri/wiki/Milestone-1",
-  "updatedAt": "2026-09-07T12:05:00Z",
-  "operationalState": "running",
-  "summary": "A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket.",
+  "updatedAt": "2026-09-11T13:49:37Z",
+  "operationalState": "paused",
+  "summary": "A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket. Since 8 September every lane in the keri session is paused under the omnia-pausa except the offered-interface catalogue (#400); on 11 September the duplicity review and the Lean invariants plan landed as docs, the sponsorship tickets moved into this milestone, and the conviction story gained a known escape with a stated direction.",
   "groups": [
     {
       "id": "record",
@@ -457,7 +457,7 @@
       "benefit": "the bond is a real deterrent rather than a deposit",
       "tracking": {
         "kind": "ticketed",
-        "note": "Conviction is FINAL — no KERI event clears proved establishment-level duplicity. This is the only terminal state.",
+        "note": "Conviction is FINAL: KERI 1.1 gives no reconciliation for two non-delegated rotations at one sequence, and an honest validator MUST NOT trust on evidence of duplicity until reconciled. The cool-down, the rival grading and the payout target are not yet ticketed; they enter through the plan epic of S-30.",
         "tickets": [
           {
             "label": "#347 convict on a duplicity proof",
@@ -467,13 +467,23 @@
       },
       "owner": "M1 desk",
       "state": "planned",
-      "summary": "Proved in Lean and playable, unbuilt. A duplicity proof seizes the bond in full and ends the identity; unlike poison, nothing clears it.",
-      "acceptance": "A valid duplicity proof convicts and seizes; an invalid one is refused; a convicted identity can never be reopened.",
-      "next": "Follows paid advance, in the hunter-economy epic.",
+      "summary": "Proved in Lean and playable, unbuilt. A duplicity proof seizes the bond in full and ends the identity; unlike poison, nothing clears it. Known escape, found 11 September: the conviction grades only the tip, and a thief who lands a rotation and rotates again in the same block leaves the loser no window at all. Stated direction: refuse a second rotation or reap for a cool-down after every landing, grade the rival against the prior-next key list and its own witness set, keep the prior witness set and prior-next digests one step in the datum; the payout target on conviction is an open ruling. The alternative of retaining challenge targets while the tip moves is kept in the model for comparison only; the operator considers it wrong.",
+      "acceptance": "A valid duplicity proof convicts and seizes; an invalid one is refused; a convicted identity can never be reopened; a thief who rotates twice cannot escape a rival presented inside the cool-down.",
+      "next": "The Lean invariants plan (S-30) models the escape, the cool-down and the rival grading before the predicate changes; #347 then implements the ruled shape.",
       "dependencies": [
-        "S-09"
+        "S-09",
+        "S-30"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "watcher conformance review and Lean invariants plan, PR #407",
+          "url": "https://github.com/lambdasistemi/cardano-keri/pull/407"
+        },
+        {
+          "label": "KERI duplicity rules against the incentive machine, and the ten proposed stories",
+          "url": "https://gist.github.com/paolino/23b7afb8a3eebecbf5d39d8e2c0dbbbb"
+        }
+      ]
     },
     {
       "id": "S-12",
@@ -639,13 +649,18 @@
       },
       "owner": "M1 desk",
       "state": "planned",
-      "summary": "The parity oracle, with a mutant that flips the witness set, is designed and unbuilt. It answers a different question from S-29: parity asks whether we accept what KERI accepts, and S-29 asks whether an attacker can make us misread an event we do accept.",
+      "summary": "The parity oracle, with a mutant that flips the witness set, is designed and unbuilt. It answers a different question from S-29: parity asks whether we accept what KERI accepts, and S-29 asks whether an attacker can make us misread an event we do accept. The 11 September watcher conformance review pins the KERI 1.1 rules the checkpoint must match and records the corrections owed to the design prose: first-seen is the chain's own obligation for rotations, location is the sequence number, and the quorum-intersection bound replaces the claim that only colluding witnesses can receipt two versions.",
       "acceptance": "The oracle accepts exactly what real KERI tooling accepts, and the witness-set mutant is rejected.",
       "next": "Push the proved repair off one disk, then build the oracle after the slim.",
       "dependencies": [
         "S-04"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "watcher conformance review",
+          "url": "https://github.com/lambdasistemi/cardano-keri/blob/main/docs/design/watcher-conformance.md"
+        }
+      ]
     },
     {
       "id": "S-17",
@@ -1065,6 +1080,75 @@
           "url": "https://github.com/lambdasistemi/cardano-keri/tree/feat/291-inv-bind"
         }
       ]
+    },
+    {
+      "id": "S-30",
+      "group": "record",
+      "kind": "enabler",
+      "title": "The watcher and incentive design is modelled in Lean before it is coded",
+      "persona": "the operator",
+      "want": "every discussed guarantee, refusal and attack about watchers, conviction, timing and sponsorship as an executable Lean scenario with a named invariant",
+      "benefit": "the cool-down, the rival grading and the sponsor economics are ruled on counterexamples, not on prose",
+      "tracking": {
+        "kind": "unticketed",
+        "note": "The plan is on main (docs/design/lean-invariants-plan.md, PR #407). Its six Milestone 1 slices have no issues yet: an epic with one child per slice is to be filed, owning the Lean scenario runner as its artifact; #391 is to be split so ordinary KEL history moves here. Disposition: file at the desk when the pause is lifted for it.",
+        "tickets": []
+      },
+      "owner": "M1 desk",
+      "state": "planned",
+      "summary": "The plan covers 41 invariant rows over evidence and recovery, challenge time and lifecycle, sponsorship and rewards, and the ten proposed conviction stories as scenarios; proof work is deferred. Milestone 2 keeps TEL and credentials; delegation stays in Milestone 7.",
+      "acceptance": "Every discussed item maps to a declaration with a disposition; every guarantee has a reachable trace and an effective mutant; the ten conviction stories run; the build gate covers both Lean libraries.",
+      "next": "File the epic and its children; split #391; then dispatch the coverage-and-baseline slice.",
+      "dependencies": [
+        "S-02"
+      ],
+      "evidence": [
+        {
+          "label": "Lean invariants plan on main",
+          "url": "https://github.com/lambdasistemi/cardano-keri/blob/main/docs/design/lean-invariants-plan.md"
+        },
+        {
+          "label": "PR #407",
+          "url": "https://github.com/lambdasistemi/cardano-keri/pull/407"
+        }
+      ]
+    },
+    {
+      "id": "S-31",
+      "group": "hunters",
+      "kind": "outcome",
+      "title": "A sponsor keeps an identity current that its issuer never funds",
+      "persona": "a relying party that depends on a GLEIF or QVI identity",
+      "want": "to fund that identity's pool, freeze bond and a locked unfreeze reserve myself, and to keep that money from the issuer and from reward farming",
+      "benefit": "an issuer with no interest in Cardano can still be projected, and my money cannot be drained by anyone's rotations",
+      "tracking": {
+        "kind": "ticketed",
+        "note": "Moved from Milestone 2 on 11 September by the operator's ruling that all non-delegated KEL work, sponsorship and prepaid recovery included, belongs here. TEL funding (#398) stays in Milestone 2 and depends on this contract.",
+        "tickets": [
+          {
+            "label": "#404 shared sponsorship without issuer participation",
+            "url": "https://github.com/lambdasistemi/cardano-keri/issues/404"
+          },
+          {
+            "label": "#405 sponsor-funded locked unfreeze reserve",
+            "url": "https://github.com/lambdasistemi/cardano-keri/issues/405"
+          },
+          {
+            "label": "#406 protect sponsor funds from rewards and closure",
+            "url": "https://github.com/lambdasistemi/cardano-keri/issues/406"
+          }
+        ]
+      },
+      "owner": "M1 desk",
+      "state": "planned",
+      "summary": "Three design tickets, no model yet. The Lean invariants plan owns the executable model of ownership, cumulative exposure, fee and collusion traces, and the freeze, recover and unpaid-progress races over a finite reserve.",
+      "acceptance": "A passive issuer's identity is advanced, frozen and recovered from sponsor funds with no fresh issuer payment; every payout has its own authorization; a sponsor's loss is bounded by an authorized budget under issuer, hunter and relayer collusion.",
+      "next": "Modelled in the sponsorship slices of S-30, then designed in #404 to #406.",
+      "dependencies": [
+        "S-10",
+        "S-30"
+      ],
+      "evidence": []
     }
   ]
 }
