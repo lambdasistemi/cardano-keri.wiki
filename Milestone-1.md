@@ -1,8 +1,14 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-09-11T15:33:08Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-09-11T17:02:01Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
-A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket. The pause was lifted on 11 September. Seven lanes now run: the design record, the tree slim, the acceptance harness, the devnet boot repair, the qualified-name gate repair, and the newly filed Lean invariants epic. Merge decisions for this milestone moved to the milestone desk the same day, after a candidate accepted on 7 September had sat four days waiting on nobody. Four separate instances of one defect surfaced this week — a check returning a verdict without discriminating — which is why the empty-denominator story below now carries the milestone’s highest assurance priority.
+A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved.
+
+**Read the state of this milestone carefully, because the ticket counts mislead.** Sixty-six issues are closed and seventy-nine open, which looks like halfway. It is not. Version 1 shipped and runs on preprod — a stranger registered a real KERI identity, a rotation landed on the checkpoint, close reclaimed the escrow, conviction worked, and the follower and query endpoint went live between July and early September. Then the milestone was reopened on a new plan that deletes the enforcement economy currently deployed and re-cuts the design around bonds, poison and a unique registry.
+
+So the honest position is: **version 1 shipped and runs; version 2 is designed, proved and playable; version 2 has not started being built.** Every clause of the milestone’s own definition of done describes the system that exists after the cutover, and not one of those clauses has a delivered ticket behind it yet. The eighty-seven theorems and the two simulations are real assets, and they sit upstream of the first line of on-chain version-2 behaviour.
+
+Work in flight is all upstream of that first clause: repairing the gates that certify the design, writing the record, deleting the superseded machine, and measuring what is deployed on preprod before anything is moved off it.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -374,13 +380,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. This is the half of the outcome test that a burn-down hides: maintaining an identity is not using one. The milestone does not close without it. [#343 consumer predicate in Aiken](https://github.com/lambdasistemi/cardano-keri/issues/343).
 
-**Now — planned:** Unbuilt. The predicate resolves the checkpoint as a reference input, revalidates policy, asset, script version, identity, datum and role address, and fails closed. It is checked against the Lean's decidable mirror — which currently has a known gap: the consumable-state predicate is a proposition with no decidable or boolean mirror, so its executable twins are unproved against it.
+**Now — planned:** Unbuilt. The predicate resolves the checkpoint as a reference input, revalidates policy, asset, script version, identity, datum and role address, and fails closed. The Lean now carries a boolean mirror of the consumable-state predicate, tied to the proposition by a proved equivalence on main, so the Aiken transcription has an executable twin to be checked against; the transcription itself is unwritten.
 
 **Acceptance:** A downstream transaction on preprod is gated by a real checkpoint and refuses when the identity is poisoned, closed or convicted.
 
 **Dependencies:** [S-05: Register an identity once](#s-05)
 
-**Next:** Close the decidable-mirror gap in the Lean close-out, then build.
+**Next:** Build the Aiken predicate against the Lean boolean mirror, with the refused cells of the Lean corpus as the negative tests.
 
 **Evidence:** No completion evidence claimed.
 
@@ -676,6 +682,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `e1fcec914a2ad984b375b414e459d2b5bff4a3c21a8f01e2edf4a98d15270f8f`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `2daa83dd2f29577f0ae378f4543119b1a981e55c1d34d49916ea75803ed3d9c7`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
