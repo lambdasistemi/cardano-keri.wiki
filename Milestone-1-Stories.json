@@ -4,7 +4,7 @@
  "milestoneUrl": "https://github.com/lambdasistemi/cardano-keri/milestone/1",
  "wikiUrl": "https://github.com/lambdasistemi/cardano-keri/wiki/Milestone-1",
  "updatedAt": "2026-09-11T15:02:51Z",
- "operationalState": "active",
+ "operationalState": "running",
  "summary": "A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket. The pause was lifted on 11 September. Seven lanes now run: the design record, the tree slim, the acceptance harness, the devnet boot repair, the qualified-name gate repair, and the newly filed Lean invariants epic. Merge decisions for this milestone moved to the milestone desk the same day, after a candidate accepted on 7 September had sat four days waiting on nobody. Four separate instances of one defect surfaced this week — a check returning a verdict without discriminating — which is why the empty-denominator story below now carries the milestone’s highest assurance priority.",
  "groups": [
   {
@@ -241,7 +241,7 @@
     ]
    },
    "owner": "M1 desk",
-   "state": "in progress",
+   "state": "in-progress",
    "summary": "The previous design of this milestone was ruled not shippable because its central validator compiled to 25,934 bytes — 158% of the 16,384-byte transaction limit — with three more validators at 80 to 92 percent before parameters were even applied. Nothing since has re-measured that. Until the size table exists, every downstream on-chain story rests on an unproven assumption that the slimmed design fits. Nine epics wait behind this one. It had been held by a scope fence requiring four design answers, none of which its three children actually touch — and two of which this work itself answers.",
    "acceptance": "A size table for every surviving script after deletion, reported after parameter application, with the explicit caveat that script bytes under the limit still do not prove a transaction fits.",
    "next": "Seated on 11 September, in parallel rather than behind the record. Delete the enforcement economy and the old skeleton, lifting the conviction predicate out first, then publish the size table.",
@@ -1136,7 +1136,7 @@
     ]
    },
    "owner": "M1 desk",
-   "state": "in progress",
+   "state": "in-progress",
    "summary": "The plan covers 41 invariant rows over evidence and recovery, challenge time and lifecycle, sponsorship and rewards, and the ten proposed conviction stories as scenarios; proof work is deferred. Milestone 2 keeps TEL and credentials; delegation stays in Milestone 7. A separate ticket now carries the ordinary key-history work so the six modelling children cannot silently claim it as done.",
    "acceptance": "Every discussed item maps to a declaration with a disposition; every guarantee has a reachable trace and an effective mutant; the ten conviction stories run; the build gate covers both Lean libraries.",
    "next": "Finish the inventory of what the tree contains today; the classification half unlocks when the design note is accepted.",
