@@ -1,6 +1,6 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-09-11T15:19:24Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-09-11T15:33:08Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
 A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved. The milestone is only finished when a downstream transaction actually consumes such an identity to gate an action — maintaining an identity is not the same as using one. The design is settled by a Lean model and two playable simulations; almost all of the on-chain and off-chain implementation is still ahead. An earlier design of this milestone was ruled NO-GO in August 2026 because its central validator compiled to 158% of the Cardano transaction limit; that measurement still binds the current plan and is discharged by exactly one ticket. The pause was lifted on 11 September. Seven lanes now run: the design record, the tree slim, the acceptance harness, the devnet boot repair, the qualified-name gate repair, and the newly filed Lean invariants epic. Merge decisions for this milestone moved to the milestone desk the same day, after a candidate accepted on 7 September had sat four days waiting on nobody. Four separate instances of one defect surfaced this week — a check returning a verdict without discriminating — which is why the empty-denominator story below now carries the milestone’s highest assurance priority.
 
@@ -45,6 +45,7 @@ gantt
     S-16 What we accept is what KERI accepts [planned] :S-16, 2025-01-03, 1d
     S-29 A delegated identity cannot be laundered into an independent one [planned] :S-29, 2025-01-03, 1d
     S-32 A credential issued under older keys still verifies [planned] :S-32, 2025-01-04, 1d
+    S-33 Build against a written interface instead of reading validators [in-progress] :active, S-33, 2025-01-02, 1d
     section Running it day to day
     S-17 Every role has a command [planned] :S-17, 2025-01-07, 1d
     S-18 A daemon does the hunter's watching [planned] :S-18, 2025-01-08, 1d
@@ -349,6 +350,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [S-16 What we accept is what KERI accepts](#s-16) | outcome | Ticketed — [#320 read events safely](https://github.com/lambdasistemi/cardano-keri/issues/320), [#337 parity oracle](https://github.com/lambdasistemi/cardano-keri/issues/337), [#220 hear a rotation](https://github.com/lambdasistemi/cardano-keri/issues/220) | planned | M1 desk |
 | [S-29 A delegated identity cannot be laundered into an independent one](#s-29) | outcome | Ticketed — [#291 the defect](https://github.com/lambdasistemi/cardano-keri/issues/291), [#320 read events safely](https://github.com/lambdasistemi/cardano-keri/issues/320) | planned | M1 desk |
 | [S-32 A credential issued under older keys still verifies](#s-32) | outcome | Ticketed — [#416 the checkpoint remembers every past key state](https://github.com/lambdasistemi/cardano-keri/issues/416) | planned | M1 desk |
+| [S-33 Build against a written interface instead of reading validators](#s-33) | outcome | Ticketed — [#400 the offered interface, with ckeri as its first consumer](https://github.com/lambdasistemi/cardano-keri/issues/400) | in-progress | M1 desk |
 
 ### S-14
 
@@ -430,6 +432,22 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Evidence:** No completion evidence claimed.
 
+### S-33
+
+**As someone integrating with this system, I want a published catalogue of every operation — what I supply, what I get back, and when it is refused, so that I can write an integration without reverse-engineering on-chain code or guessing at message shapes.**
+
+**Tracking:** Ticketed. The catalogue is published and its every source file hash-matches the commit it was generated from. The issue stays open for the concrete gaps its own lane documented rather than closed over: what a software development kit would actually expose, and how it is deployed. [#400 the offered interface, with ckeri as its first consumer](https://github.com/lambdasistemi/cardano-keri/issues/400).
+
+**Now — in-progress:** Thirty-two operations are described in KERI’s own vocabulary across the controller, watcher, relying-party, infrastructure, delegation and credential roles, with a machine-checkable model and a conformance suite behind them. What is not settled is whether operations hand back signed results or unsigned ones, whose job it is to fetch key-event and credential history, and whether the freeze operation survives the current design churn.
+
+**Acceptance:** An integrator can implement against the published catalogue without reading a validator, and the three open interface questions are answered.
+
+**Dependencies:** [S-01: The settled design written down once](#s-01)
+
+**Next:** Three questions are with the operator; the software development kit and deployment gaps remain open on the issue.
+
+**Evidence:** [the published catalogue](https://lambdasistemi.github.io/cardano-keri/offered-api/), [delivered by PR #402](https://github.com/lambdasistemi/cardano-keri/pull/402)
+
 ## Running it day to day
 
 | Story | Kind | Tracking | State | Owner |
@@ -507,7 +525,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [S-21 A gate that counts problems must fail on an empty run](#s-21) | operation | Ticketed — [#362 assert the denominator](https://github.com/lambdasistemi/cardano-keri/issues/362) | planned | M1 desk |
+| [S-21 A gate that counts problems must fail on an empty run](#s-21) | operation | Ticketed — [#362 assert the denominator](https://github.com/lambdasistemi/cardano-keri/issues/362), [#387 two tools truncate qualified names](https://github.com/lambdasistemi/cardano-keri/issues/387), [#424 the simulator gates are wired into nothing](https://github.com/lambdasistemi/cardano-keri/issues/424) | planned | M1 desk |
 | [S-22 The stories are the acceptance suite](#s-22) | outcome | Ticketed — [#354 replay story trees on a devnet](https://github.com/lambdasistemi/cardano-keri/issues/354), [#376 devnet runner reads the DSL](https://github.com/lambdasistemi/cardano-keri/issues/376), [#135 one devnet boot](https://github.com/lambdasistemi/cardano-keri/issues/135), [#382 the devnet smoke races the clock](https://github.com/lambdasistemi/cardano-keri/issues/382) | blocked | epic #326 owner |
 | [S-23 Release quality is proved from outside](#s-23) | operation | Ticketed — [#184 remediation map](https://github.com/lambdasistemi/cardano-keri/issues/184), [#185 prove release quality from a fresh checkout](https://github.com/lambdasistemi/cardano-keri/issues/185) | planned | M1 desk |
 
@@ -515,9 +533,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As anyone accepting work in this milestone, I want gates that go red when they test nothing, so that a green result means something was actually checked.**
 
-**Tracking:** Ticketed. Found by audit across all five gates and folded into the shared simulation skill as the denominator rule. [#362 assert the denominator](https://github.com/lambdasistemi/cardano-keri/issues/362).
+**Tracking:** Ticketed. Found by audit across all five gates and folded into the shared simulation skill as the denominator rule. Two concrete instances now carry their own tickets: the gate that reads one theorem name thirteen times instead of thirteen different ones, and the discovery that none of the three simulator gates is invoked by continuous integration at all. [#362 assert the denominator](https://github.com/lambdasistemi/cardano-keri/issues/362), [#387 two tools truncate qualified names](https://github.com/lambdasistemi/cardano-keri/issues/387), [#424 the simulator gates are wired into nothing](https://github.com/lambdasistemi/cardano-keri/issues/424).
 
-**Now — planned:** The mutation runner prints a total of zero out of zero and exits successfully, and the scenario gate's vacuity pass reports zero rows and exits successfully. This is not hypothetical: the Lean close-out's own frozen gate exited 127 on an uncommented line before running any of its checks, and the work it was certifying was merged before anyone noticed. A check that reports nothing is indistinguishable from a check that passed. Four instances in seven days: a digest that hashed absolute paths so identical bytes failed in a new directory; a gate that read one name thirteen times instead of thirteen different ones; a pull request showing twenty-one green checks on a branch containing only documentation; and a classifier matching an error by substring, so the error named "not that error" matched it too.
+**Now — planned:** The mutation runner prints a total of zero out of zero and exits successfully, and the scenario gate's vacuity pass reports zero rows and exits successfully. This is not hypothetical: the Lean close-out's own frozen gate exited 127 on an uncommented line before running any of its checks, and the work it was certifying was merged before anyone noticed. A check that reports nothing is indistinguishable from a check that passed. Four instances in seven days: a digest that hashed absolute paths so identical bytes failed in a new directory; a gate that read one name thirteen times instead of thirteen different ones; a pull request showing twenty-one green checks on a branch containing only documentation; and a classifier matching an error by substring, so the error named "not that error" matched it too. The starkest case is not a gate that measures the wrong thing — it is a gate that measures correctly and is never called. A gate nobody runs cannot fail, which makes it indistinguishable from one that passes. That also means every "the mainline is red" statement about these instruments describes a hand-run result, not an automated signal.
 
 **Acceptance:** Each of the five gates goes red on an empty extent, and each guard is itself falsified.
 
@@ -564,7 +582,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [S-24 A stranger can complete the whole lifecycle from the docs](#s-24) | outcome | Ticketed — [#327 docs from the stories](https://github.com/lambdasistemi/cardano-keri/issues/327), [#355 user guide from the stories](https://github.com/lambdasistemi/cardano-keri/issues/355), [#166 the stranger run](https://github.com/lambdasistemi/cardano-keri/issues/166) | in-progress | M1 desk |
-| [S-25 Deployed to preprod and released as 0.5.0](#s-25) | outcome | Ticketed — [#328 preprod cutover and release](https://github.com/lambdasistemi/cardano-keri/issues/328), [#356 deploy and migrate](https://github.com/lambdasistemi/cardano-keri/issues/356), [#357 release 0.5.0](https://github.com/lambdasistemi/cardano-keri/issues/357), [#279 inventory preprod v0](https://github.com/lambdasistemi/cardano-keri/issues/279) | planned | M1 desk |
+| [S-25 Deployed to preprod and released as 0.5.0](#s-25) | outcome | Ticketed — [#328 preprod cutover and release](https://github.com/lambdasistemi/cardano-keri/issues/328), [#356 deploy and migrate](https://github.com/lambdasistemi/cardano-keri/issues/356), [#357 release 0.5.0](https://github.com/lambdasistemi/cardano-keri/issues/357), [#279 inventory preprod v0](https://github.com/lambdasistemi/cardano-keri/issues/279), [#422 the release pipeline is blocked by a stale release PR](https://github.com/lambdasistemi/cardano-keri/issues/422) | planned | M1 desk |
 
 ### S-24
 
@@ -586,7 +604,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As an identity holder, I want an installable release running against a deployed preprod family and registry, so that I can actually use this rather than read about it.**
 
-**Tracking:** Ticketed. The cutover-and-release epic. #279 must be answered first — an ARMED or FROZEN v0 checkpoint blocks the cutover entirely. [#328 preprod cutover and release](https://github.com/lambdasistemi/cardano-keri/issues/328), [#356 deploy and migrate](https://github.com/lambdasistemi/cardano-keri/issues/356), [#357 release 0.5.0](https://github.com/lambdasistemi/cardano-keri/issues/357), [#279 inventory preprod v0](https://github.com/lambdasistemi/cardano-keri/issues/279).
+**Tracking:** Ticketed. The cutover-and-release epic. #279 must be answered first — an ARMED or FROZEN v0 checkpoint blocks the cutover entirely. The release pipeline itself has been failing since 7 September: an eleven-day-old release pull request blocks the planner from opening any new one, so no release can currently be cut at all. Awaiting a decision on whether that pull request is merged or closed. [#328 preprod cutover and release](https://github.com/lambdasistemi/cardano-keri/issues/328), [#356 deploy and migrate](https://github.com/lambdasistemi/cardano-keri/issues/356), [#357 release 0.5.0](https://github.com/lambdasistemi/cardano-keri/issues/357), [#279 inventory preprod v0](https://github.com/lambdasistemi/cardano-keri/issues/279), [#422 the release pipeline is blocked by a stale release PR](https://github.com/lambdasistemi/cardano-keri/issues/422).
 
 **Now — planned:** Not started. Publication is explicitly inside this milestone, not excluded from it: the outcome test cannot be satisfied without a published release.
 
@@ -658,6 +676,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5dc1db8c789184cb21886e5237fb1b5424cb998e29245d3920af446d51515d3e`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `e1fcec914a2ad984b375b414e459d2b5bff4a3c21a8f01e2edf4a98d15270f8f`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
