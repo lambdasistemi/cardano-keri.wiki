@@ -3,9 +3,9 @@
  "title": "M1 — Identity core: witnessed checkpoints on Cardano",
  "milestoneUrl": "https://github.com/lambdasistemi/cardano-keri/milestone/1",
  "wikiUrl": "https://github.com/lambdasistemi/cardano-keri/wiki/Milestone-1",
- "updatedAt": "2026-09-11T17:02:01Z",
+ "updatedAt": "2026-09-23T11:06:56.575Z",
  "operationalState": "running",
- "summary": "A KERI identity is maintained on Cardano so that other people can rely on it: registered once, kept current by paid hunters rather than by hand, poisoned when its keys are suspect, closed and reopened by its owner, and ended permanently when duplicity is proved.\n\n**Read the state of this milestone carefully, because the ticket counts mislead.** Sixty-six issues are closed and seventy-nine open, which looks like halfway. It is not. Version 1 shipped and runs on preprod — a stranger registered a real KERI identity, a rotation landed on the checkpoint, close reclaimed the escrow, conviction worked, and the follower and query endpoint went live between July and early September. Then the milestone was reopened on a new plan that deletes the enforcement economy currently deployed and re-cuts the design around bonds, poison and a unique registry.\n\nSo the honest position is: **version 1 shipped and runs; version 2 is designed, proved and playable; version 2 has not started being built.** Every clause of the milestone’s own definition of done describes the system that exists after the cutover, and not one of those clauses has a delivered ticket behind it yet. The eighty-seven theorems and the two simulations are real assets, and they sit upstream of the first line of on-chain version-2 behaviour.\n\nWork in flight is all upstream of that first clause: repairing the gates that certify the design, writing the record, deleting the superseded machine, and measuring what is deployed on preprod before anything is moved off it.",
+ "summary": "Scoped demo-path reconciliation on 2026-09-23: the historical V1 preprod journey remains recorded; the M1 return, registry integration and new preprod cutover are still unaccepted. Singular v0.7.0 contains registry-mode foundations, but Singular #154 is open and Cardano KERI has not established observable correspondence between its accepted Lean registry model and Singular. The proposed 8 October Singular handoff and 23 October consumer review are target gates, not delivered behavior. The cross-repository demo path and project are at https://github.com/lambdasistemi/cardano-keri/wiki/Demo-Path-2026-2027 and https://github.com/orgs/lambdasistemi/projects/4. Other story rows retain their earlier dated evidence; this refresh is not a full outcome re-audit.",
  "groups": [
   {
    "id": "record",
@@ -524,14 +524,18 @@
      {
       "label": "#358 the reap's authorization",
       "url": "https://github.com/lambdasistemi/cardano-keri/issues/358"
+     },
+     {
+      "label": "#446 pin Singular Lean dependency, without behavior migration",
+      "url": "https://github.com/lambdasistemi/cardano-keri/issues/446"
      }
     ]
    },
    "owner": "M1 desk",
    "state": "planned",
-   "summary": "The registry model and its simulation are merged; the integration is not built. Registration mints at application, and close and conviction write the leaf.",
+   "summary": "The Cardano KERI registry model and simulation are merged, but the connected on-chain integration is not accepted. Singular registry mode is the intended upstream interface; its accepted release and the mapping from this repository's Lean states, tokens and refusals remain to be demonstrated. Naming and escrow are separate Singular application work.",
    "acceptance": "A second registration of a live identity is refused on chain, and the leaf reflects close and conviction.",
-   "next": "Blocked on the upstream MPFS work (S-13) and on registration (S-05).",
+   "next": "After Singular #154 acceptance, establish the exact consumer correspondence and then exercise one-AID registration, duplicate refusal, close and conviction through #324. Hold affected acceptance on any unresolved model conflict under #435.",
    "dependencies": [
     "S-05",
     "S-13"
@@ -547,13 +551,13 @@
    "id": "S-13",
    "group": "uniqueness",
    "kind": "enabler",
-   "title": "The upstream registry primitives exist",
+   "title": "The Singular registry interface is ready to consume",
    "persona": "this milestone",
-   "want": "MPFS to support permissionless batching and a gating plugin",
-   "benefit": "the registry can be built on an upstream primitive instead of a private fork",
+   "want": "an accepted permissionless registry interface with a checked model mapping",
+   "benefit": "the identity checkpoint can rely on a canonical registry without inventing a second state machine",
    "tracking": {
     "kind": "ticketed",
-    "note": "One epic here indexes every upstream requirement, grouped by what each buys; the work itself is upstream in cardano-mpfs-onchain, which this project has already contributed to. Fully specified there, not started.",
+    "note": "The milestone now plans to consume Singular registry mode. Preserve #329/#330/#381 as previously tracked upstream work until their disposition is recorded; Singular #154 and the consumer binding #446 are the live handoff path. No naming or escrow dependency is inferred.",
     "tickets": [
      {
       "label": "#381 the consolidated epic",
@@ -566,14 +570,22 @@
      {
       "label": "#330 upstream: gating plugin",
       "url": "https://github.com/lambdasistemi/cardano-keri/issues/330"
+     },
+     {
+      "label": "Singular #154 registry mode",
+      "url": "https://github.com/lambdasistemi/singular/issues/154"
+     },
+     {
+      "label": "#446 pinned Singular Lean dependency",
+      "url": "https://github.com/lambdasistemi/cardano-keri/issues/446"
      }
     ]
    },
-   "owner": "operator (upstream lane)",
-   "state": "planned",
-   "summary": "This is no longer blocked on a design question. The choice between a keri-specific cage and a general permissionless mode upstream was settled by filing the work upstream: two epics with detailed problem statements citing exact validator lines, plus five child tickets. The authorization gap is precise — ownership validation requires the owner signature in both branches, and for a registry the stake-script withdrawal must replace that signature rather than sit beside it, because an owner bypass voids every invariant the plugin enforces, mint-once included. The second epic covers a liveness hole: requests that pass their window can be cleaned up only by an owner-signed action, so an absent oracle strands them with no economic pressure against it. Specified, unstarted, no lane, untouched since 2026-09-04.",
-   "acceptance": "The upstream primitives are merged and this milestone builds against what shipped, not against the design of it.",
-   "next": "This is the only dependency in the milestone whose clock this project does not control: it needs cross-organisation review after it is written. It also does not compete for the lanes everything else is queued behind, since those wait on the plan sign-off and this does not. That makes it the strongest candidate to start in parallel rather than in sequence.",
+   "owner": "Singular registry owner; Cardano KERI M1 consumer owner",
+   "state": "blocked",
+   "summary": "Blocked on an accepted Singular registry-mode handoff and an explicit Cardano KERI consumer mapping. Singular #154 remains open after v0.7.0; #446 only pins an earlier Lean dependency and does not migrate behavior. The older MPFS upstream tickets remain visible pending disposition; they are not counted as completed by Singular's release.",
+   "acceptance": "A released Singular artifact demonstrates the registry edges and refusals required for this consumer, and Cardano KERI records and checks the observable model/interface mapping before #324 acceptance.",
+   "next": "Review the Singular #154 released-archive gate and reconcile the accepted Lean models at the consumer boundary. Record any unresolved conflict in #435 before implementation acceptance.",
    "dependencies": [],
    "evidence": []
   },
