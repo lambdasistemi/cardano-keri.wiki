@@ -2,6 +2,8 @@
 
 These are the planned stories behind the [dated project demo cards](https://github.com/orgs/lambdasistemi/projects/4/views/5). Each card names an actor, observable success or refusal, evidence and source tickets. A target date is a review checkpoint, not acceptance. The [timeline](Demo-Path-2026-2027) records dependencies and the November presentation pause.
 
+The [MkDocs demo plays](https://github.com/lambdasistemi/cardano-keri/blob/docs/demo-series-2026-2027/docs/demos/index.md) target Cardano preprod with keripy `kli` and `ckeri`. The [recorded V1 baseline](https://github.com/lambdasistemi/cardano-keri/blob/docs/demo-series-2026-2027/docs/demos/preprod-v1-baseline.md) proves only its narrower deployed checkpoint path. Each later story needs its own connected transaction, readback and refusal evidence before a cast is attached.
+
 The accepted Lean models govern behavioral claims. Before accepting a demonstration, record the exact model and implementation revisions, connected execution receipts and uncovered requirements. Where the models conflict or are ambiguous, hold the affected claim and escalate it through the [Lean correspondence register](https://github.com/lambdasistemi/cardano-keri/issues/435).
 
 
@@ -12,7 +14,7 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 **User story.** As a Cardano KERI integrator, I want to replay the released Singular registry with its successes and refusals, so that I can decide whether there is an interface ready for a separate consumer mapping.
 
-**Given** the exact accepted Singular Lean revision, the downloaded release archive and a fresh devnet registry with its pinned application and token policies;
+**Given** the exact accepted Singular Lean revision, the downloaded release archive and a fresh preprod registry with its pinned application and token policies;
 **when** an operator runs connected registration, retirement, two terminal-witness reads, and absent-to-active custody consumption, then attempts the corresponding illegal edge or token delta;
 **then** confirmed ledger observations must show the model's leaf, token, custody and refund effects for each accepted edge, and the invalid operation must refuse at the claimed boundary.
 
@@ -38,15 +40,15 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 **User story.** As a name holder, I want a registry-backed name whose destination I can maintain after recovery, so that someone can pay the address I currently use.
 
-**Given** Singular registry-mode handoff has passed and a name is registered on a devnet;
+**Given** Singular registry-mode handoff has passed and a name is registered on Cardano preprod;
 **when** the holder sets a destination and rotates to the precommitted recovery control;
 **then** the name identifier remains the same and a fresh read shows the current destination; an unauthorized control change refuses.
 
-**Evidence to show:** A versioned state/transition/refusal mapping with model definitions; for naming, devnet transaction IDs, policy identities and fresh record readbacks. Show any unbound row as an open decision, not a pass.
+**Evidence to show:** A versioned state/transition/refusal mapping with model definitions; for naming, preprod transaction IDs, policy identities and fresh record readbacks. Show any unbound row as an open decision, not a pass.
 
 **Tracking:** [KERI #446](https://github.com/lambdasistemi/cardano-keri/issues/446) pins the dependency but does not migrate behavior; [KERI #324](https://github.com/lambdasistemi/cardano-keri/issues/324) consumes the registry; [#435](https://github.com/lambdasistemi/cardano-keri/issues/435) holds conflicts. Parallel naming: [Singular #174](https://github.com/lambdasistemi/singular/issues/174).
 
-**Boundary:** This is a mapping review and devnet candidate. It does not claim Cardano KERI integration acceptance or naming preprod acceptance.
+**Boundary:** This is a mapping review and preprod candidate. It does not claim Cardano KERI integration acceptance or naming preprod acceptance.
 
 **Planning state:** Review target, not acceptance. Before promotion, bind the exact accepted Lean revision, implementation/release identity, real execution receipts and remaining gaps. If models conflict or a required behavior is ambiguous, hold the affected claim for an operator ruling. [Full timeline](https://github.com/lambdasistemi/cardano-keri/wiki/Demo-Path-2026-2027).
 
@@ -170,11 +172,11 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 ---
 
-## D-09 — Fifteen identity stories on devnet (2027-02-20 target)
+## D-09 — Fifteen identity stories on preprod (2027-02-20 target)
 
 **User story.** As a new integrator, I want the fifteen identity scenarios and their forks to run as connected transactions, so that I can see both promised behavior and named refusals before a preprod cutover.
 
-**Given** the accepted model stories, their generated corpus and a booted devnet with the installed operator commands;
+**Given** the accepted model stories, their generated corpus, a connected Cardano preprod node and the installed operator commands;
 **when** the suite replays each trunk and relevant fork from legitimate prior operations;
 **then** the ledger observations match the bound model outcomes and every claimed refusal is reached by a refused transaction.
 
@@ -334,9 +336,9 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 ## D-18 — Credential-gated transaction rehearsal (2027-07-05 target)
 
-**User story.** As a credential holder, I want a local-devnet Cardano transaction to pass with my synthetic credential chain and fail after a relevant revocation is recorded, so that the team can rehearse the first ACDC-gated action end to end.
+**User story.** As a credential holder, I want a Cardano preprod transaction to pass with my synthetic credential chain and fail after a relevant revocation is recorded, so that the team can rehearse the first ACDC-gated action end to end.
 
-**Given** the verified four-link package, connected issuer and TEL state, and a gated spending or minting action on a local devnet;
+**Given** the verified four-link package, connected issuer and TEL state, and a gated spending or minting action on Cardano preprod;
 **when** the holder submits the valid action, a QVI revocation is recorded through the D-14 path, and the action is retried;
 **then** the first transaction is confirmed and the retry is refused by the on-chain gate for the recorded revocation.
 
@@ -354,7 +356,7 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 **User story.** As a relying party, I want the released demo to authorize a Cardano action only while the presented synthetic credential chain is valid under the recorded issuer and revocation state, so that a recorded upstream revocation visibly ends access.
 
-**Given** a fresh local devnet, the documented release artifact and synthetic four-link credential fixtures;
+**Given** Cardano preprod, the documented release artifact and synthetic four-link credential fixtures;
 **when** an independent operator runs the connected setup, submits the valid action, records a QVI revocation and submits the same action again;
 **then** the first ledger action succeeds and is readable back, while the second is refused by the on-chain gate; every result is tied to the exact model, scripts, transaction IDs and evidence package.
 
