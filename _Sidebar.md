@@ -1,8 +1,8 @@
 **Logbook**
-  - [October](Logbook-October-2026)
-  - [September](Logbook-September-2026)
 
 - 2026
+  - [October](Logbook-October-2026)
+  - [September](Logbook-September-2026)
   - [August](Logbook-August-2026)
   - [July](Logbook-July-2026)
 * [M1 — Identity core (stories & delivery map)](Milestone-1)
