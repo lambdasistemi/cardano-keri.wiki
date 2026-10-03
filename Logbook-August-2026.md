@@ -326,10 +326,21 @@
 
 ### MPF proof verification bumped to v2.1.0 (PV)
 
-- Opened [fix: bump MPF proof verification to v2.1.0 #308][308] — bumps
-  `aiken-lang/merkle-patricia-forestry` from v2.0.0 to v2.1.0 across the
-  Aiken manifest/lock and hermetic Nix source/cache metadata, preserving
-  the permanent regression proofs for two upstream `excluding()` fixes.
+The Merkle Patricia Forestry dependency moves from v2.0.0 to v2.1.0 across the Aiken manifest and lock and the hermetic Nix source and cache metadata. The bump carries two upstream `excluding()` fixes, and the permanent regression proofs for both stay in place. The change is specified first and implemented the same day ([#308][308]).
+
+## Saturday 29th
+
+### Current-key compromise and conviction terminality (PV)
+
+The docs now state what happens when the current signing key is compromised, and correct how terminal a conviction is. Duplicity is reported as a fact observed by a watcher, not as a recovered verdict ([#309][309]).
+
+> **Week of Aug 31st** — The delegated-AID feasibility record and the MPF v2.1.0 bump merge, and the release pipeline is repaired so changelogs are generated and the planner no longer skips silently.
+
+## Monday 31st
+
+### Merges and release repair (PV)
+
+The delegated-AID feasibility evaluation ([#298][298]) and the MPF v2.1.0 bump ([#308][308]) are merged. The release workflow is fixed: changelog generation works again and the planner no longer skips a release without saying so ([#310][310]).
 
 [187]: https://github.com/lambdasistemi/cardano-keri/pull/187
 [191]: https://github.com/lambdasistemi/cardano-keri/pull/191
@@ -381,3 +392,5 @@
 [305]: https://github.com/lambdasistemi/cardano-keri/pull/305
 [306]: https://github.com/lambdasistemi/cardano-keri/pull/306
 [308]: https://github.com/lambdasistemi/cardano-keri/pull/308
+[309]: https://github.com/lambdasistemi/cardano-keri/pull/309
+[310]: https://github.com/lambdasistemi/cardano-keri/pull/310

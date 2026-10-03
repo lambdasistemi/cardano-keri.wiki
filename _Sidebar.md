@@ -1,4 +1,6 @@
 **Logbook**
+  - [October](Logbook-October-2026)
+  - [September](Logbook-September-2026)
 
 - 2026
   - [August](Logbook-August-2026)
