@@ -16,6 +16,10 @@ Singular owns the canonical registry and representative token. KERI mints an app
 
 The already settled [#437 ruling](https://github.com/lambdasistemi/cardano-keri/issues/437) retains the representative token and last key state in a parked KERI output. Park and revival leave the Singular leaf active. Revival consumes that output and rotates from its retained state; only conviction permanently retires the identity. Consumers explicitly refuse parked identities.
 
+## Upstream repair merged
+
+[Singular PR #589](https://github.com/lambdasistemi/singular/pull/589) merged at `f844a8f423eaf65009c587b9d7dd9ad3e00d21af`, declaring Lean 4.27.0. The compiler blocker is cleared. KERI #478 owns the exact downstream pin and fresh combined build/CI verification in cardano-keri; no KERI dependency or consumer harness was added to Singular. The failing baseline below is historical.
+
 ## Evidence on 12 October
 
 Baseline KERI main: `99bc98c085d6968da501e0cc86595759bf74450c`. Singular main: `6cb27c70dca7c91b4986ee2ae95b918111e63109`.

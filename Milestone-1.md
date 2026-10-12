@@ -1,8 +1,8 @@
 # M1 — Identity core: witnessed checkpoints on Cardano
 
-Last reconciled: **2026-10-12T11:19:28.940Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
+Last reconciled: **2026-10-12T13:33:46.743Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/cardano-keri/milestone/1).
 
-Scoped backend planning reconciliation, 12 October 2026. Cardano KERI M1 consumes Singular: pinned library warm-up (#477), full Lean dependency after the upstream 4.27 repair (#478 / Singular #588), model correspondence (#437/#438/#439/#468), application integration (#324), commands and connected stories (#325/#326), then cutover/release (#328). The settled dormancy ruling keeps the token and last key state in a parked KERI output while the Singular registry stays active; only conviction retires the key. Local Aiken compatibility passed 2/2 and legacy registration 64/64; full Lean compatibility is blocked on #588. Neither is accepted M1 application behavior. The team label and unaffected story states below are previously recorded status, not freshly verified worker activity. This planning refresh does not resume frozen lanes. Existing dates remain targets and versions await #450. See [the backend warm-up plan](Singular-Backend-Warmup) for order, evidence limits and milestone boundaries. Unrelated historical story evidence is retained, not re-audited.
+Scoped backend planning reconciliation, 12 October 2026. Cardano KERI M1 consumes Singular: pinned library warm-up (#477), full Lean dependency after the upstream 4.27 repair (#478 / Singular #588), model correspondence (#437/#438/#439/#468), application integration (#324), commands and connected stories (#325/#326), then cutover/release (#328). The settled dormancy ruling keeps the token and last key state in a parked KERI output while the Singular registry stays active; only conviction retires the key. Local Aiken compatibility passed 2/2 and legacy registration 64/64; Singular #588 has merged as PR #589 (f844a8f423eaf65009c587b9d7dd9ad3e00d21af), clearing the upstream compiler blocker; the KERI pin and combined build remain #478 work. Neither is accepted M1 application behavior. The team label and unaffected story states below are previously recorded status, not freshly verified worker activity. This planning refresh does not resume frozen lanes. Existing dates remain targets and versions await #450. See [the backend warm-up plan](Singular-Backend-Warmup) for order, evidence limits and milestone boundaries. Unrelated historical story evidence is retained, not re-audited.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -26,7 +26,7 @@ gantt
     The design is reviewed by playing it, not by reading proofs [in-progress] :active, S-03, 2025-01-02, 1d
     The tree is slimmed and the size ceiling re-measured [in-progress] :active, S-04, 2025-01-02, 1d
     The watcher and incentive design is modelled in Lean before it is coded [in-progress] :active, S-30, 2025-01-03, 1d
-    Build the full Singular Lean dependency with KERI [blocked] :crit, singular-lean-pin, 2025-01-01, 1d
+    Build the full Singular Lean dependency with KERI [planned] :singular-lean-pin, 2025-01-01, 1d
     section Owning an identity on Cardano
     Register an identity once [planned] :S-05, 2025-01-04, 1d
     Rotate keys and choose what happens to the bond [planned] :S-06, 2025-01-05, 1d
@@ -77,7 +77,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [The design is reviewed by playing it, not by reading proofs](#s-03) | product | Ticketed — [#326 stories as acceptance](https://github.com/lambdasistemi/cardano-keri/issues/326), [#375 scenario DSL](https://github.com/lambdasistemi/cardano-keri/issues/375), [#374 headless backend](https://github.com/lambdasistemi/cardano-keri/issues/374), [#377 promote N1-N11](https://github.com/lambdasistemi/cardano-keri/issues/377), [#361 registry story endings](https://github.com/lambdasistemi/cardano-keri/issues/361) | in-progress | epic #326 owner |
 | [The tree is slimmed and the size ceiling re-measured](#s-04) | enabler | Ticketed — [#319 slim the tree](https://github.com/lambdasistemi/cardano-keri/issues/319), [#334 delete enforcement economy](https://github.com/lambdasistemi/cardano-keri/issues/334), [#335 delete M1.2 skeleton](https://github.com/lambdasistemi/cardano-keri/issues/335), [#336 size table](https://github.com/lambdasistemi/cardano-keri/issues/336) | in-progress | M1 desk |
 | [The watcher and incentive design is modelled in Lean before it is coded](#s-30) | enabler | Ticketed — [#409 the Lean invariants epic](https://github.com/lambdasistemi/cardano-keri/issues/409), [#410 coverage and baseline traces](https://github.com/lambdasistemi/cardano-keri/issues/410), [#411 ordinary KEL evidence and watcher](https://github.com/lambdasistemi/cardano-keri/issues/411), [#412 challenge alternatives](https://github.com/lambdasistemi/cardano-keri/issues/412), [#413 sponsor ownership and loss](https://github.com/lambdasistemi/cardano-keri/issues/413), [#414 prepaid recovery and shared operation](https://github.com/lambdasistemi/cardano-keri/issues/414), [#415 identity-core composition and review](https://github.com/lambdasistemi/cardano-keri/issues/415) | in-progress | M1 desk |
-| [Build the full Singular Lean dependency with KERI](#singular-lean-pin) | enabler | Ticketed — [#478](https://github.com/lambdasistemi/cardano-keri/issues/478), [Singular #588](https://github.com/lambdasistemi/singular/issues/588) | blocked | M1 backend readiness #381 |
+| [Build the full Singular Lean dependency with KERI](#singular-lean-pin) | enabler | Ticketed — [#478](https://github.com/lambdasistemi/cardano-keri/issues/478), [Singular #588](https://github.com/lambdasistemi/singular/issues/588) | planned | M1 backend readiness #381 |
 
 <a id="s-01"></a>
 
@@ -177,15 +177,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. #478 owns a new main candidate; frozen #446/#447 is preserved. Singular #588 repairs the upstream toolchain. [#478](https://github.com/lambdasistemi/cardano-keri/issues/478), [Singular #588](https://github.com/lambdasistemi/singular/issues/588).
 
-**Now — blocked:** The 4.27 combined build fails at five Except.noConfusion proof applications in Singular.Lemmas. Singular #588 is the blocker; a branch-scoped Sonnet implementation worker was dispatched on 12 October, without acceptance or merge.
+**Now — planned:** Singular #588 merged as PR #589 at f844a8f423eaf65009c587b9d7dd9ad3e00d21af with Lean 4.27.0. The upstream compiler blocker is cleared. #478 still owns the KERI pin and fresh combined consumer/hosted checks in cardano-keri.
 
 **Acceptance:** The exact candidate builds full KERI and Singular roots and a public proposition check, with hosted compiler/source receipts and preserved theorem contracts.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Accept #588 evidence, then deliver the exact compatible dependency via #478.
+**Next:** Pin the exact merged Singular commit in #478 and run the downstream full-library and proposition checks; reconcile the old frozen pin lane before acceptance.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Singular Lean 4.27 repair merged](https://github.com/lambdasistemi/singular/pull/589)
 
 ## Owning an identity on Cardano
 
@@ -383,7 +383,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. #381 owns the Singular backend handoff. #329/#330 are superseded planning containers, not delivered capabilities; their outstanding processing/economics/race obligations remain in #381 and the replacement approval boundary in #324. #446/#447 keep their frozen v0.6.1 scope. [#381 the consolidated epic](https://github.com/lambdasistemi/cardano-keri/issues/381), [#329 superseded processing tracker](https://github.com/lambdasistemi/cardano-keri/issues/329), [#330 superseded plugin tracker](https://github.com/lambdasistemi/cardano-keri/issues/330), [Singular #154 registry mode](https://github.com/lambdasistemi/singular/issues/154), [#446 pinned Singular Lean dependency](https://github.com/lambdasistemi/cardano-keri/issues/446), [#477](https://github.com/lambdasistemi/cardano-keri/issues/477), [#478](https://github.com/lambdasistemi/cardano-keri/issues/478), [#437](https://github.com/lambdasistemi/cardano-keri/issues/437), [#468](https://github.com/lambdasistemi/cardano-keri/issues/468).
 
-**Now — blocked:** Backend preparation has a concrete path: #477 Aiken consumer is technically demonstrated locally but needs repository/CI delivery; #478 full Lean compatibility waits for Singular #588. Application acceptance also needs the declared #437/#438/#439/#468 correspondence and connected #324 evidence.
+**Now — blocked:** Backend preparation has a concrete path: #477 Aiken consumer is technically demonstrated locally but needs repository/CI delivery; #588 has merged; #478 now owns the downstream pin and combined compatibility verification. Application acceptance also needs the declared #437/#438/#439/#468 correspondence and connected #324 evidence.
 
 **Acceptance:** Publish exact-source build and artifact receipts, then a consumer handoff matrix identifying each required Singular behavior, accepting/refusing evidence and uncovered obligation. Naming/escrow and unused registry extensions do not become prerequisites by sharing an epic.
 
@@ -782,6 +782,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5d737000fefddb5624f89f35c2896e00987adc0f233e5afc148e8064f68849a0`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `329639a7b1c3feb3121b6f27f1d318d1ef492d45548c9c3c11abbdda627d3c14`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
