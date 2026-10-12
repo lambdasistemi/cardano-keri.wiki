@@ -10,3 +10,5 @@
 * [Demo user stories](Demo-User-Stories-2026-2027)
 * [M8 state (Blaster verification)](M8-State)
 * [M6 live witnesses (research)](Live-Witnesses)
+
+- [Singular backend warm-up](Singular-Backend-Warmup)

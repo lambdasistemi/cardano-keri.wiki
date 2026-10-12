@@ -1,5 +1,7 @@
 # Demo user stories: Singular handoff to credential-gated Cardano transaction
 
+Backend reconciliation, 12 October 2026: [warm-up and dependency order](Singular-Backend-Warmup). Calendar dates remain targets; local compatibility is not demo acceptance.
+
 These are the planned stories behind the [dated demo issues on the roadmap](https://github.com/orgs/lambdasistemi/projects/4/views/5) and in the [ticket table](https://github.com/orgs/lambdasistemi/projects/4/views/6). Each issue names an actor, observable success or refusal, evidence and source tickets. A target date is a review checkpoint, not acceptance. The [timeline](Demo-Path-2026-2027) records dependencies and the November presentation pause.
 
 The [MkDocs demo plays](https://github.com/lambdasistemi/cardano-keri/blob/main/docs/demos/index.md) target Cardano preprod with keripy `kli` and `ckeri`. The [recorded V1 baseline](https://github.com/lambdasistemi/cardano-keri/blob/main/docs/demos/preprod-v1-baseline.md) proves only its narrower deployed checkpoint path. Each later story needs its own connected transaction, readback and refusal evidence before a cast is attached.
@@ -22,7 +24,7 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 **Tracking:** [Singular registry-mode epic #154](https://github.com/lambdasistemi/singular/issues/154), including [terminal witness #158](https://github.com/lambdasistemi/singular/issues/158), [absent custody #178](https://github.com/lambdasistemi/singular/issues/178), [activation #179](https://github.com/lambdasistemi/singular/issues/179) and [conformance #209](https://github.com/lambdasistemi/singular/issues/209).
 
-**Boundary:** This is a proposed review story, not an acceptance result or a Cardano KERI correspondence claim. Any model conflict holds the affected path. [Full timeline](https://github.com/lambdasistemi/cardano-keri/wiki/Demo-Path-2026-2027).
+**Boundary:** This preserves the broader historical upstream review story. The current KERI prerequisite is the required subset/evidence matrix in #381, not automatic completion of every witness or absent-custody extension. This is not an acceptance result or a Cardano KERI correspondence claim. Any model conflict holds the affected path. [Full timeline](https://github.com/lambdasistemi/cardano-keri/wiki/Demo-Path-2026-2027).
 
 ---
 
@@ -33,7 +35,7 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 **User story.** As a Cardano KERI integrator, I want an explicit mapping from the accepted Singular registry to our accepted identity model, so that an implementation can use the registry without guessing what a similarly named leaf or token means.
 
 **Given** the exact revisions of both accepted Lean models and Singular’s released registry interface;
-**when** the team walks registration, reopen, close, conviction, token and custody effects, and relevant refusals across both models;
+**when** the team maps registration, application park/revive retaining the token and active registry leaf, permanent conviction, consumer checks and relevant refusals across both models;
 **then** every consumed observation has a stated correspondence or an explicit unresolved conflict; affected implementation acceptance stays held until the operator rules a conflict.
 
 ### D-02b — Naming candidate in parallel
@@ -46,7 +48,7 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 **Evidence to show:** A versioned state/transition/refusal mapping with model definitions; for naming, preprod transaction IDs, policy identities and fresh record readbacks. Show any unbound row as an open decision, not a pass.
 
-**Tracking:** [KERI #446](https://github.com/lambdasistemi/cardano-keri/issues/446) pins the dependency but does not migrate behavior; [KERI #324](https://github.com/lambdasistemi/cardano-keri/issues/324) consumes the registry; [#435](https://github.com/lambdasistemi/cardano-keri/issues/435) holds conflicts. Parallel naming: [Singular #174](https://github.com/lambdasistemi/singular/issues/174).
+**Tracking:** [KERI #478](https://github.com/lambdasistemi/cardano-keri/issues/478) owns the full Lean dependency after Singular #588; [#477](https://github.com/lambdasistemi/cardano-keri/issues/477) owns Aiken compatibility; [#381](https://github.com/lambdasistemi/cardano-keri/issues/381) the backend handoff; [#324](https://github.com/lambdasistemi/cardano-keri/issues/324) the application. #437/#438/#439/#468 own the model requirements, with new conflicts recorded in #435. #446/#447 preserve the historical frozen pin. Parallel naming remains Singular #174.
 
 **Boundary:** This is a mapping review and preprod candidate. It does not claim Cardano KERI integration acceptance or naming preprod acceptance.
 
@@ -136,19 +138,19 @@ The accepted Lean models govern behavioral claims. Before accepting a demonstrat
 
 ---
 
-## D-07 — Close and conviction through the registry (2027-01-21 target)
+## D-07 — Application park/revive and permanent conviction (2027-01-21 target)
 
-**User story.** As an identity controller, I want a valid closing rotation to end my checkpoint and record where the registry stopped, so that a later return must prove the right continuation.
+**User story.** As an identity controller, I want to park my checkpoint while retaining its token and last key state, so that a later revival proves the right continuation.
 
 **Given** an identity reached through the D-04/D-05 connected path;
-**when** the controller closes with the required next-key authorization and a separate duplicity proof is presented in a second trace;
-**then** close burns and refunds as the accepted model requires and records its closed registry state; conviction records the terminal outcome and prevents a new live incarnation; malformed or insufficient evidence refuses.
+**when** the controller parks with the required next-key authorization, then revives from the retained state, and a separate valid duplicity proof is presented in another trace;
+**then** park/revive consumes the correct application outputs, retains the representative token and leaves the Singular leaf active; funds follow #437’s accepted model with minimum ADA retained while parked. Conviction of an active or parked identity permanently retires the key and prevents a new live incarnation; malformed or insufficient evidence refuses.
 
-**Evidence to show:** Separate connected close and conviction traces, event and duplicity evidence, exact leaf and token readbacks, bond/refund transfers and refused restart or malformed-proof controls.
+**Evidence to show:** Separate connected park/revive and active/parked conviction traces, event and duplicity evidence, exact leaf and token readbacks, bond/refund transfers and refused restart or malformed-proof controls.
 
 **Tracking:** [KERI #322](https://github.com/lambdasistemi/cardano-keri/issues/322), [#323](https://github.com/lambdasistemi/cardano-keri/issues/323), [#324](https://github.com/lambdasistemi/cardano-keri/issues/324).
 
-**Boundary:** The two outcomes are distinct. A directly seeded closed or convicted leaf does not demonstrate either journey.
+**Boundary:** The two outcomes are distinct. A directly seeded parked output or retired leaf does not demonstrate either journey. Model gates are #437/#438; implementation is #342/#349/#347/#350.
 
 **Planning state:** Review target, not acceptance. Before promotion, bind the exact accepted Lean revision, implementation/release identity, real execution receipts and remaining gaps. If models conflict or a required behavior is ambiguous, hold the affected claim for an operator ruling. [Full timeline](https://github.com/lambdasistemi/cardano-keri/wiki/Demo-Path-2026-2027).
 
