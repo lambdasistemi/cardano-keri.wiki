@@ -3,9 +3,9 @@
  "title": "M1 — Identity core: witnessed checkpoints on Cardano",
  "milestoneUrl": "https://github.com/lambdasistemi/cardano-keri/milestone/1",
  "wikiUrl": "https://github.com/lambdasistemi/cardano-keri/wiki/Milestone-1",
- "updatedAt": "2026-10-12T13:33:46.743Z",
+ "updatedAt": "2026-10-13T08:22:50.652Z",
  "operationalState": "running",
- "summary": "Scoped backend planning reconciliation, 12 October 2026. Cardano KERI M1 consumes Singular: pinned library warm-up (#477), full Lean dependency after the upstream 4.27 repair (#478 / Singular #588), model correspondence (#437/#438/#439/#468), application integration (#324), commands and connected stories (#325/#326), then cutover/release (#328). The settled dormancy ruling keeps the token and last key state in a parked KERI output while the Singular registry stays active; only conviction retires the key. Local Aiken compatibility passed 2/2 and legacy registration 64/64; Singular #588 has merged as PR #589 (f844a8f423eaf65009c587b9d7dd9ad3e00d21af), clearing the upstream compiler blocker; the KERI pin and combined build remain #478 work. Neither is accepted M1 application behavior. The team label and unaffected story states below are previously recorded status, not freshly verified worker activity. This planning refresh does not resume frozen lanes. Existing dates remain targets and versions await #450. See [the backend warm-up plan](Singular-Backend-Warmup) for order, evidence limits and milestone boundaries. Unrelated historical story evidence is retained, not re-audited.",
+ "summary": "Update 13 October: #479 merged as 7cb4e716107d8ca7cc53dcdb0cd26549315ee256; #478 is complete for the pinned Lean dependency and combined full-library checks. #446/#447 are closed as superseded with historical evidence preserved. Behavioral correspondence and on-chain integration remain open. Scoped backend planning reconciliation, 12 October 2026. Cardano KERI M1 consumes Singular: pinned library warm-up (#477), full Lean dependency after the upstream 4.27 repair (#478 / Singular #588), model correspondence (#437/#438/#439/#468), application integration (#324), commands and connected stories (#325/#326), then cutover/release (#328). The settled dormancy ruling keeps the token and last key state in a parked KERI output while the Singular registry stays active; only conviction retires the key. Local Aiken compatibility passed 2/2 and legacy registration 64/64; Singular #588 has merged as PR #589 (f844a8f423eaf65009c587b9d7dd9ad3e00d21af), clearing the upstream compiler blocker; the KERI pin and combined build remain #478 work. Neither is accepted M1 application behavior. The team label and unaffected story states below are previously recorded status, not freshly verified worker activity. This planning refresh does not resume frozen lanes. Existing dates remain targets and versions await #450. See [the backend warm-up plan](Singular-Backend-Warmup) for order, evidence limits and milestone boundaries. Unrelated historical story evidence is retained, not re-audited.",
  "groups": [
   {
    "id": "record",
@@ -691,9 +691,9 @@
    },
    "owner": "Singular registry owner; Cardano KERI M1 consumer owner",
    "state": "blocked",
-   "summary": "Backend preparation has a concrete path: #477 Aiken consumer is technically demonstrated locally but needs repository/CI delivery; #588 has merged; #478 now owns the downstream pin and combined compatibility verification. Application acceptance also needs the declared #437/#438/#439/#468 correspondence and connected #324 evidence.",
+   "summary": "The full Lean dependency pin and combined hosted checks landed via #478/#479. #477 Aiken packaging and #437/#438/#439/#468 model correspondence remain open before application acceptance under #324.",
    "acceptance": "Publish exact-source build and artifact receipts, then a consumer handoff matrix identifying each required Singular behavior, accepting/refusing evidence and uncovered obligation. Naming/escrow and unused registry extensions do not become prerequisites by sharing an epic.",
-   "next": "Deliver #477 and #588→#478; reconcile the model under #409, then hand the required backend subset to #324.",
+   "next": "Deliver #477 and the relevant model correspondence before accepting #324 application behavior.",
    "dependencies": [
     "singular-library-warmup",
     "singular-lean-pin"
@@ -1501,7 +1501,7 @@
    "benefit": "model correspondence can be checked against the intended backend",
    "tracking": {
     "kind": "ticketed",
-    "note": "#478 owns a new main candidate; frozen #446/#447 is preserved. Singular #588 repairs the upstream toolchain.",
+    "note": "#478 delivered by #479; predecessor #446/#447 closed as superseded, not accepted historical work.",
     "tickets": [
      {
       "label": "#478",
@@ -1514,15 +1514,19 @@
     ]
    },
    "owner": "M1 backend readiness #381",
-   "state": "planned",
-   "summary": "Singular #588 merged as PR #589 at f844a8f423eaf65009c587b9d7dd9ad3e00d21af with Lean 4.27.0. The upstream compiler blocker is cleared. #478 still owns the KERI pin and fresh combined consumer/hosted checks in cardano-keri.",
+   "state": "landed",
+   "summary": "PR #479 merged at 7cb4e716107d8ca7cc53dcdb0cd26549315ee256, pinning Singular f844a8f423eaf65009c587b9d7dd9ad3e00d21af under Lean 4.27.0. All applicable candidate hosted checks passed, including the full three-root build and negative controls. #478 is closed; #446/#447 are superseded with evidence preserved.",
    "acceptance": "The exact candidate builds full KERI and Singular roots and a public proposition check, with hosted compiler/source receipts and preserved theorem contracts.",
-   "next": "Pin the exact merged Singular commit in #478 and run the downstream full-library and proposition checks; reconcile the old frozen pin lane before acceptance.",
+   "next": "Use the imported Singular types/functions/proofs in separately scoped model-correspondence work; this pin establishes no lifecycle equivalence.",
    "dependencies": [],
    "evidence": [
     {
      "label": "Singular Lean 4.27 repair merged",
      "url": "https://github.com/lambdasistemi/singular/pull/589"
+    },
+    {
+     "label": "KERI dependency and hosted checks merged",
+     "url": "https://github.com/lambdasistemi/cardano-keri/pull/479"
     }
    ]
   }

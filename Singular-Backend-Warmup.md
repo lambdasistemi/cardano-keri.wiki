@@ -1,5 +1,7 @@
 # Cardano KERI warm-up with Singular
 
+Updated 13 October 2026: [KERI PR #479](https://github.com/lambdasistemi/cardano-keri/pull/479) merged at `7cb4e716107d8ca7cc53dcdb0cd26549315ee256`; #478 is complete for dependency compatibility. #446/#447 are closed as superseded with their historical evidence preserved. Model correspondence and application integration remain open. Earlier dated observations below are historical.
+
 Reconciled 12 October 2026. This is the active dependency plan for [M1](Milestone-1), not a product acceptance report.
 
 | Step | Work | Start / acceptance boundary |
