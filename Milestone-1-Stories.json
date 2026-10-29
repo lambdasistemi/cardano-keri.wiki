@@ -3,9 +3,9 @@
  "title": "M1 — Identity core: witnessed checkpoints on Cardano",
  "milestoneUrl": "https://github.com/lambdasistemi/cardano-keri/milestone/1",
  "wikiUrl": "https://github.com/lambdasistemi/cardano-keri/wiki/Milestone-1",
- "updatedAt": "2026-10-29T00:14:18.173Z",
+ "updatedAt": "2026-10-29T08:34:00.660Z",
  "operationalState": "running",
- "summary": "Scoped reconciliation, 28 October 2026: the public Singular dependency landed in PR #484; concrete duplicity landed in PR #483. The KERI lifecycle and economic composition in PR #486 is under review. It calls imported Singular booking and folding functions, retains the token during parking and termination pending, and burns it only at the terminating fold. Model proofs and simulator checks establish their stated boundaries; Aiken, Haskell, commands and connected local-chain acceptance remain ahead. Next: #439 exact consumer identity, #477 Aiken compatibility, then the affected validators and local-chain integration. Preprod deployment, cutover and release (#356/#328/#357) are held; current work is local-test-chain only. Historical demo dates are planning targets, not delivery commitments. All open M1 tickets are mapped below, while unaffected historical evidence has not been re-audited. The dependency-stage chart expresses ordering, not a dated schedule. Hosted CI update, 29 October: the Lean build passed, but the traceability gate stopped because its declared environment omitted Node.js. The runtime declaration is being repaired; PR #486 remains unmerged.",
+ "summary": "Scoped reconciliation, 28 October 2026: the public Singular dependency landed in PR #484; concrete duplicity landed in PR #483. The KERI lifecycle and economic composition in PR #486 is under review. It calls imported Singular booking and folding functions, retains the token during parking and termination pending, and burns it only at the terminating fold. Model proofs and simulator checks establish their stated boundaries; Aiken, Haskell, commands and connected local-chain acceptance remain ahead. Next: #439 exact consumer identity, #477 Aiken compatibility, then the affected validators and local-chain integration. Preprod deployment, cutover and release (#356/#328/#357) are held; current work is local-test-chain only. Historical demo dates are planning targets, not delivery commitments. All open M1 tickets are mapped below, while unaffected historical evidence has not been re-audited. The dependency-stage chart expresses ordering, not a dated schedule. Hosted CI update, 29 October: the Lean build passed, but the traceability gate stopped because its declared environment omitted Node.js. The runtime declaration is repaired in 6734348688a82f31e4be38b83332144e450e618f; isolated full traceability passes, and fresh hosted checks are running. PR #486 remains unmerged.",
  "groups": [
   {
    "id": "record",
@@ -1294,7 +1294,7 @@
    },
    "owner": "M1 desk",
    "state": "standing",
-   "summary": "A single contributor is repairing the declared CI runtime after the hosted traceability gate could not find Node.js. Model review is complete; merge waits for the repaired exact candidate and fresh hosted checks. The next model task is #439, on the accepted #437 base.",
+   "summary": "The CI runtime correction is pushed in PR #486 after review and a complete isolated traceability check. The implementation contributor has completed the handback. Fresh hosted checks and merge verification remain pending; #439 follows on the accepted #437 base.",
    "acceptance": "Every supervising seat's journal carries the exact reload line, verified by the desk rather than asserted by the seat.",
    "next": "Finish #486 hosted checks and merge review, then commission #439 on the verified merge.",
    "dependencies": [],
