@@ -3,9 +3,9 @@
  "title": "M1 — Identity core: witnessed checkpoints on Cardano",
  "milestoneUrl": "https://github.com/lambdasistemi/cardano-keri/milestone/1",
  "wikiUrl": "https://github.com/lambdasistemi/cardano-keri/wiki/Milestone-1",
- "updatedAt": "2026-10-29T08:34:00.660Z",
+ "updatedAt": "2026-10-29T09:20:38.044Z",
  "operationalState": "running",
- "summary": "Scoped reconciliation, 28 October 2026: the public Singular dependency landed in PR #484; concrete duplicity landed in PR #483. The KERI lifecycle and economic composition in PR #486 is under review. It calls imported Singular booking and folding functions, retains the token during parking and termination pending, and burns it only at the terminating fold. Model proofs and simulator checks establish their stated boundaries; Aiken, Haskell, commands and connected local-chain acceptance remain ahead. Next: #439 exact consumer identity, #477 Aiken compatibility, then the affected validators and local-chain integration. Preprod deployment, cutover and release (#356/#328/#357) are held; current work is local-test-chain only. Historical demo dates are planning targets, not delivery commitments. All open M1 tickets are mapped below, while unaffected historical evidence has not been re-audited. The dependency-stage chart expresses ordering, not a dated schedule. Hosted CI update, 29 October: the Lean build passed, but the traceability gate stopped because its declared environment omitted Node.js. The runtime declaration is repaired in 6734348688a82f31e4be38b83332144e450e618f; isolated full traceability passes, and fresh hosted checks are running. PR #486 remains unmerged.",
+ "summary": "Scoped reconciliation, 29 October 2026: public Singular dependency PR #484 and concrete duplicity PR #483 are merged. PR #486 landed the lifecycle and economic composition at ff78b1c0d87a29d2f856cb32f1261591f84831db after all required and applicable pull-request checks passed on 6734348688a82f31e4be38b83332144e450e618f. Parking and termination pending retain custody; only the actual terminating fold burns and retires. Model proofs and simulator checks establish their stated boundaries; Aiken, Haskell, commands and connected local-chain acceptance remain ahead. #439 consumer identity is now in statement preparation against the merged model, followed by #477 compatibility and the affected validators/integration. Preprod deployment, cutover and release (#356/#328/#357) remain held; current integration scope is a local test chain. Historical target dates are not delivery commitments. All open M1 issues are mapped, while unaffected historical evidence has not been re-audited. The dependency-stage chart expresses ordering, not dates or effort. The initial hosted traceability failure from missing Node and the local aggregate timeout remain historical evidence; the CI runtime correction and fresh hosted success do not rewrite those receipts.",
  "groups": [
   {
    "id": "record",
@@ -105,7 +105,7 @@
    },
    "owner": "M1 desk",
    "state": "in-progress",
-   "summary": "The current model keeps application parking separate from registry retirement. Concrete KERI duplicity landed in #483. PR #486, under review, composes the KERI lifecycle with imported Singular booking/folding, fixes the registration and termination value routes, and updates affected prose and simulators. Remaining model correspondence and the broader written-record acceptance stay open.",
+   "summary": "The current model keeps application parking separate from registry retirement. Concrete KERI duplicity landed in #483. PR #486, merged, composes the KERI lifecycle with imported Singular booking/folding, fixes the registration and termination value routes, and updates affected prose and simulators. Remaining model correspondence and the broader written-record acceptance stay open.",
    "acceptance": "A reader who has not seen the Lean can state what a checkpoint is, what poison does and does not do, who may close and reopen, and what conviction costs — from the note alone.",
    "next": "Complete #439 exact consumer identity and #468 approval correspondence; keep unresolved model requirements in #435.",
    "dependencies": [],
@@ -119,7 +119,7 @@
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/317"
     },
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     },
     {
@@ -180,7 +180,7 @@
    },
    "owner": "epic #367 owner",
    "state": "in-progress",
-   "summary": "Four of the five pieces are merged: the checkpoint inversions, the registry inversions, the retirement of the superseded lifecycle machine, and the hash-bound audit report over the whole close-out. That report is the valuable artifact and it does not flatter the work — its terminal verdict is FINDINGS. It records that the released tree has clean compiled proofs, and that one blocking gap remains: the frozen gate for the semantic-atom campaign exited before its runner, axiom and build checks ever ran, so the evidence it was meant to bind was never bound. Fresh proof checks do not retroactively make that gate run. The report also declines to give a fidelity verdict at all: model proofs and green CI do not establish that the on-chain code transcribes the model correctly. Current scoped repair: PR #486 is under review. Its local traceability check covers 106 revised and 74 preserved contracts, 312 theorem/story bindings and 4,292 owned declarations with standard axioms. Seventy-three finite model mutation controls run against definition prefixes, with two separate JavaScript certificate controls and three type-level context exclusions. This is parent-reviewed evidence, not an independent audit or a blanket resolution of the historical close-out findings. The local aggregate timed out; separate checks retain their exact source and exit limits.",
+   "summary": "Four of the five pieces are merged: the checkpoint inversions, the registry inversions, the retirement of the superseded lifecycle machine, and the hash-bound audit report over the whole close-out. That report is the valuable artifact and it does not flatter the work — its terminal verdict is FINDINGS. It records that the released tree has clean compiled proofs, and that one blocking gap remains: the frozen gate for the semantic-atom campaign exited before its runner, axiom and build checks ever ran, so the evidence it was meant to bind was never bound. Fresh proof checks do not retroactively make that gate run. The report also declines to give a fidelity verdict at all: model proofs and green CI do not establish that the on-chain code transcribes the model correctly. Current scoped repair: PR #486 is merged. Its local traceability check covers 106 revised and 74 preserved contracts, 312 theorem/story bindings and 4,292 owned declarations with standard axioms. Seventy-three finite model mutation controls run against definition prefixes, with two separate JavaScript certificate controls and three type-level context exclusions. This is parent-reviewed evidence, not an independent audit or a blanket resolution of the historical close-out findings. The local aggregate timed out; separate checks retain their exact source and exit limits.",
    "acceptance": "One public inversion per constructor at full gate coverage, a semantic-atom ledger with non-vacuity witnesses, and a hash-bound audit report over the close-out — with its blocking finding resolved rather than recorded.",
    "next": "Preserve historical findings; complete #439 and #468 before claiming overall model correspondence or production fidelity.",
    "dependencies": [
@@ -208,7 +208,7 @@
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/371"
     },
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     },
     {
@@ -483,7 +483,7 @@
    },
    "owner": "M1 desk",
    "state": "planned",
-   "summary": "PR #486 is under review for the model and affected simulators: parking keeps the representative token, retained key state and minimum ADA in the KERI output; the Singular key stays active. Production park/revive remains unaccepted.",
+   "summary": "PR #486 is merged for the model and affected simulators: parking keeps the representative token, retained key state and minimum ADA in the KERI output; the Singular key stays active. Production park/revive remains unaccepted.",
    "acceptance": "Model-authorized close parks the output and pays only the amounts the accepted model releases; revival consumes that output and rotates from its retained state with fresh bonds. Wrong authorization and substitution refuse. The registry stays active throughout.",
    "next": "After the model and consumer boundary are accepted, implement #342/#349 with #358 authorization and connected refusal evidence.",
    "dependencies": [
@@ -491,7 +491,7 @@
    ],
    "evidence": [
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     }
    ]
@@ -608,7 +608,7 @@
    },
    "owner": "M1 desk",
    "state": "planned",
-   "summary": "Concrete duplicity landed in #483. PR #486 is under review for conviction entering termination pending: the token and active key remain, consumer use and revival refuse, and only the genuine terminating fold burns and permanently retires the key. Termination request ADA minus the declared tip goes to treasury; no automatic booker refund is claimed. Production implementation remains open.",
+   "summary": "Concrete duplicity landed in #483. PR #486 is merged for conviction entering termination pending: the token and active key remain, consumer use and revival refuse, and only the genuine terminating fold burns and permanently retires the key. Termination request ADA minus the declared tip goes to treasury; no automatic booker refund is claimed. Production implementation remains open.",
    "acceptance": "Valid concrete duplicity enters an unusable termination-pending state; the genuine fold consumes the correct token and retires the key permanently with model-defined payouts. Invalid evidence refuses, and pending or retired identities cannot revive or authorize consumers.",
    "next": "Implement and verify the connected #347/#350 journey against the accepted model, preserving the booking/folding distinction.",
    "dependencies": [
@@ -625,7 +625,7 @@
      "url": "https://gist.github.com/paolino/23b7afb8a3eebecbf5d39d8e2c0dbbbb"
     },
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     },
     {
@@ -682,7 +682,7 @@
    },
    "owner": "M1 desk",
    "state": "planned",
-   "summary": "The canonical Singular registry supplies uniqueness. PR #486, under review, checks imported registration/fold and custody behavior at model and simulator level. Exact consumer authentication (#439) and connected production integration (#324) remain open.",
+   "summary": "The canonical Singular registry supplies uniqueness. PR #486, merged, checks imported registration/fold and custody behavior at model and simulator level. Exact consumer authentication (#439) and connected production integration (#324) remain open.",
    "acceptance": "A second registration is refused; park/revive retains the same active registry identity and token; conviction permanently retires the key and prevents re-registration.",
    "next": "Complete #439 consumer authentication, then #324 connected integration; model evidence does not establish ledger uniqueness.",
    "dependencies": [
@@ -695,7 +695,7 @@
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/317"
     },
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     }
    ]
@@ -756,7 +756,7 @@
    },
    "owner": "Singular registry owner; Cardano KERI M1 consumer owner",
    "state": "blocked",
-   "summary": "PR #484 pins public Singular d69ab005c3b710aeebf033d3c5cd08c56feb5643. PR #486 is under review for imported lifecycle/economic composition. Backend acceptance remains blocked on #477 compatibility and the remaining #439/#468 correspondence and #324 implementation evidence.",
+   "summary": "PR #484 pins public Singular d69ab005c3b710aeebf033d3c5cd08c56feb5643. PR #486 is merged for imported lifecycle/economic composition. Backend acceptance remains blocked on #477 compatibility and the remaining #439/#468 correspondence and #324 implementation evidence.",
    "acceptance": "Publish exact-source build and artifact receipts, then a consumer handoff matrix identifying each required Singular behavior, accepting/refusing evidence and uncovered obligation. Naming/escrow and unused registry extensions do not become prerequisites by sharing an epic.",
    "next": "Deliver #477 and the relevant model correspondence before accepting #324 application behavior.",
    "dependencies": [
@@ -765,7 +765,7 @@
    ],
    "evidence": [
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     },
     {
@@ -833,16 +833,16 @@
     ]
    },
    "owner": "M1 desk",
-   "state": "planned",
-   "summary": "The production consumer predicate remains unaccepted. #439 must bind the consumer’s intended canonical registry, exact active asset and quantity, AID, network/release context and every existing eligibility clause. A parked or termination-pending output is ineligible despite retaining its token and active registry key. Validity-end checks remain conditional on accepted fields and semantics; no expiry policy is invented.",
+   "state": "in-progress",
+   "summary": "The production consumer predicate remains unaccepted. #439 must bind the consumer’s intended canonical registry, exact active asset and quantity, AID, network/release context and every existing eligibility clause. A parked or termination-pending output is ineligible despite retaining its token and active registry key. Validity-end checks remain conditional on accepted fields and semantics; no expiry policy is invented. The #439 model proposal is in progress against merged #437; its exact statement review precedes product edits and proofs.",
    "acceptance": "The accepted #439 predicate authenticates the exact representative token and intended canonical registry, refuses parked, pending and retired identities, and enforces any model-defined validity bound when shipped. Compiled and connected refusal evidence matches the Lean predicate.",
-   "next": "Complete #439 on the accepted #437 model, then implement #343 and exercise actual #324 creation and consumer success/refusal.",
+   "next": "Review #439 identity definitions, theorem types, preserved eligibility and technical boundaries, then prove and align its corpus/simulator/docs before #343 implementation.",
    "dependencies": [
     "S-05"
    ],
    "evidence": [
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     }
    ]
@@ -1136,7 +1136,7 @@
    },
    "owner": "epic #326 owner",
    "state": "blocked",
-   "summary": "Blocked on the off-chain commands it would replay: there is no devnet green to be had before those commands exist. One grammar must serve both the simulator and the devnet runner — a change to it has to break the runner's build rather than diverge silently, and today nothing enforces that. Separately, the devnet smoke this suite will run on is itself unreliable: it builds transactions whose validity interval expires before submission on a loaded machine, so it fails on branches that cannot have caused it and its red reads the same whether the cause is a regression or a slow runner. PR #486 is under review for model-derived local simulator traces, including registration-origin termination journeys. These are not transaction receipts. Current authorized replay work is on a local test chain; preprod remains held.",
+   "summary": "Blocked on the off-chain commands it would replay: there is no devnet green to be had before those commands exist. One grammar must serve both the simulator and the devnet runner — a change to it has to break the runner's build rather than diverge silently, and today nothing enforces that. Separately, the devnet smoke this suite will run on is itself unreliable: it builds transactions whose validity interval expires before submission on a loaded machine, so it fails on branches that cannot have caused it and its red reads the same whether the cause is a regression or a slow runner. PR #486 is merged for model-derived local simulator traces, including registration-origin termination journeys. These are not transaction receipts. Current authorized replay work is on a local test chain; preprod remains held.",
    "acceptance": "Every trunk and fork of the fifteen stories replays green on one devnet boot, and every refusal name is reached by a refused transaction.",
    "next": "Bind current accepted stories to #439/#468 and real #324/#325 commands, then replay on the local test chain under #354. Preserve missing transactions and refusals as uncovered.",
    "dependencies": [
@@ -1145,7 +1145,7 @@
    ],
    "evidence": [
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     }
    ]
@@ -1294,9 +1294,9 @@
    },
    "owner": "M1 desk",
    "state": "standing",
-   "summary": "The CI runtime correction is pushed in PR #486 after review and a complete isolated traceability check. The implementation contributor has completed the handback. Fresh hosted checks and merge verification remain pending; #439 follows on the accepted #437 base.",
+   "summary": "PR #486 merged after exact-candidate review, required hosted checks and clean merge verification. One implementer is preparing #439 against that merged base; statement review precedes model edits and proofs, and exact candidate review governs publication. Browsable Checkpoint/Registry documentation is queued separately; no second implementation has started.",
    "acceptance": "Every supervising seat's journal carries the exact reload line, verified by the desk rather than asserted by the seat.",
-   "next": "Finish #486 hosted checks and merge review, then commission #439 on the verified merge.",
+   "next": "Review the #439 proposal and keep one implementation active at a time. Scope and ticket the queued model reference/dependency-map documentation after the active model work.",
    "dependencies": [],
    "evidence": []
   },
@@ -1328,13 +1328,13 @@
    },
    "owner": "M1 desk",
    "state": "standing",
-   "summary": "Concrete duplicity has model enforcement through #483. Imported lifecycle/economic composition and custody in #486 are under review, with scoped proof and local simulator checks. The simulator CI-enforcement work in #424 and production boundaries remain open; no local simulator receipt closes those gaps.",
+   "summary": "Concrete duplicity has model enforcement through #483. Imported lifecycle/economic composition and custody in #486 are merged, with scoped proof and local simulator checks. The simulator CI-enforcement work in #424 and production boundaries remain open; no local simulator receipt closes those gaps.",
    "acceptance": "No entry sits at enforced-none without either a commissioned check or a recorded waiver.",
-   "next": "Record exact enforcement and missing evidence for each boundary, including #477/#478 compatibility, #437/#438/#439/#468 model correspondence and #324 production integration.",
+   "next": "Preserve the #437 model and simulator enforcement evidence; complete #439/#468 and #477 before the corresponding production integration claims.",
    "dependencies": [],
    "evidence": [
     {
-     "label": "Imported lifecycle and economics model repair — under review",
+     "label": "Imported lifecycle and economics model repair — merged",
      "url": "https://github.com/lambdasistemi/cardano-keri/pull/486"
     },
     {
